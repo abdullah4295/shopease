@@ -12,3 +12,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-10-28 13:36:59 +0600]` **#008** `README.md` — chore(core): add and verify README.md (PASS)
 - `[2026-10-28 14:24:16 +0600]` **#009** `api/checkout.php` — feat(api): add and verify checkout.php in testing branch (PASS)
 - `[2026-10-28 15:12:33 +0600]` **#010** `api/csrf.php` — feat(api): add and verify csrf.php in testing branch (PASS)
+- `[2026-10-28 16:00:50 +0600]` **#011** `api/customers.php` — feat(api): add and verify customers.php in testing branch (PASS)
