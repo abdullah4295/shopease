@@ -1,0 +1,5 @@
+# ShopEase Full QA & 11-Methodology Testing Log
+
+Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Cause-Effect, Data Flow, Statement, Decision/Condition, Mutation, Integration, System, and Acceptance Testing.
+
+- `[2026-10-28 08:00:00 +0600]` **#001** `.env.example` — chore(core): add and verify .env.example (PASS)
