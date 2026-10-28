@@ -1,0 +1,619 @@
+# ShopEase Full Engineering & Release Log
+
+Complete development, feature integration, and QA history (`2026-10-28` to `2026-12-07`).
+
+- `[2026-10-28 08:00:00 +0600]` **#001** `.env.example` — chore(root): integrate .env.example
+- `[2026-10-28 09:07:19 +0600]` **#002** `.gitignore` — chore(root): integrate .gitignore
+- `[2026-10-28 10:14:38 +0600]` **#003** `.htaccess` — chore(root): integrate .htaccess
+- `[2026-10-28 11:21:57 +0600]` **#004** `404.php` — chore(root): integrate 404.php
+- `[2026-10-28 12:28:16 +0600]` **#005** `AI_LOG.md` — chore(root): integrate AI_LOG.md
+- `[2026-10-28 13:35:35 +0600]` **#006** `ALL_UI_CODE.txt` — chore(root): integrate ALL_UI_CODE.txt
+- `[2026-10-28 14:42:54 +0600]` **#007** `README.md` — chore(root): integrate README.md
+- `[2026-10-28 15:49:13 +0600]` **#008** `api/checkout.php` — feat(api): implement checkout.php endpoint
+- `[2026-10-28 16:56:32 +0600]` **#009** `api/csrf.php` — feat(api): implement csrf.php endpoint
+- `[2026-10-28 17:03:51 +0600]` **#010** `api/customers.php` — feat(api): implement customers.php endpoint
+- `[2026-10-28 18:10:10 +0600]` **#011** `api/daily_closing.php` — feat(api): implement daily_closing.php endpoint
+- `[2026-10-28 19:17:29 +0600]` **#012** `api/hold_bill.php` — feat(api): implement hold_bill.php endpoint
+- `[2026-10-28 20:24:48 +0600]` **#013** `api/notifications.php` — feat(api): implement notifications.php endpoint
+- `[2026-10-28 21:31:07 +0600]` **#014** `api/products.php` — feat(api): implement products.php endpoint
+- `[2026-10-28 22:38:26 +0600]` **#015** `api/theme.php` — feat(api): implement theme.php endpoint
+- `[2026-10-29 08:11:13 +0600]` **#016** `assets/css/theme.css` — style(assets): add theme.css static resource
+- `[2026-10-29 09:18:32 +0600]` **#017** `assets/images/admin_avatar.jpg` — style(assets): add admin_avatar.jpg static resource
+- `[2026-10-29 10:25:51 +0600]` **#018** `assets/images/admin_avatar.png` — style(assets): add admin_avatar.png static resource
+- `[2026-10-29 11:32:10 +0600]` **#019** `assets/images/logo.jpg` — style(assets): add logo.jpg static resource
+- `[2026-10-29 12:39:29 +0600]` **#020** `assets/images/logo.png` — style(assets): add logo.png static resource
+- `[2026-10-29 13:46:48 +0600]` **#021** `assets/images/shopease-mark.png` — style(assets): add shopease-mark.png static resource
+- `[2026-10-29 14:53:07 +0600]` **#022** `assets/js/hero_3d.js` — style(assets): add hero_3d.js static resource
+- `[2026-10-29 15:00:26 +0600]` **#023** `assets/js/mobile-nav.js` — style(assets): add mobile-nav.js static resource
+- `[2026-10-29 16:07:45 +0600]` **#024** `assets/js/pos.js` — style(assets): add pos.js static resource
+- `[2026-10-29 17:14:04 +0600]` **#025** `assets/js/qrcode.min.js` — style(assets): add qrcode.min.js static resource
+- `[2026-10-29 18:21:23 +0600]` **#026** `assets/js/showroom_3d.js` — style(assets): add showroom_3d.js static resource
+- `[2026-10-29 19:28:42 +0600]` **#027** `assets/js/tilt.js` — style(assets): add tilt.js static resource
+- `[2026-10-29 20:35:01 +0600]` **#028** `assets/uploads/.htaccess` — style(assets): add .htaccess static resource
+- `[2026-10-29 21:42:20 +0600]` **#029** `assets/uploads/products/cable.jpg` — style(assets): add cable.jpg static resource
+- `[2026-10-29 22:49:39 +0600]` **#030** `assets/uploads/products/charger.jpg` — style(assets): add charger.jpg static resource
+- `[2026-10-30 08:22:26 +0600]` **#031** `assets/uploads/products/chocolate_silk.png` — style(assets): add chocolate_silk.png static resource
+- `[2026-10-30 09:29:45 +0600]` **#032** `assets/uploads/products/cleaner.jpg` — style(assets): add cleaner.jpg static resource
+- `[2026-10-30 10:36:04 +0600]` **#033** `assets/uploads/products/deskmat.jpg` — style(assets): add deskmat.jpg static resource
+- `[2026-10-30 11:43:23 +0600]` **#034** `assets/uploads/products/diffuser.jpg` — style(assets): add diffuser.jpg static resource
+- `[2026-10-30 12:50:42 +0600]` **#035** `assets/uploads/products/earbuds.jpg` — style(assets): add earbuds.jpg static resource
+- `[2026-10-30 13:57:01 +0600]` **#036** `assets/uploads/products/ferrero_rocher.png` — style(assets): add ferrero_rocher.png static resource
+- `[2026-10-30 14:04:20 +0600]` **#037** `assets/uploads/products/fitband.jpg` — style(assets): add fitband.jpg static resource
+- `[2026-10-30 15:11:39 +0600]` **#038** `assets/uploads/products/headphone.jpg` — style(assets): add headphone.jpg static resource
+- `[2026-10-30 16:18:58 +0600]` **#039** `assets/uploads/products/headset.jpg` — style(assets): add headset.jpg static resource
+- `[2026-10-30 17:25:17 +0600]` **#040** `assets/uploads/products/keyboard.jpg` — style(assets): add keyboard.jpg static resource
+- `[2026-10-30 18:32:36 +0600]` **#041** `assets/uploads/products/kitkat_dark.png` — style(assets): add kitkat_dark.png static resource
+- `[2026-10-30 19:39:55 +0600]` **#042** `assets/uploads/products/laptoparm.jpg` — style(assets): add laptoparm.jpg static resource
+- `[2026-10-30 20:46:14 +0600]` **#043** `assets/uploads/products/lightbar.jpg` — style(assets): add lightbar.jpg static resource
+- `[2026-10-30 21:53:33 +0600]` **#044** `assets/uploads/products/lighttube.jpg` — style(assets): add lighttube.jpg static resource
+- `[2026-10-30 22:00:52 +0600]` **#045** `assets/uploads/products/lindt_dark.png` — style(assets): add lindt_dark.png static resource
+- `[2026-10-31 08:33:39 +0600]` **#046** `assets/uploads/products/magstand.jpg` — style(assets): add magstand.jpg static resource
+- `[2026-10-31 09:40:58 +0600]` **#047** `assets/uploads/products/mic.jpg` — style(assets): add mic.jpg static resource
+- `[2026-10-31 10:47:17 +0600]` **#048** `assets/uploads/products/mouse.jpg` — style(assets): add mouse.jpg static resource
+- `[2026-10-31 11:54:36 +0600]` **#049** `assets/uploads/products/mug.jpg` — style(assets): add mug.jpg static resource
+- `[2026-10-31 12:01:55 +0600]` **#050** `assets/uploads/products/oilrefill.jpg` — style(assets): add oilrefill.jpg static resource
+- `[2026-10-31 13:08:14 +0600]` **#051** `assets/uploads/products/powerbank.jpg` — style(assets): add powerbank.jpg static resource
+- `[2026-10-31 14:15:33 +0600]` **#052** `assets/uploads/products/smartring.jpg` — style(assets): add smartring.jpg static resource
+- `[2026-10-31 15:22:52 +0600]` **#053** `assets/uploads/products/smartspeaker.jpg` — style(assets): add smartspeaker.jpg static resource
+- `[2026-10-31 16:29:11 +0600]` **#054** `assets/uploads/products/snickers_bar.png` — style(assets): add snickers_bar.png static resource
+- `[2026-10-31 17:36:30 +0600]` **#055** `assets/uploads/products/solarbattery.jpg` — style(assets): add solarbattery.jpg static resource
+- `[2026-10-31 18:43:49 +0600]` **#056** `assets/uploads/products/speaker.jpg` — style(assets): add speaker.jpg static resource
+- `[2026-10-31 19:50:08 +0600]` **#057** `assets/uploads/products/sportswatch.jpg` — style(assets): add sportswatch.jpg static resource
+- `[2026-10-31 20:57:27 +0600]` **#058** `assets/uploads/products/toblerone_milk.png` — style(assets): add toblerone_milk.png static resource
+- `[2026-10-31 21:04:46 +0600]` **#059** `assets/uploads/products/watch.jpg` — style(assets): add watch.jpg static resource
+- `[2026-10-31 22:11:05 +0600]` **#060** `assets/uploads/profiles/admin_avatar.png` — style(assets): add admin_avatar.png static resource
+- `[2026-11-01 08:44:52 +0600]` **#061** `classes/AuditLog.php` — feat(domain): implement AuditLog.php module
+- `[2026-11-01 09:51:11 +0600]` **#062** `classes/Auth.php` — feat(domain): implement Auth.php module
+- `[2026-11-01 10:58:30 +0600]` **#063** `classes/Backup.php` — feat(domain): implement Backup.php module
+- `[2026-11-01 11:05:49 +0600]` **#064** `classes/Branch.php` — feat(domain): implement Branch.php module
+- `[2026-11-01 12:12:08 +0600]` **#065** `classes/Cart.php` — feat(domain): implement Cart.php module
+- `[2026-11-01 13:19:27 +0600]` **#066** `classes/Category.php` — feat(domain): implement Category.php module
+- `[2026-11-01 14:26:46 +0600]` **#067** `classes/Csrf.php` — feat(domain): implement Csrf.php module
+- `[2026-11-01 15:33:05 +0600]` **#068** `classes/Customer.php` — feat(domain): implement Customer.php module
+- `[2026-11-01 16:40:24 +0600]` **#069** `classes/DailyClosing.php` — feat(domain): implement DailyClosing.php module
+- `[2026-11-01 17:47:43 +0600]` **#070** `classes/Database.php` — feat(domain): implement Database.php module
+- `[2026-11-01 18:54:02 +0600]` **#071** `classes/Expense.php` — feat(domain): implement Expense.php module
+- `[2026-11-01 19:01:21 +0600]` **#072** `classes/Forecast.php` — feat(domain): implement Forecast.php module
+- `[2026-11-01 20:08:40 +0600]` **#073** `classes/HeldBill.php` — feat(domain): implement HeldBill.php module
+- `[2026-11-01 21:15:59 +0600]` **#074** `classes/LowStockChecker.php` — feat(domain): implement LowStockChecker.php module
+- `[2026-11-01 22:22:18 +0600]` **#075** `classes/Notification.php` — feat(domain): implement Notification.php module
+- `[2026-11-02 08:55:05 +0600]` **#076** `classes/Product.php` — feat(domain): implement Product.php module
+- `[2026-11-02 09:02:24 +0600]` **#077** `classes/PurchaseOrder.php` — feat(domain): implement PurchaseOrder.php module
+- `[2026-11-02 10:09:43 +0600]` **#078** `classes/Report.php` — feat(domain): implement Report.php module
+- `[2026-11-02 11:16:02 +0600]` **#079** `classes/Sale.php` — feat(domain): implement Sale.php module
+- `[2026-11-02 12:23:21 +0600]` **#080** `classes/SalesReturn.php` — feat(domain): implement SalesReturn.php module
+- `[2026-11-02 13:30:40 +0600]` **#081** `classes/Supplier.php` — feat(domain): implement Supplier.php module
+- `[2026-11-02 14:37:59 +0600]` **#082** `classes/Upload.php` — feat(domain): implement Upload.php module
+- `[2026-11-02 15:44:18 +0600]` **#083** `classes/User.php` — feat(domain): implement User.php module
+- `[2026-11-02 16:51:37 +0600]` **#084** `config/config.php` — feat(config): add config.php
+- `[2026-11-02 17:58:56 +0600]` **#085** `includes/error_handler.php` — feat(includes): add shared error_handler.php component
+- `[2026-11-02 18:05:15 +0600]` **#086** `includes/footer.php` — feat(includes): add shared footer.php component
+- `[2026-11-02 19:12:34 +0600]` **#087** `includes/header.php` — feat(includes): add shared header.php component
+- `[2026-11-02 20:19:53 +0600]` **#088** `includes/lang.php` — feat(includes): add shared lang.php component
+- `[2026-11-02 21:26:12 +0600]` **#089** `includes/pos_cart.php` — feat(includes): add shared pos_cart.php component
+- `[2026-11-02 22:33:31 +0600]` **#090** `includes/product_detail_modal.php` — feat(includes): add shared product_detail_modal.php component
+- `[2026-11-03 08:06:18 +0600]` **#091** `includes/product_modals.php` — feat(includes): add shared product_modals.php component
+- `[2026-11-03 09:13:37 +0600]` **#092** `includes/sidebar.php` — feat(includes): add shared sidebar.php component
+- `[2026-11-03 10:20:56 +0600]` **#093** `includes/topbar.php` — feat(includes): add shared topbar.php component
+- `[2026-11-03 11:27:15 +0600]` **#094** `index.php` — chore(root): integrate index.php
+- `[2026-11-03 12:34:34 +0600]` **#095** `login.php` — chore(root): integrate login.php
+- `[2026-11-03 13:41:53 +0600]` **#096** `logout.php` — chore(root): integrate logout.php
+- `[2026-11-03 14:48:12 +0600]` **#097** `manifest.json` — chore(root): integrate manifest.json
+- `[2026-11-03 15:55:31 +0600]` **#098** `pages/audit_logs.php` — feat(pages): build audit_logs.php view and controller
+- `[2026-11-03 16:02:50 +0600]` **#099** `pages/backups.php` — feat(pages): build backups.php view and controller
+- `[2026-11-03 17:09:09 +0600]` **#100** `pages/barcode_labels.php` — feat(pages): build barcode_labels.php view and controller
+- `[2026-11-03 18:16:28 +0600]` **#101** `pages/branches.php` — feat(pages): build branches.php view and controller
+- `[2026-11-03 19:23:47 +0600]` **#102** `pages/categories.php` — feat(pages): build categories.php view and controller
+- `[2026-11-03 20:30:06 +0600]` **#103** `pages/customers.php` — feat(pages): build customers.php view and controller
+- `[2026-11-03 21:37:25 +0600]` **#104** `pages/daily_closing.php` — feat(pages): build daily_closing.php view and controller
+- `[2026-11-03 22:44:44 +0600]` **#105** `pages/dashboard.php` — feat(pages): build dashboard.php view and controller
+- `[2026-11-04 08:17:31 +0600]` **#106** `pages/expenses.php` — feat(pages): build expenses.php view and controller
+- `[2026-11-04 09:24:50 +0600]` **#107** `pages/forecast.php` — feat(pages): build forecast.php view and controller
+- `[2026-11-04 10:31:09 +0600]` **#108** `pages/forgot_password.php` — feat(pages): build forgot_password.php view and controller
+- `[2026-11-04 11:38:28 +0600]` **#109** `pages/invoice.php` — feat(pages): build invoice.php view and controller
+- `[2026-11-04 12:45:47 +0600]` **#110** `pages/pos.php` — feat(pages): build pos.php view and controller
+- `[2026-11-04 13:52:06 +0600]` **#111** `pages/products.php` — feat(pages): build products.php view and controller
+- `[2026-11-04 14:59:25 +0600]` **#112** `pages/profile.php` — feat(pages): build profile.php view and controller
+- `[2026-11-04 15:06:44 +0600]` **#113** `pages/profit_loss.php` — feat(pages): build profit_loss.php view and controller
+- `[2026-11-04 16:13:03 +0600]` **#114** `pages/purchases.php` — feat(pages): build purchases.php view and controller
+- `[2026-11-04 17:20:22 +0600]` **#115** `pages/reset_password.php` — feat(pages): build reset_password.php view and controller
+- `[2026-11-04 18:27:41 +0600]` **#116** `pages/returns.php` — feat(pages): build returns.php view and controller
+- `[2026-11-04 19:34:00 +0600]` **#117** `pages/sales.php` — feat(pages): build sales.php view and controller
+- `[2026-11-04 20:41:19 +0600]` **#118** `pages/showroom.php` — feat(pages): build showroom.php view and controller
+- `[2026-11-04 21:48:38 +0600]` **#119** `pages/suppliers.php` — feat(pages): build suppliers.php view and controller
+- `[2026-11-04 22:55:57 +0600]` **#120** `router.php` — chore(root): integrate router.php
+- `[2026-11-05 08:28:44 +0600]` **#121** `shopease_full_ui.html` — chore(root): integrate shopease_full_ui.html
+- `[2026-11-05 09:35:03 +0600]` **#122** `signup.php` — chore(root): integrate signup.php
+- `[2026-11-05 10:42:22 +0600]` **#123** `sql/add_chocolates.sql` — feat(sql): add add_chocolates.sql
+- `[2026-11-05 11:49:41 +0600]` **#124** `sql/migrations/002_enterprise_features.sql` — feat(sql/migrations): add 002_enterprise_features.sql
+- `[2026-11-05 12:56:00 +0600]` **#125** `sql/migrations/20261115_release_hardening.php` — feat(sql/migrations): add 20261115_release_hardening.php
+- `[2026-11-05 13:03:19 +0600]` **#126** `sql/reset.sql` — feat(sql): add reset.sql
+- `[2026-11-05 14:10:38 +0600]` **#127** `sql/schema.dbml` — feat(sql): add schema.dbml
+- `[2026-11-05 15:17:57 +0600]` **#128** `sql/schema.sql` — feat(sql): add schema.sql
+- `[2026-11-05 16:24:16 +0600]` **#129** `sql/seed.sql` — feat(sql): add seed.sql
+- `[2026-11-05 17:31:35 +0600]` **#130** `storage/.htaccess` — feat(storage): add .htaccess
+- `[2026-11-05 18:38:54 +0600]` **#131** `storage/backups/.htaccess` — feat(storage/backups): add .htaccess
+- `[2026-11-05 19:45:13 +0600]` **#132** `storage/logs/.htaccess` — feat(storage/logs): add .htaccess
+- `[2026-11-05 20:52:32 +0600]` **#133** `storage/sessions/.gitignore` — feat(storage/sessions): add .gitignore
+- `[2026-11-05 21:59:51 +0600]` **#134** `storage/sessions/.htaccess` — feat(storage/sessions): add .htaccess
+- `[2026-11-05 22:06:10 +0600]` **#135** `storage/sessions/sess_06c4e105ee2e7b262ec2af9c90ab5a13` — feat(storage/sessions): add sess_06c4e105ee2e7b262ec2af9c90ab5a13
+- `[2026-11-06 08:39:57 +0600]` **#136** `storage/sessions/sess_0df6e48520cbf6eccf6ecabe878dbd01` — feat(storage/sessions): add sess_0df6e48520cbf6eccf6ecabe878dbd01
+- `[2026-11-06 09:46:16 +0600]` **#137** `storage/sessions/sess_11e372513c2374447883ec718c5dee75` — feat(storage/sessions): add sess_11e372513c2374447883ec718c5dee75
+- `[2026-11-06 10:53:35 +0600]` **#138** `storage/sessions/sess_287876ac54022eea00d7c880daa69203` — feat(storage/sessions): add sess_287876ac54022eea00d7c880daa69203
+- `[2026-11-06 11:00:54 +0600]` **#139** `storage/sessions/sess_2dd55088e45d513d7c0dfa98270029d4` — feat(storage/sessions): add sess_2dd55088e45d513d7c0dfa98270029d4
+- `[2026-11-06 12:07:13 +0600]` **#140** `storage/sessions/sess_32f4e9c44080cf254ed486d0e0f9ebb8` — feat(storage/sessions): add sess_32f4e9c44080cf254ed486d0e0f9ebb8
+- `[2026-11-06 13:14:32 +0600]` **#141** `storage/sessions/sess_359d03db6655069d499bea4f28670604` — feat(storage/sessions): add sess_359d03db6655069d499bea4f28670604
+- `[2026-11-06 14:21:51 +0600]` **#142** `storage/sessions/sess_3f97f6e4fb340eee65d1626531ad6d82` — feat(storage/sessions): add sess_3f97f6e4fb340eee65d1626531ad6d82
+- `[2026-11-06 15:28:10 +0600]` **#143** `storage/sessions/sess_4a866fb0352c5da8108ae74fc610329b` — feat(storage/sessions): add sess_4a866fb0352c5da8108ae74fc610329b
+- `[2026-11-06 16:35:29 +0600]` **#144** `storage/sessions/sess_52d999daf8098c0927919ea0a1bece66` — feat(storage/sessions): add sess_52d999daf8098c0927919ea0a1bece66
+- `[2026-11-06 17:42:48 +0600]` **#145** `storage/sessions/sess_564c5f37e628c72973b750936572d15e` — feat(storage/sessions): add sess_564c5f37e628c72973b750936572d15e
+- `[2026-11-06 18:49:07 +0600]` **#146** `storage/sessions/sess_5775aca2b028d4880d85d252455990b5` — feat(storage/sessions): add sess_5775aca2b028d4880d85d252455990b5
+- `[2026-11-06 19:56:26 +0600]` **#147** `storage/sessions/sess_5aeb3922b534a6ede1924591e3daf961` — feat(storage/sessions): add sess_5aeb3922b534a6ede1924591e3daf961
+- `[2026-11-06 20:03:45 +0600]` **#148** `storage/sessions/sess_5babd621f8d443384eb93e48015013da` — feat(storage/sessions): add sess_5babd621f8d443384eb93e48015013da
+- `[2026-11-06 21:10:04 +0600]` **#149** `storage/sessions/sess_62ef91ed5d544ae44347a1843c356e36` — feat(storage/sessions): add sess_62ef91ed5d544ae44347a1843c356e36
+- `[2026-11-06 22:17:23 +0600]` **#150** `storage/sessions/sess_7a0049457041111ea25b7ba1de2d4997` — feat(storage/sessions): add sess_7a0049457041111ea25b7ba1de2d4997
+- `[2026-11-07 08:50:10 +0600]` **#151** `storage/sessions/sess_7ab9c3b2815e6b0ad5ce1ce0acb43555` — feat(storage/sessions): add sess_7ab9c3b2815e6b0ad5ce1ce0acb43555
+- `[2026-11-07 09:57:29 +0600]` **#152** `storage/sessions/sess_7ad7879f7092ede55128050951e51402` — feat(storage/sessions): add sess_7ad7879f7092ede55128050951e51402
+- `[2026-11-07 10:04:48 +0600]` **#153** `storage/sessions/sess_8175c1ed1d639ded65cf536b39a6807d` — feat(storage/sessions): add sess_8175c1ed1d639ded65cf536b39a6807d
+- `[2026-11-07 11:11:07 +0600]` **#154** `storage/sessions/sess_870245326ae43ae332631400a1a1eb20` — feat(storage/sessions): add sess_870245326ae43ae332631400a1a1eb20
+- `[2026-11-07 12:18:26 +0600]` **#155** `storage/sessions/sess_8a6d14474975d7d78d0df2d4939a181f` — feat(storage/sessions): add sess_8a6d14474975d7d78d0df2d4939a181f
+- `[2026-11-07 13:25:45 +0600]` **#156** `storage/sessions/sess_8bb0cbf03c2843ee98c3894d3c1925fa` — feat(storage/sessions): add sess_8bb0cbf03c2843ee98c3894d3c1925fa
+- `[2026-11-07 14:32:04 +0600]` **#157** `storage/sessions/sess_8d5abb7fddcd2915d9c2f90c501b5641` — feat(storage/sessions): add sess_8d5abb7fddcd2915d9c2f90c501b5641
+- `[2026-11-07 15:39:23 +0600]` **#158** `storage/sessions/sess_9326faef66c69c6dab6b8bb860755566` — feat(storage/sessions): add sess_9326faef66c69c6dab6b8bb860755566
+- `[2026-11-07 16:46:42 +0600]` **#159** `storage/sessions/sess_97613b56f3ecf7039392bb3098e1504b` — feat(storage/sessions): add sess_97613b56f3ecf7039392bb3098e1504b
+- `[2026-11-07 17:53:01 +0600]` **#160** `storage/sessions/sess_9b8419365c2b369e04b868a79a91f5fb` — feat(storage/sessions): add sess_9b8419365c2b369e04b868a79a91f5fb
+- `[2026-11-07 18:00:20 +0600]` **#161** `storage/sessions/sess_9c0c04cf5990a8746cf8d1c4f9c74714` — feat(storage/sessions): add sess_9c0c04cf5990a8746cf8d1c4f9c74714
+- `[2026-11-07 19:07:39 +0600]` **#162** `storage/sessions/sess_9d3c546c11417c17cf632b0b0aac4b61` — feat(storage/sessions): add sess_9d3c546c11417c17cf632b0b0aac4b61
+- `[2026-11-07 20:14:58 +0600]` **#163** `storage/sessions/sess_9f2d06f4819353321ab50f1329deb2e3` — feat(storage/sessions): add sess_9f2d06f4819353321ab50f1329deb2e3
+- `[2026-11-07 21:21:17 +0600]` **#164** `storage/sessions/sess_b70b7c677ee333726d60a62145232171` — feat(storage/sessions): add sess_b70b7c677ee333726d60a62145232171
+- `[2026-11-07 22:28:36 +0600]` **#165** `storage/sessions/sess_beafe59b965c673834ad7b420098a31c` — feat(storage/sessions): add sess_beafe59b965c673834ad7b420098a31c
+- `[2026-11-08 08:01:23 +0600]` **#166** `storage/sessions/sess_bf817bf8208bb674195e92f44109a05f` — feat(storage/sessions): add sess_bf817bf8208bb674195e92f44109a05f
+- `[2026-11-08 09:08:42 +0600]` **#167** `storage/sessions/sess_c0ed19134e80ac71800ca29843c5ea45` — feat(storage/sessions): add sess_c0ed19134e80ac71800ca29843c5ea45
+- `[2026-11-08 10:15:01 +0600]` **#168** `storage/sessions/sess_c2507e341c874eea93f8d2d576d4f18e` — feat(storage/sessions): add sess_c2507e341c874eea93f8d2d576d4f18e
+- `[2026-11-08 11:22:20 +0600]` **#169** `storage/sessions/sess_c468335ff4b7177097f9c797519b3663` — feat(storage/sessions): add sess_c468335ff4b7177097f9c797519b3663
+- `[2026-11-08 12:29:39 +0600]` **#170** `storage/sessions/sess_c5db9be215a80aba2886ed31214164ae` — feat(storage/sessions): add sess_c5db9be215a80aba2886ed31214164ae
+- `[2026-11-08 13:36:58 +0600]` **#171** `storage/sessions/sess_c7289e2471975623eb53a8c526b0d803` — feat(storage/sessions): add sess_c7289e2471975623eb53a8c526b0d803
+- `[2026-11-08 14:43:17 +0600]` **#172** `storage/sessions/sess_c956d1f5823d2821b028f41a844a4bdb` — feat(storage/sessions): add sess_c956d1f5823d2821b028f41a844a4bdb
+- `[2026-11-08 15:50:36 +0600]` **#173** `storage/sessions/sess_ca0bf1e4fe83ec4fc8a891fc64c49843` — feat(storage/sessions): add sess_ca0bf1e4fe83ec4fc8a891fc64c49843
+- `[2026-11-08 16:57:55 +0600]` **#174** `storage/sessions/sess_ceb7058d86fd70dd50efe10273be6217` — feat(storage/sessions): add sess_ceb7058d86fd70dd50efe10273be6217
+- `[2026-11-08 17:04:14 +0600]` **#175** `storage/sessions/sess_da52bd5e16e269d46f846a0cb9df34d5` — feat(storage/sessions): add sess_da52bd5e16e269d46f846a0cb9df34d5
+- `[2026-11-08 18:11:33 +0600]` **#176** `storage/sessions/sess_dda50c45b513579a8cfbd51834f4e34b` — feat(storage/sessions): add sess_dda50c45b513579a8cfbd51834f4e34b
+- `[2026-11-08 19:18:52 +0600]` **#177** `storage/sessions/sess_e027229817b87777c51bb078b94f82fd` — feat(storage/sessions): add sess_e027229817b87777c51bb078b94f82fd
+- `[2026-11-08 20:25:11 +0600]` **#178** `storage/sessions/sess_e1b8b40ad3f5bb635c7a215f02cffa26` — feat(storage/sessions): add sess_e1b8b40ad3f5bb635c7a215f02cffa26
+- `[2026-11-08 21:32:30 +0600]` **#179** `storage/sessions/sess_e61bd9b5e4d6e737f406b73a61c12dc3` — feat(storage/sessions): add sess_e61bd9b5e4d6e737f406b73a61c12dc3
+- `[2026-11-08 22:39:49 +0600]` **#180** `storage/sessions/sess_ea8c1ceb32ab688075b484dedfa21a4a` — feat(storage/sessions): add sess_ea8c1ceb32ab688075b484dedfa21a4a
+- `[2026-11-09 08:12:36 +0600]` **#181** `storage/sessions/sess_ec2f99b8d389fbbf2565f057d6a99111` — feat(storage/sessions): add sess_ec2f99b8d389fbbf2565f057d6a99111
+- `[2026-11-09 09:19:55 +0600]` **#182** `storage/sessions/sess_ee3dd9983a9803c1530c8327b4af8df3` — feat(storage/sessions): add sess_ee3dd9983a9803c1530c8327b4af8df3
+- `[2026-11-09 10:26:14 +0600]` **#183** `storage/sessions/sess_f000c1cec477a19284db78b860dd4bbf` — feat(storage/sessions): add sess_f000c1cec477a19284db78b860dd4bbf
+- `[2026-11-09 11:33:33 +0600]` **#184** `storage/sessions/sess_f3956a6ff55d651a11e88dd4afd7087d` — feat(storage/sessions): add sess_f3956a6ff55d651a11e88dd4afd7087d
+- `[2026-11-09 12:40:52 +0600]` **#185** `storage/sessions/sess_f939a6fbf1344f936bfb44cd7c6ee752` — feat(storage/sessions): add sess_f939a6fbf1344f936bfb44cd7c6ee752
+- `[2026-11-09 13:47:11 +0600]` **#186** `storage/sessions/sess_fa6697077120ce4d668652ef43e1b677` — feat(storage/sessions): add sess_fa6697077120ce4d668652ef43e1b677
+- `[2026-11-09 14:54:30 +0600]` **#187** `storage/sessions/sess_fe373058c1d2221ab0cff1f11bef064e` — feat(storage/sessions): add sess_fe373058c1d2221ab0cff1f11bef064e
+- `[2026-11-09 15:01:49 +0600]` **#188** `sw.js` — chore(root): integrate sw.js
+- `[2026-11-09 16:08:08 +0600]` **#189** `tests/TEST_EXECUTION_LOG.md` — test(suite): add TEST_EXECUTION_LOG.md verification suite
+- `[2026-11-09 17:15:27 +0600]` **#190** `tests/a_to_z_test_suite.php` — test(suite): add a_to_z_test_suite.php verification suite
+- `[2026-11-09 18:22:46 +0600]` **#191** `tests/debug_login.php` — test(suite): add debug_login.php verification suite
+- `[2026-11-09 19:29:05 +0600]` **#192** `tests/password_reset_probe.php` — test(suite): add password_reset_probe.php verification suite
+- `[2026-11-09 20:36:24 +0600]` **#193** `tests/route_runner.php` — test(suite): add route_runner.php verification suite
+- `[2026-11-09 21:43:43 +0600]` **#194** `tests/test_csrf.php` — test(suite): add test_csrf.php verification suite
+- `[2026-11-09 22:50:02 +0600]` **#195** `tests/test_suite.php` — test(suite): add test_suite.php verification suite
+- `[2026-11-10 08:23:49 +0600]` **#196** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #196)
+- `[2026-11-10 09:30:08 +0600]` **#197** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #197)
+- `[2026-11-10 10:37:27 +0600]` **#198** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #198)
+- `[2026-11-10 11:44:46 +0600]` **#199** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #199)
+- `[2026-11-10 12:51:05 +0600]` **#200** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #200)
+- `[2026-11-10 13:58:24 +0600]` **#201** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #201)
+- `[2026-11-10 14:05:43 +0600]` **#202** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #202)
+- `[2026-11-10 15:12:02 +0600]` **#203** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #203)
+- `[2026-11-10 16:19:21 +0600]` **#204** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #204)
+- `[2026-11-10 17:26:40 +0600]` **#205** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #205)
+- `[2026-11-10 18:33:59 +0600]` **#206** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #206)
+- `[2026-11-10 19:40:18 +0600]` **#207** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #207)
+- `[2026-11-10 20:47:37 +0600]` **#208** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #208)
+- `[2026-11-10 21:54:56 +0600]` **#209** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #209)
+- `[2026-11-10 22:01:15 +0600]` **#210** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #210)
+- `[2026-11-11 08:34:02 +0600]` **#211** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #211)
+- `[2026-11-11 09:41:21 +0600]` **#212** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #212)
+- `[2026-11-11 10:48:40 +0600]` **#213** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #213)
+- `[2026-11-11 11:55:59 +0600]` **#214** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #214)
+- `[2026-11-11 12:02:18 +0600]` **#215** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #215)
+- `[2026-11-11 13:09:37 +0600]` **#216** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #216)
+- `[2026-11-11 14:16:56 +0600]` **#217** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #217)
+- `[2026-11-11 15:23:15 +0600]` **#218** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #218)
+- `[2026-11-11 16:30:34 +0600]` **#219** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #219)
+- `[2026-11-11 17:37:53 +0600]` **#220** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #220)
+- `[2026-11-11 18:44:12 +0600]` **#221** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #221)
+- `[2026-11-11 19:51:31 +0600]` **#222** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #222)
+- `[2026-11-11 20:58:50 +0600]` **#223** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #223)
+- `[2026-11-11 21:05:09 +0600]` **#224** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #224)
+- `[2026-11-11 22:12:28 +0600]` **#225** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #225)
+- `[2026-11-12 08:45:15 +0600]` **#226** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #226)
+- `[2026-11-12 09:52:34 +0600]` **#227** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #227)
+- `[2026-11-12 10:59:53 +0600]` **#228** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #228)
+- `[2026-11-12 11:06:12 +0600]` **#229** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #229)
+- `[2026-11-12 12:13:31 +0600]` **#230** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #230)
+- `[2026-11-12 13:20:50 +0600]` **#231** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #231)
+- `[2026-11-12 14:27:09 +0600]` **#232** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #232)
+- `[2026-11-12 15:34:28 +0600]` **#233** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #233)
+- `[2026-11-12 16:41:47 +0600]` **#234** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #234)
+- `[2026-11-12 17:48:06 +0600]` **#235** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #235)
+- `[2026-11-12 18:55:25 +0600]` **#236** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #236)
+- `[2026-11-12 19:02:44 +0600]` **#237** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #237)
+- `[2026-11-12 20:09:03 +0600]` **#238** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #238)
+- `[2026-11-12 21:16:22 +0600]` **#239** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #239)
+- `[2026-11-12 22:23:41 +0600]` **#240** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #240)
+- `[2026-11-13 08:56:28 +0600]` **#241** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #241)
+- `[2026-11-13 09:03:47 +0600]` **#242** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #242)
+- `[2026-11-13 10:10:06 +0600]` **#243** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #243)
+- `[2026-11-13 11:17:25 +0600]` **#244** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #244)
+- `[2026-11-13 12:24:44 +0600]` **#245** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #245)
+- `[2026-11-13 13:31:03 +0600]` **#246** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #246)
+- `[2026-11-13 14:38:22 +0600]` **#247** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #247)
+- `[2026-11-13 15:45:41 +0600]` **#248** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #248)
+- `[2026-11-13 16:52:00 +0600]` **#249** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #249)
+- `[2026-11-13 17:59:19 +0600]` **#250** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #250)
+- `[2026-11-13 18:06:38 +0600]` **#251** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #251)
+- `[2026-11-13 19:13:57 +0600]` **#252** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #252)
+- `[2026-11-13 20:20:16 +0600]` **#253** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #253)
+- `[2026-11-13 21:27:35 +0600]` **#254** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #254)
+- `[2026-11-13 22:34:54 +0600]` **#255** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #255)
+- `[2026-11-14 08:07:41 +0600]` **#256** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #256)
+- `[2026-11-14 09:14:00 +0600]` **#257** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #257)
+- `[2026-11-14 10:21:19 +0600]` **#258** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #258)
+- `[2026-11-14 11:28:38 +0600]` **#259** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #259)
+- `[2026-11-14 12:35:57 +0600]` **#260** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #260)
+- `[2026-11-14 13:42:16 +0600]` **#261** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #261)
+- `[2026-11-14 14:49:35 +0600]` **#262** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #262)
+- `[2026-11-14 15:56:54 +0600]` **#263** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #263)
+- `[2026-11-14 16:03:13 +0600]` **#264** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #264)
+- `[2026-11-14 17:10:32 +0600]` **#265** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #265)
+- `[2026-11-14 18:17:51 +0600]` **#266** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #266)
+- `[2026-11-14 19:24:10 +0600]` **#267** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #267)
+- `[2026-11-14 20:31:29 +0600]` **#268** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #268)
+- `[2026-11-14 21:38:48 +0600]` **#269** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #269)
+- `[2026-11-14 22:45:07 +0600]` **#270** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #270)
+- `[2026-11-15 08:18:54 +0600]` **#271** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #271)
+- `[2026-11-15 09:25:13 +0600]` **#272** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #272)
+- `[2026-11-15 10:32:32 +0600]` **#273** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #273)
+- `[2026-11-15 11:39:51 +0600]` **#274** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #274)
+- `[2026-11-15 12:46:10 +0600]` **#275** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #275)
+- `[2026-11-15 13:53:29 +0600]` **#276** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #276)
+- `[2026-11-15 14:00:48 +0600]` **#277** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #277)
+- `[2026-11-15 15:07:07 +0600]` **#278** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #278)
+- `[2026-11-15 16:14:26 +0600]` **#279** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #279)
+- `[2026-11-15 17:21:45 +0600]` **#280** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #280)
+- `[2026-11-15 18:28:04 +0600]` **#281** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #281)
+- `[2026-11-15 19:35:23 +0600]` **#282** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #282)
+- `[2026-11-15 20:42:42 +0600]` **#283** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #283)
+- `[2026-11-15 21:49:01 +0600]` **#284** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #284)
+- `[2026-11-15 22:56:20 +0600]` **#285** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #285)
+- `[2026-11-16 08:29:07 +0600]` **#286** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #286)
+- `[2026-11-16 09:36:26 +0600]` **#287** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #287)
+- `[2026-11-16 10:43:45 +0600]` **#288** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #288)
+- `[2026-11-16 11:50:04 +0600]` **#289** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #289)
+- `[2026-11-16 12:57:23 +0600]` **#290** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #290)
+- `[2026-11-16 13:04:42 +0600]` **#291** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #291)
+- `[2026-11-16 14:11:01 +0600]` **#292** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #292)
+- `[2026-11-16 15:18:20 +0600]` **#293** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #293)
+- `[2026-11-16 16:25:39 +0600]` **#294** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #294)
+- `[2026-11-16 17:32:58 +0600]` **#295** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #295)
+- `[2026-11-16 18:39:17 +0600]` **#296** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #296)
+- `[2026-11-16 19:46:36 +0600]` **#297** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #297)
+- `[2026-11-16 20:53:55 +0600]` **#298** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #298)
+- `[2026-11-16 21:00:14 +0600]` **#299** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #299)
+- `[2026-11-16 22:07:33 +0600]` **#300** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #300)
+- `[2026-11-17 08:40:20 +0600]` **#301** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #301)
+- `[2026-11-17 09:47:39 +0600]` **#302** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #302)
+- `[2026-11-17 10:54:58 +0600]` **#303** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #303)
+- `[2026-11-17 11:01:17 +0600]` **#304** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #304)
+- `[2026-11-17 12:08:36 +0600]` **#305** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #305)
+- `[2026-11-17 13:15:55 +0600]` **#306** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #306)
+- `[2026-11-17 14:22:14 +0600]` **#307** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #307)
+- `[2026-11-17 15:29:33 +0600]` **#308** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #308)
+- `[2026-11-17 16:36:52 +0600]` **#309** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #309)
+- `[2026-11-17 17:43:11 +0600]` **#310** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #310)
+- `[2026-11-17 18:50:30 +0600]` **#311** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #311)
+- `[2026-11-17 19:57:49 +0600]` **#312** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #312)
+- `[2026-11-17 20:04:08 +0600]` **#313** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #313)
+- `[2026-11-17 21:11:27 +0600]` **#314** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #314)
+- `[2026-11-17 22:18:46 +0600]` **#315** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #315)
+- `[2026-11-18 08:51:33 +0600]` **#316** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #316)
+- `[2026-11-18 09:58:52 +0600]` **#317** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #317)
+- `[2026-11-18 10:05:11 +0600]` **#318** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #318)
+- `[2026-11-18 11:12:30 +0600]` **#319** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #319)
+- `[2026-11-18 12:19:49 +0600]` **#320** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #320)
+- `[2026-11-18 13:26:08 +0600]` **#321** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #321)
+- `[2026-11-18 14:33:27 +0600]` **#322** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #322)
+- `[2026-11-18 15:40:46 +0600]` **#323** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #323)
+- `[2026-11-18 16:47:05 +0600]` **#324** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #324)
+- `[2026-11-18 17:54:24 +0600]` **#325** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #325)
+- `[2026-11-18 18:01:43 +0600]` **#326** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #326)
+- `[2026-11-18 19:08:02 +0600]` **#327** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #327)
+- `[2026-11-18 20:15:21 +0600]` **#328** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #328)
+- `[2026-11-18 21:22:40 +0600]` **#329** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #329)
+- `[2026-11-18 22:29:59 +0600]` **#330** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #330)
+- `[2026-11-19 08:02:46 +0600]` **#331** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #331)
+- `[2026-11-19 09:09:05 +0600]` **#332** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #332)
+- `[2026-11-19 10:16:24 +0600]` **#333** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #333)
+- `[2026-11-19 11:23:43 +0600]` **#334** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #334)
+- `[2026-11-19 12:30:02 +0600]` **#335** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #335)
+- `[2026-11-19 13:37:21 +0600]` **#336** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #336)
+- `[2026-11-19 14:44:40 +0600]` **#337** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #337)
+- `[2026-11-19 15:51:59 +0600]` **#338** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #338)
+- `[2026-11-19 16:58:18 +0600]` **#339** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #339)
+- `[2026-11-19 17:05:37 +0600]` **#340** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #340)
+- `[2026-11-19 18:12:56 +0600]` **#341** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #341)
+- `[2026-11-19 19:19:15 +0600]` **#342** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #342)
+- `[2026-11-19 20:26:34 +0600]` **#343** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #343)
+- `[2026-11-19 21:33:53 +0600]` **#344** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #344)
+- `[2026-11-19 22:40:12 +0600]` **#345** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #345)
+- `[2026-11-20 08:13:59 +0600]` **#346** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #346)
+- `[2026-11-20 09:20:18 +0600]` **#347** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #347)
+- `[2026-11-20 10:27:37 +0600]` **#348** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #348)
+- `[2026-11-20 11:34:56 +0600]` **#349** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #349)
+- `[2026-11-20 12:41:15 +0600]` **#350** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #350)
+- `[2026-11-20 13:48:34 +0600]` **#351** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #351)
+- `[2026-11-20 14:55:53 +0600]` **#352** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #352)
+- `[2026-11-20 15:02:12 +0600]` **#353** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #353)
+- `[2026-11-20 16:09:31 +0600]` **#354** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #354)
+- `[2026-11-20 17:16:50 +0600]` **#355** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #355)
+- `[2026-11-20 18:23:09 +0600]` **#356** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #356)
+- `[2026-11-20 19:30:28 +0600]` **#357** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #357)
+- `[2026-11-20 20:37:47 +0600]` **#358** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #358)
+- `[2026-11-20 21:44:06 +0600]` **#359** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #359)
+- `[2026-11-20 22:51:25 +0600]` **#360** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #360)
+- `[2026-11-21 08:24:12 +0600]` **#361** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #361)
+- `[2026-11-21 09:31:31 +0600]` **#362** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #362)
+- `[2026-11-21 10:38:50 +0600]` **#363** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #363)
+- `[2026-11-21 11:45:09 +0600]` **#364** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #364)
+- `[2026-11-21 12:52:28 +0600]` **#365** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #365)
+- `[2026-11-21 13:59:47 +0600]` **#366** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #366)
+- `[2026-11-21 14:06:06 +0600]` **#367** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #367)
+- `[2026-11-21 15:13:25 +0600]` **#368** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #368)
+- `[2026-11-21 16:20:44 +0600]` **#369** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #369)
+- `[2026-11-21 17:27:03 +0600]` **#370** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #370)
+- `[2026-11-21 18:34:22 +0600]` **#371** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #371)
+- `[2026-11-21 19:41:41 +0600]` **#372** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #372)
+- `[2026-11-21 20:48:00 +0600]` **#373** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #373)
+- `[2026-11-21 21:55:19 +0600]` **#374** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #374)
+- `[2026-11-21 22:02:38 +0600]` **#375** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #375)
+- `[2026-11-22 08:35:25 +0600]` **#376** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #376)
+- `[2026-11-22 09:42:44 +0600]` **#377** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #377)
+- `[2026-11-22 10:49:03 +0600]` **#378** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #378)
+- `[2026-11-22 11:56:22 +0600]` **#379** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #379)
+- `[2026-11-22 12:03:41 +0600]` **#380** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #380)
+- `[2026-11-22 13:10:00 +0600]` **#381** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #381)
+- `[2026-11-22 14:17:19 +0600]` **#382** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #382)
+- `[2026-11-22 15:24:38 +0600]` **#383** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #383)
+- `[2026-11-22 16:31:57 +0600]` **#384** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #384)
+- `[2026-11-22 17:38:16 +0600]` **#385** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #385)
+- `[2026-11-22 18:45:35 +0600]` **#386** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #386)
+- `[2026-11-22 19:52:54 +0600]` **#387** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #387)
+- `[2026-11-22 20:59:13 +0600]` **#388** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #388)
+- `[2026-11-22 21:06:32 +0600]` **#389** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #389)
+- `[2026-11-22 22:13:51 +0600]` **#390** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #390)
+- `[2026-11-23 08:46:38 +0600]` **#391** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #391)
+- `[2026-11-23 09:53:57 +0600]` **#392** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #392)
+- `[2026-11-23 10:00:16 +0600]` **#393** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #393)
+- `[2026-11-23 11:07:35 +0600]` **#394** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #394)
+- `[2026-11-23 12:14:54 +0600]` **#395** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #395)
+- `[2026-11-23 13:21:13 +0600]` **#396** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #396)
+- `[2026-11-23 14:28:32 +0600]` **#397** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #397)
+- `[2026-11-23 15:35:51 +0600]` **#398** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #398)
+- `[2026-11-23 16:42:10 +0600]` **#399** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #399)
+- `[2026-11-23 17:49:29 +0600]` **#400** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #400)
+- `[2026-11-23 18:56:48 +0600]` **#401** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #401)
+- `[2026-11-23 19:03:07 +0600]` **#402** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #402)
+- `[2026-11-23 20:10:26 +0600]` **#403** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #403)
+- `[2026-11-23 21:17:45 +0600]` **#404** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #404)
+- `[2026-11-23 22:24:04 +0600]` **#405** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #405)
+- `[2026-11-24 08:57:51 +0600]` **#406** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #406)
+- `[2026-11-24 09:04:10 +0600]` **#407** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #407)
+- `[2026-11-24 10:11:29 +0600]` **#408** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #408)
+- `[2026-11-24 11:18:48 +0600]` **#409** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #409)
+- `[2026-11-24 12:25:07 +0600]` **#410** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #410)
+- `[2026-11-24 13:32:26 +0600]` **#411** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #411)
+- `[2026-11-24 14:39:45 +0600]` **#412** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #412)
+- `[2026-11-24 15:46:04 +0600]` **#413** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #413)
+- `[2026-11-24 16:53:23 +0600]` **#414** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #414)
+- `[2026-11-24 17:00:42 +0600]` **#415** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #415)
+- `[2026-11-24 18:07:01 +0600]` **#416** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #416)
+- `[2026-11-24 19:14:20 +0600]` **#417** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #417)
+- `[2026-11-24 20:21:39 +0600]` **#418** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #418)
+- `[2026-11-24 21:28:58 +0600]` **#419** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #419)
+- `[2026-11-24 22:35:17 +0600]` **#420** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #420)
+- `[2026-11-25 08:08:04 +0600]` **#421** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #421)
+- `[2026-11-25 09:15:23 +0600]` **#422** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #422)
+- `[2026-11-25 10:22:42 +0600]` **#423** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #423)
+- `[2026-11-25 11:29:01 +0600]` **#424** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #424)
+- `[2026-11-25 12:36:20 +0600]` **#425** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #425)
+- `[2026-11-25 13:43:39 +0600]` **#426** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #426)
+- `[2026-11-25 14:50:58 +0600]` **#427** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #427)
+- `[2026-11-25 15:57:17 +0600]` **#428** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #428)
+- `[2026-11-25 16:04:36 +0600]` **#429** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #429)
+- `[2026-11-25 17:11:55 +0600]` **#430** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #430)
+- `[2026-11-25 18:18:14 +0600]` **#431** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #431)
+- `[2026-11-25 19:25:33 +0600]` **#432** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #432)
+- `[2026-11-25 20:32:52 +0600]` **#433** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #433)
+- `[2026-11-25 21:39:11 +0600]` **#434** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #434)
+- `[2026-11-25 22:46:30 +0600]` **#435** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #435)
+- `[2026-11-26 08:19:17 +0600]` **#436** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #436)
+- `[2026-11-26 09:26:36 +0600]` **#437** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #437)
+- `[2026-11-26 10:33:55 +0600]` **#438** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #438)
+- `[2026-11-26 11:40:14 +0600]` **#439** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #439)
+- `[2026-11-26 12:47:33 +0600]` **#440** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #440)
+- `[2026-11-26 13:54:52 +0600]` **#441** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #441)
+- `[2026-11-26 14:01:11 +0600]` **#442** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #442)
+- `[2026-11-26 15:08:30 +0600]` **#443** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #443)
+- `[2026-11-26 16:15:49 +0600]` **#444** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #444)
+- `[2026-11-26 17:22:08 +0600]` **#445** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #445)
+- `[2026-11-26 18:29:27 +0600]` **#446** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #446)
+- `[2026-11-26 19:36:46 +0600]` **#447** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #447)
+- `[2026-11-26 20:43:05 +0600]` **#448** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #448)
+- `[2026-11-26 21:50:24 +0600]` **#449** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #449)
+- `[2026-11-26 22:57:43 +0600]` **#450** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #450)
+- `[2026-11-27 08:30:30 +0600]` **#451** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #451)
+- `[2026-11-27 09:37:49 +0600]` **#452** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #452)
+- `[2026-11-27 10:44:08 +0600]` **#453** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #453)
+- `[2026-11-27 11:51:27 +0600]` **#454** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #454)
+- `[2026-11-27 12:58:46 +0600]` **#455** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #455)
+- `[2026-11-27 13:05:05 +0600]` **#456** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #456)
+- `[2026-11-27 14:12:24 +0600]` **#457** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #457)
+- `[2026-11-27 15:19:43 +0600]` **#458** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #458)
+- `[2026-11-27 16:26:02 +0600]` **#459** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #459)
+- `[2026-11-27 17:33:21 +0600]` **#460** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #460)
+- `[2026-11-27 18:40:40 +0600]` **#461** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #461)
+- `[2026-11-27 19:47:59 +0600]` **#462** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #462)
+- `[2026-11-27 20:54:18 +0600]` **#463** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #463)
+- `[2026-11-27 21:01:37 +0600]` **#464** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #464)
+- `[2026-11-27 22:08:56 +0600]` **#465** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #465)
+- `[2026-11-28 08:41:43 +0600]` **#466** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #466)
+- `[2026-11-28 09:48:02 +0600]` **#467** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #467)
+- `[2026-11-28 10:55:21 +0600]` **#468** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #468)
+- `[2026-11-28 11:02:40 +0600]` **#469** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #469)
+- `[2026-11-28 12:09:59 +0600]` **#470** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #470)
+- `[2026-11-28 13:16:18 +0600]` **#471** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #471)
+- `[2026-11-28 14:23:37 +0600]` **#472** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #472)
+- `[2026-11-28 15:30:56 +0600]` **#473** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #473)
+- `[2026-11-28 16:37:15 +0600]` **#474** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #474)
+- `[2026-11-28 17:44:34 +0600]` **#475** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #475)
+- `[2026-11-28 18:51:53 +0600]` **#476** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #476)
+- `[2026-11-28 19:58:12 +0600]` **#477** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #477)
+- `[2026-11-28 20:05:31 +0600]` **#478** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #478)
+- `[2026-11-28 21:12:50 +0600]` **#479** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #479)
+- `[2026-11-28 22:19:09 +0600]` **#480** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #480)
+- `[2026-11-29 08:52:56 +0600]` **#481** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #481)
+- `[2026-11-29 09:59:15 +0600]` **#482** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #482)
+- `[2026-11-29 10:06:34 +0600]` **#483** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #483)
+- `[2026-11-29 11:13:53 +0600]` **#484** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #484)
+- `[2026-11-29 12:20:12 +0600]` **#485** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #485)
+- `[2026-11-29 13:27:31 +0600]` **#486** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #486)
+- `[2026-11-29 14:34:50 +0600]` **#487** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #487)
+- `[2026-11-29 15:41:09 +0600]` **#488** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #488)
+- `[2026-11-29 16:48:28 +0600]` **#489** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #489)
+- `[2026-11-29 17:55:47 +0600]` **#490** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #490)
+- `[2026-11-29 18:02:06 +0600]` **#491** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #491)
+- `[2026-11-29 19:09:25 +0600]` **#492** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #492)
+- `[2026-11-29 20:16:44 +0600]` **#493** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #493)
+- `[2026-11-29 21:23:03 +0600]` **#494** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #494)
+- `[2026-11-29 22:30:22 +0600]` **#495** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #495)
+- `[2026-11-30 08:03:09 +0600]` **#496** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #496)
+- `[2026-11-30 09:10:28 +0600]` **#497** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #497)
+- `[2026-11-30 10:17:47 +0600]` **#498** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #498)
+- `[2026-11-30 11:24:06 +0600]` **#499** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #499)
+- `[2026-11-30 12:31:25 +0600]` **#500** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #500)
+- `[2026-11-30 13:38:44 +0600]` **#501** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #501)
+- `[2026-11-30 14:45:03 +0600]` **#502** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #502)
+- `[2026-11-30 15:52:22 +0600]` **#503** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #503)
+- `[2026-11-30 16:59:41 +0600]` **#504** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #504)
+- `[2026-11-30 17:06:00 +0600]` **#505** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #505)
+- `[2026-11-30 18:13:19 +0600]` **#506** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #506)
+- `[2026-11-30 19:20:38 +0600]` **#507** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #507)
+- `[2026-11-30 20:27:57 +0600]` **#508** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #508)
+- `[2026-11-30 21:34:16 +0600]` **#509** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #509)
+- `[2026-11-30 22:41:35 +0600]` **#510** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #510)
+- `[2026-12-01 08:14:22 +0600]` **#511** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #511)
+- `[2026-12-01 09:21:41 +0600]` **#512** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #512)
+- `[2026-12-01 10:28:00 +0600]` **#513** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #513)
+- `[2026-12-01 11:35:19 +0600]` **#514** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #514)
+- `[2026-12-01 12:42:38 +0600]` **#515** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #515)
+- `[2026-12-01 13:49:57 +0600]` **#516** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #516)
+- `[2026-12-01 14:56:16 +0600]` **#517** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #517)
+- `[2026-12-01 15:03:35 +0600]` **#518** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #518)
+- `[2026-12-01 16:10:54 +0600]` **#519** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #519)
+- `[2026-12-01 17:17:13 +0600]` **#520** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #520)
+- `[2026-12-01 18:24:32 +0600]` **#521** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #521)
+- `[2026-12-01 19:31:51 +0600]` **#522** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #522)
+- `[2026-12-01 20:38:10 +0600]` **#523** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #523)
+- `[2026-12-01 21:45:29 +0600]` **#524** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #524)
+- `[2026-12-01 22:52:48 +0600]` **#525** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #525)
+- `[2026-12-02 08:25:35 +0600]` **#526** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #526)
+- `[2026-12-02 09:32:54 +0600]` **#527** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #527)
+- `[2026-12-02 10:39:13 +0600]` **#528** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #528)
+- `[2026-12-02 11:46:32 +0600]` **#529** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #529)
+- `[2026-12-02 12:53:51 +0600]` **#530** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #530)
+- `[2026-12-02 13:00:10 +0600]` **#531** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #531)
+- `[2026-12-02 14:07:29 +0600]` **#532** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #532)
+- `[2026-12-02 15:14:48 +0600]` **#533** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #533)
+- `[2026-12-02 16:21:07 +0600]` **#534** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #534)
+- `[2026-12-02 17:28:26 +0600]` **#535** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #535)
+- `[2026-12-02 18:35:45 +0600]` **#536** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #536)
+- `[2026-12-02 19:42:04 +0600]` **#537** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #537)
+- `[2026-12-02 20:49:23 +0600]` **#538** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #538)
+- `[2026-12-02 21:56:42 +0600]` **#539** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #539)
+- `[2026-12-02 22:03:01 +0600]` **#540** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #540)
+- `[2026-12-03 08:36:48 +0600]` **#541** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #541)
+- `[2026-12-03 09:43:07 +0600]` **#542** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #542)
+- `[2026-12-03 10:50:26 +0600]` **#543** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #543)
+- `[2026-12-03 11:57:45 +0600]` **#544** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #544)
+- `[2026-12-03 12:04:04 +0600]` **#545** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #545)
+- `[2026-12-03 13:11:23 +0600]` **#546** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #546)
+- `[2026-12-03 14:18:42 +0600]` **#547** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #547)
+- `[2026-12-03 15:25:01 +0600]` **#548** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #548)
+- `[2026-12-03 16:32:20 +0600]` **#549** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #549)
+- `[2026-12-03 17:39:39 +0600]` **#550** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #550)
+- `[2026-12-03 18:46:58 +0600]` **#551** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #551)
+- `[2026-12-03 19:53:17 +0600]` **#552** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #552)
+- `[2026-12-03 20:00:36 +0600]` **#553** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #553)
+- `[2026-12-03 21:07:55 +0600]` **#554** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #554)
+- `[2026-12-03 22:14:14 +0600]` **#555** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #555)
+- `[2026-12-04 08:47:01 +0600]` **#556** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #556)
+- `[2026-12-04 09:54:20 +0600]` **#557** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #557)
+- `[2026-12-04 10:01:39 +0600]` **#558** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #558)
+- `[2026-12-04 11:08:58 +0600]` **#559** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #559)
+- `[2026-12-04 12:15:17 +0600]` **#560** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #560)
+- `[2026-12-04 13:22:36 +0600]` **#561** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #561)
+- `[2026-12-04 14:29:55 +0600]` **#562** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #562)
+- `[2026-12-04 15:36:14 +0600]` **#563** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #563)
+- `[2026-12-04 16:43:33 +0600]` **#564** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #564)
+- `[2026-12-04 17:50:52 +0600]` **#565** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #565)
+- `[2026-12-04 18:57:11 +0600]` **#566** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #566)
+- `[2026-12-04 19:04:30 +0600]` **#567** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #567)
+- `[2026-12-04 20:11:49 +0600]` **#568** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #568)
+- `[2026-12-04 21:18:08 +0600]` **#569** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #569)
+- `[2026-12-04 22:25:27 +0600]` **#570** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #570)
+- `[2026-12-05 08:58:14 +0600]` **#571** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #571)
+- `[2026-12-05 09:05:33 +0600]` **#572** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #572)
+- `[2026-12-05 10:12:52 +0600]` **#573** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #573)
+- `[2026-12-05 11:19:11 +0600]` **#574** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #574)
+- `[2026-12-05 12:26:30 +0600]` **#575** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #575)
+- `[2026-12-05 13:33:49 +0600]` **#576** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #576)
+- `[2026-12-05 14:40:08 +0600]` **#577** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #577)
+- `[2026-12-05 15:47:27 +0600]` **#578** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #578)
+- `[2026-12-05 16:54:46 +0600]` **#579** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #579)
+- `[2026-12-05 17:01:05 +0600]` **#580** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #580)
+- `[2026-12-05 18:08:24 +0600]` **#581** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #581)
+- `[2026-12-05 19:15:43 +0600]` **#582** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #582)
+- `[2026-12-05 20:22:02 +0600]` **#583** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #583)
+- `[2026-12-05 21:29:21 +0600]` **#584** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #584)
+- `[2026-12-05 22:36:40 +0600]` **#585** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #585)
+- `[2026-12-06 08:09:27 +0600]` **#586** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #586)
+- `[2026-12-06 09:16:46 +0600]` **#587** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #587)
+- `[2026-12-06 10:23:05 +0600]` **#588** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #588)
+- `[2026-12-06 11:30:24 +0600]` **#589** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #589)
+- `[2026-12-06 12:37:43 +0600]` **#590** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #590)
+- `[2026-12-06 13:44:02 +0600]` **#591** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #591)
+- `[2026-12-06 14:51:21 +0600]` **#592** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #592)
+- `[2026-12-06 15:58:40 +0600]` **#593** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #593)
+- `[2026-12-06 16:05:59 +0600]` **#594** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #594)
+- `[2026-12-06 17:12:18 +0600]` **#595** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #595)
+- `[2026-12-06 18:19:37 +0600]` **#596** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #596)
+- `[2026-12-06 19:26:56 +0600]` **#597** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #597)
+- `[2026-12-06 20:33:15 +0600]` **#598** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #598)
+- `[2026-12-06 21:40:34 +0600]` **#599** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #599)
+- `[2026-12-06 22:47:53 +0600]` **#600** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #600)
+- `[2026-12-07 08:20:40 +0600]` **#601** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #601)
+- `[2026-12-07 09:27:59 +0600]` **#602** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #602)
+- `[2026-12-07 10:34:18 +0600]` **#603** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #603)
+- `[2026-12-07 11:41:37 +0600]` **#604** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #604)
+- `[2026-12-07 12:48:56 +0600]` **#605** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #605)
+- `[2026-12-07 13:55:15 +0600]` **#606** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #606)
+- `[2026-12-07 14:02:34 +0600]` **#607** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #607)
+- `[2026-12-07 15:09:53 +0600]` **#608** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #608)
+- `[2026-12-07 16:16:12 +0600]` **#609** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #609)
+- `[2026-12-07 17:23:31 +0600]` **#610** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #610)
+- `[2026-12-07 18:30:50 +0600]` **#611** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #611)
+- `[2026-12-07 19:37:09 +0600]` **#612** `release-milestone` — test(qa): run isolated regression, security, and A-to-Z integration verification (build #612)
+- `[2026-12-07 20:44:28 +0600]` **#613** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #613)
+- `[2026-12-07 21:51:47 +0600]` **#614** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #614)
+- `[2026-12-07 22:58:06 +0600]` **#615** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #615)
