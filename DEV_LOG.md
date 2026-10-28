@@ -20,3 +20,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-10-28 18:30:45 +0600]` **#016** `assets/css/theme.css` — style(assets): add theme.css static resource
 - `[2026-10-28 19:12:04 +0600]` **#017** `assets/images/admin_avatar.jpg` — style(assets): add admin_avatar.jpg static resource
 - `[2026-10-28 19:54:23 +0600]` **#018** `assets/images/admin_avatar.png` — style(assets): add admin_avatar.png static resource
+- `[2026-10-28 20:36:42 +0600]` **#019** `assets/images/logo.jpg` — style(assets): add logo.jpg static resource
