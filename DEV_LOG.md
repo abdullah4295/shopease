@@ -13,3 +13,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-10-28 13:36:32 +0600]` **#009** `api/csrf.php` — feat(api): implement csrf.php endpoint
 - `[2026-10-28 14:18:51 +0600]` **#010** `api/customers.php` — feat(api): implement customers.php endpoint
 - `[2026-10-28 15:00:10 +0600]` **#011** `api/daily_closing.php` — feat(api): implement daily_closing.php endpoint
+- `[2026-10-28 15:42:29 +0600]` **#012** `api/hold_bill.php` — feat(api): implement hold_bill.php endpoint
