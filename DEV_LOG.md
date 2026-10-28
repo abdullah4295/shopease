@@ -22,3 +22,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-10-28 19:54:23 +0600]` **#018** `assets/images/admin_avatar.png` — style(assets): add admin_avatar.png static resource
 - `[2026-10-28 20:36:42 +0600]` **#019** `assets/images/logo.jpg` — style(assets): add logo.jpg static resource
 - `[2026-10-28 21:18:01 +0600]` **#020** `assets/images/logo.png` — style(assets): add logo.png static resource
+- `[2026-10-28 22:00:20 +0600]` **#021** `assets/images/shopease-mark.png` — style(assets): add shopease-mark.png static resource
