@@ -1,0 +1,32 @@
+# ShopEase - Web Access Control & Security Directives
+
+# Disable directory browsing
+Options -Indexes
+
+# Block access to sensitive file types
+<FilesMatch "(^\.|\.(log|env|sql|ini|sh|md|jsonl|bak|example|dbml)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Explicitly block .env files
+<Files ".env*">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</Files>
+
+# Block web access to internal source and storage directories
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(classes|config|includes|scratch|sql|storage|tests)(/|$) - [F,L]
+</IfModule>
