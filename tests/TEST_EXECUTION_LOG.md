@@ -38,3 +38,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-10-29 17:20:54 +0600]` **#034** `assets/uploads/products/deskmat.jpg` — style(assets): include deskmat.jpg static resource (PASS)
 - `[2026-10-29 18:03:11 +0600]` **#035** `assets/uploads/products/diffuser.jpg` — style(assets): include diffuser.jpg static resource (PASS)
 - `[2026-10-29 18:46:28 +0600]` **#036** `assets/uploads/products/earbuds.jpg` — style(assets): include earbuds.jpg static resource (PASS)
+- `[2026-10-29 19:29:45 +0600]` **#037** `assets/uploads/products/ferrero_rocher.png` — style(assets): include ferrero_rocher.png static resource (PASS)
