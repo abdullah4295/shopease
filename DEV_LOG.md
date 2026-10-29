@@ -37,3 +37,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-10-29 15:13:04 +0600]` **#033** `assets/uploads/products/deskmat.jpg` — style(assets): add deskmat.jpg static resource
 - `[2026-10-29 16:01:23 +0600]` **#034** `assets/uploads/products/diffuser.jpg` — style(assets): add diffuser.jpg static resource
 - `[2026-10-29 16:49:42 +0600]` **#035** `assets/uploads/products/earbuds.jpg` — style(assets): add earbuds.jpg static resource
+- `[2026-10-29 17:37:01 +0600]` **#036** `assets/uploads/products/ferrero_rocher.png` — style(assets): add ferrero_rocher.png static resource
