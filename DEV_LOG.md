@@ -29,3 +29,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-10-29 08:49:32 +0600]` **#025** `assets/js/qrcode.min.js` — style(assets): add qrcode.min.js static resource
 - `[2026-10-29 09:37:51 +0600]` **#026** `assets/js/showroom_3d.js` — style(assets): add showroom_3d.js static resource
 - `[2026-10-29 10:25:10 +0600]` **#027** `assets/js/tilt.js` — style(assets): add tilt.js static resource
+- `[2026-10-29 11:13:29 +0600]` **#028** `assets/uploads/.htaccess` — style(assets): add .htaccess static resource
