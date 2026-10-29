@@ -31,3 +31,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-10-29 12:19:55 +0600]` **#027** `assets/js/showroom_3d.js` — style(assets): include showroom_3d.js static resource (PASS)
 - `[2026-10-29 13:02:12 +0600]` **#028** `assets/js/tilt.js` — style(assets): include tilt.js static resource (PASS)
 - `[2026-10-29 13:45:29 +0600]` **#029** `assets/uploads/.htaccess` — style(assets): include .htaccess static resource (PASS)
+- `[2026-10-29 14:28:46 +0600]` **#030** `assets/uploads/products/cable.jpg` — style(assets): include cable.jpg static resource (PASS)
