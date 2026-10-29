@@ -24,3 +24,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-10-28 23:12:23 +0600]` **#020** `assets/images/logo.jpg` — style(assets): include logo.jpg static resource (PASS)
 - `[2026-10-29 08:01:13 +0600]` **#021** `assets/images/logo.png` — style(assets): include logo.png static resource (PASS)
 - `[2026-10-29 08:44:30 +0600]` **#022** `assets/images/shopease-mark.png` — style(assets): include shopease-mark.png static resource (PASS)
+- `[2026-10-29 09:27:47 +0600]` **#023** `assets/js/hero_3d.js` — style(assets): include hero_3d.js static resource (PASS)
