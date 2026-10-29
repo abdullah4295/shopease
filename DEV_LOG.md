@@ -27,3 +27,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-10-28 23:24:58 +0600]` **#023** `assets/js/mobile-nav.js` — style(assets): add mobile-nav.js static resource
 - `[2026-10-29 08:01:13 +0600]` **#024** `assets/js/pos.js` — style(assets): add pos.js static resource
 - `[2026-10-29 08:49:32 +0600]` **#025** `assets/js/qrcode.min.js` — style(assets): add qrcode.min.js static resource
+- `[2026-10-29 09:37:51 +0600]` **#026** `assets/js/showroom_3d.js` — style(assets): add showroom_3d.js static resource
