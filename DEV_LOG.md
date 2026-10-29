@@ -30,3 +30,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-10-29 09:37:51 +0600]` **#026** `assets/js/showroom_3d.js` — style(assets): add showroom_3d.js static resource
 - `[2026-10-29 10:25:10 +0600]` **#027** `assets/js/tilt.js` — style(assets): add tilt.js static resource
 - `[2026-10-29 11:13:29 +0600]` **#028** `assets/uploads/.htaccess` — style(assets): add .htaccess static resource
+- `[2026-10-29 12:01:48 +0600]` **#029** `assets/uploads/products/cable.jpg` — style(assets): add cable.jpg static resource
