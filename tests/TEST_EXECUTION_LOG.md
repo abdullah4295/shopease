@@ -47,3 +47,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-10-30 08:02:26 +0600]` **#043** `assets/uploads/products/laptoparm.jpg` — style(assets): include laptoparm.jpg static resource (PASS)
 - `[2026-10-30 09:06:43 +0600]` **#044** `assets/uploads/products/lightbar.jpg` — style(assets): include lightbar.jpg static resource (PASS)
 - `[2026-10-30 10:10:00 +0600]` **#045** `assets/uploads/products/lighttube.jpg` — style(assets): include lighttube.jpg static resource (PASS)
+- `[2026-10-30 11:14:17 +0600]` **#046** `assets/uploads/products/lindt_dark.png` — style(assets): include lindt_dark.png static resource (PASS)
