@@ -83,3 +83,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-10-31 18:47:05 +0600]` **#079** `classes/Sale.php` — feat(domain): implement Sale.php module
 - `[2026-10-31 19:33:24 +0600]` **#080** `classes/SalesReturn.php` — feat(domain): implement SalesReturn.php module
 - `[2026-10-31 20:19:43 +0600]` **#081** `classes/Supplier.php` — feat(domain): implement Supplier.php module
+- `[2026-10-31 21:05:02 +0600]` **#082** `classes/Upload.php` — feat(domain): implement Upload.php module
