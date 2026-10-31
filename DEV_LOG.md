@@ -81,3 +81,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-10-31 17:15:27 +0600]` **#077** `classes/PurchaseOrder.php` — feat(domain): implement PurchaseOrder.php module
 - `[2026-10-31 18:01:46 +0600]` **#078** `classes/Report.php` — feat(domain): implement Report.php module
 - `[2026-10-31 18:47:05 +0600]` **#079** `classes/Sale.php` — feat(domain): implement Sale.php module
+- `[2026-10-31 19:33:24 +0600]` **#080** `classes/SalesReturn.php` — feat(domain): implement SalesReturn.php module
