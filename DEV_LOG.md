@@ -67,3 +67,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-10-30 22:36:27 +0600]` **#063** `classes/Backup.php` — feat(domain): implement Backup.php module
 - `[2026-10-30 23:22:46 +0600]` **#064** `classes/Branch.php` — feat(domain): implement Branch.php module
 - `[2026-10-31 08:03:39 +0600]` **#065** `classes/Cart.php` — feat(domain): implement Cart.php module
+- `[2026-10-31 08:49:58 +0600]` **#066** `classes/Category.php` — feat(domain): implement Category.php module
