@@ -99,3 +99,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-01 14:22:43 +0600]` **#095** `java-tests/BlackBoxAndWhiteBoxTests.java` — test(java): add BlackBoxAndWhiteBoxTests.java to unified Java QA suite
 - `[2026-11-01 15:04:02 +0600]` **#096** `java-tests/LiveSystemIntegrationTests.java` — test(java): add LiveSystemIntegrationTests.java to unified Java QA suite
 - `[2026-11-01 15:46:21 +0600]` **#097** `java-tests/MutationTests.java` — test(java): add MutationTests.java to unified Java QA suite
+- `[2026-11-01 16:28:40 +0600]` **#098** `java-tests/ShopEaseAllTestsRunner.java` — test(java): add ShopEaseAllTestsRunner.java to unified Java QA suite
