@@ -97,3 +97,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-01 12:58:05 +0600]` **#093** `includes/topbar.php` — feat(includes): add shared topbar.php component
 - `[2026-11-01 13:40:24 +0600]` **#094** `index.php` — chore(root): integrate index.php
 - `[2026-11-01 14:22:43 +0600]` **#095** `java-tests/BlackBoxAndWhiteBoxTests.java` — test(java): add BlackBoxAndWhiteBoxTests.java to unified Java QA suite
+- `[2026-11-01 15:04:02 +0600]` **#096** `java-tests/LiveSystemIntegrationTests.java` — test(java): add LiveSystemIntegrationTests.java to unified Java QA suite
