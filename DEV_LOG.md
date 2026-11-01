@@ -95,3 +95,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-01 11:34:27 +0600]` **#091** `includes/product_modals.php` — feat(includes): add shared product_modals.php component
 - `[2026-11-01 12:16:46 +0600]` **#092** `includes/sidebar.php` — feat(includes): add shared sidebar.php component
 - `[2026-11-01 12:58:05 +0600]` **#093** `includes/topbar.php` — feat(includes): add shared topbar.php component
+- `[2026-11-01 13:40:24 +0600]` **#094** `index.php` — chore(root): integrate index.php
