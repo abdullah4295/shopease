@@ -101,3 +101,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-01 15:46:21 +0600]` **#097** `java-tests/MutationTests.java` — test(java): add MutationTests.java to unified Java QA suite
 - `[2026-11-01 16:28:40 +0600]` **#098** `java-tests/ShopEaseAllTestsRunner.java` — test(java): add ShopEaseAllTestsRunner.java to unified Java QA suite
 - `[2026-11-01 17:10:59 +0600]` **#099** `java-tests/ShopEaseLogicModel.java` — test(java): add ShopEaseLogicModel.java to unified Java QA suite
+- `[2026-11-01 17:52:18 +0600]` **#100** `login.php` — chore(root): integrate login.php
