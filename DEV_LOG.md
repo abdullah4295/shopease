@@ -89,3 +89,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-10-31 23:23:59 +0600]` **#085** `includes/error_handler.php` — feat(includes): add shared error_handler.php component
 - `[2026-11-01 08:04:52 +0600]` **#086** `includes/footer.php` — feat(includes): add shared footer.php component
 - `[2026-11-01 08:46:11 +0600]` **#087** `includes/header.php` — feat(includes): add shared header.php component
+- `[2026-11-01 09:28:30 +0600]` **#088** `includes/lang.php` — feat(includes): add shared lang.php component
