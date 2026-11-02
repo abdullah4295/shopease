@@ -97,3 +97,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-11-02 09:01:22 +0600]` **#093** `includes/sidebar.php` — feat(includes): add and verify sidebar.php in testing branch (PASS)
 - `[2026-11-02 09:57:39 +0600]` **#094** `includes/topbar.php` — feat(includes): add and verify topbar.php in testing branch (PASS)
 - `[2026-11-02 10:53:56 +0600]` **#095** `index.php` — chore(core): add and verify index.php (PASS)
+- `[2026-11-02 11:49:13 +0600]` **#096** `login.php` — chore(core): add and verify login.php (PASS)
