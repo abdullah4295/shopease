@@ -99,3 +99,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-11-02 10:53:56 +0600]` **#095** `index.php` — chore(core): add and verify index.php (PASS)
 - `[2026-11-02 11:49:13 +0600]` **#096** `login.php` — chore(core): add and verify login.php (PASS)
 - `[2026-11-02 12:45:30 +0600]` **#097** `logout.php` — chore(core): add and verify logout.php (PASS)
+- `[2026-11-02 13:41:47 +0600]` **#098** `manifest.json` — chore(core): add and verify manifest.json (PASS)
