@@ -126,3 +126,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-02 18:03:12 +0600]` **#122** `pages/sales.php` — feat(pages): build sales.php view and controller
 - `[2026-11-02 18:49:31 +0600]` **#123** `pages/showroom.php` — feat(pages): build showroom.php view and controller
 - `[2026-11-02 19:35:50 +0600]` **#124** `pages/suppliers.php` — feat(pages): build suppliers.php view and controller
+- `[2026-11-02 20:21:09 +0600]` **#125** `router.php` — chore(root): integrate router.php
