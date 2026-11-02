@@ -108,3 +108,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-11-02 19:17:29 +0600]` **#104** `pages/customers.php` — feat(pages): add and verify customers.php in testing branch (PASS)
 - `[2026-11-02 20:13:46 +0600]` **#105** `pages/daily_closing.php` — feat(pages): add and verify daily_closing.php in testing branch (PASS)
 - `[2026-11-02 21:09:03 +0600]` **#106** `pages/dashboard.php` — feat(pages): add and verify dashboard.php in testing branch (PASS)
+- `[2026-11-02 22:05:20 +0600]` **#107** `pages/expenses.php` — feat(pages): add and verify expenses.php in testing branch (PASS)
