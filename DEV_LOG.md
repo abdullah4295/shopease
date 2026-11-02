@@ -130,3 +130,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-02 21:07:28 +0600]` **#126** `shopease_full_ui.html` — chore(root): integrate shopease_full_ui.html
 - `[2026-11-02 21:53:47 +0600]` **#127** `signup.php` — chore(root): integrate signup.php
 - `[2026-11-02 22:39:06 +0600]` **#128** `sql/add_chocolates.sql` — feat(sql): add add_chocolates.sql
+- `[2026-11-02 23:25:25 +0600]` **#129** `sql/migrations/002_enterprise_features.sql` — feat(sql/migrations): add 002_enterprise_features.sql
