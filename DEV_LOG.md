@@ -123,3 +123,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-02 15:45:15 +0600]` **#119** `pages/purchases.php` — feat(pages): build purchases.php view and controller
 - `[2026-11-02 16:31:34 +0600]` **#120** `pages/reset_password.php` — feat(pages): build reset_password.php view and controller
 - `[2026-11-02 17:17:53 +0600]` **#121** `pages/returns.php` — feat(pages): build returns.php view and controller
+- `[2026-11-02 18:03:12 +0600]` **#122** `pages/sales.php` — feat(pages): build sales.php view and controller
