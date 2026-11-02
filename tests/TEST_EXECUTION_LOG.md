@@ -105,3 +105,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-11-02 16:29:38 +0600]` **#101** `pages/barcode_labels.php` — feat(pages): add and verify barcode_labels.php in testing branch (PASS)
 - `[2026-11-02 17:25:55 +0600]` **#102** `pages/branches.php` — feat(pages): add and verify branches.php in testing branch (PASS)
 - `[2026-11-02 18:21:12 +0600]` **#103** `pages/categories.php` — feat(pages): add and verify categories.php in testing branch (PASS)
+- `[2026-11-02 19:17:29 +0600]` **#104** `pages/customers.php` — feat(pages): add and verify customers.php in testing branch (PASS)
