@@ -133,3 +133,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-02 23:25:25 +0600]` **#129** `sql/migrations/002_enterprise_features.sql` — feat(sql/migrations): add 002_enterprise_features.sql
 - `[2026-11-03 08:06:18 +0600]` **#130** `sql/migrations/20261115_release_hardening.php` — feat(sql/migrations): add 20261115_release_hardening.php
 - `[2026-11-03 08:52:37 +0600]` **#131** `sql/reset.sql` — feat(sql): add reset.sql
+- `[2026-11-03 09:38:56 +0600]` **#132** `sql/schema.dbml` — feat(sql): add schema.dbml
