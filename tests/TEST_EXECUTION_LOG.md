@@ -125,3 +125,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-11-03 18:06:42 +0600]` **#121** `router.php` — chore(core): add and verify router.php (PASS)
 - `[2026-11-03 18:56:59 +0600]` **#122** `shopease_full_ui.html` — chore(core): add and verify shopease_full_ui.html (PASS)
 - `[2026-11-03 19:46:16 +0600]` **#123** `signup.php` — chore(core): add and verify signup.php (PASS)
+- `[2026-11-03 20:36:33 +0600]` **#124** `sql/add_chocolates.sql` — feat(sql): add and verify add_chocolates.sql in testing branch (PASS)
