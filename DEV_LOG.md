@@ -137,3 +137,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-03 10:24:15 +0600]` **#133** `sql/schema.sql` — feat(sql): add schema.sql
 - `[2026-11-03 11:10:34 +0600]` **#134** `sql/seed.sql` — feat(sql): add seed.sql
 - `[2026-11-03 11:56:53 +0600]` **#135** `storage/.htaccess` — feat(storage): add .htaccess
+- `[2026-11-03 12:42:12 +0600]` **#136** `storage/backups/.htaccess` — feat(storage/backups): add .htaccess
