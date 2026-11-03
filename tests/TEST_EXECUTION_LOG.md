@@ -120,3 +120,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-11-03 13:56:17 +0600]` **#116** `pages/reset_password.php` — feat(pages): add and verify reset_password.php in testing branch (PASS)
 - `[2026-11-03 14:46:34 +0600]` **#117** `pages/returns.php` — feat(pages): add and verify returns.php in testing branch (PASS)
 - `[2026-11-03 15:36:51 +0600]` **#118** `pages/sales.php` — feat(pages): add and verify sales.php in testing branch (PASS)
+- `[2026-11-03 16:26:08 +0600]` **#119** `pages/showroom.php` — feat(pages): add and verify showroom.php in testing branch (PASS)
