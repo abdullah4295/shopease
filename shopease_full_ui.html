@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - 3D Shop Inventory & POS Management System (Full UI)</title>
+    
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap Grid & Utilities -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-grid.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-utilities.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google <model-viewer> for 3D Product & AR Rendering -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+    <!-- Chart.js 4 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+
+    <style>
+        :root {
+            --bg: #F6F5FB;
+            --surface: #FFFFFF;
+            --ink: #14131F;
+            --muted: #6B6B7D;
+            --border: #E7E5F2;
+            --primary: #5B4FE8;
+            --primary-grad: linear-gradient(135deg, #6D5BF0 0%, #9333EA 100%);
+            --sidebar-bg: #14121F;
+            --success: #15A35A;
+            --success-bg: #E6F7EC;
+            --warning: #F2994A;
+            --warning-bg: #FFF3E6;
+            --danger: #E5484D;
+            --danger-bg: #FDECEC;
+            --radius-card: 16px;
+            --radius-lg: 20px;
+            --radius-pill: 999px;
+            --shadow-card: 0 2px 10px rgba(20, 19, 31, 0.04);
+            --shadow-cta: 0 10px 24px rgba(109, 91, 240, 0.35);
+            --sidebar-width: 230px;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0F0E17;
+            --surface: #1A1826;
+            --ink: #F0EDFD;
+            --muted: #9592A6;
+            --border: #2C293E;
+            --sidebar-bg: #0A0910;
+            --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.45);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            font-size: 14px;
+            line-height: 1.5;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-heading, .kpi-num, .total-val {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+        }
+
+        .grad-text {
+            background: var(--primary-grad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .se-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            transition: transform 180ms ease, box-shadow 180ms ease;
+        }
+        .se-card:hover {
+            box-shadow: 0 8px 24px rgba(109, 91, 240, 0.08);
+        }
+        .se-card-lg { border-radius: var(--radius-lg); }
+
+        .btn-primary-grad {
+            background: var(--primary-grad);
+            color: #FFFFFF !important;
+            border: none;
+            border-radius: var(--radius-pill);
+            font-weight: 600;
+            font-size: 13.5px;
+            padding: 9px 20px;
+            box-shadow: var(--shadow-cta);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: opacity 180ms ease, transform 180ms ease;
+        }
+        .btn-primary-grad:hover { opacity: 0.94; transform: translateY(-1px); }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--ink);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-pill);
+            font-weight: 600;
+            font-size: 13.5px;
+            padding: 8px 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 180ms ease;
+        }
+        .btn-ghost:hover { background: rgba(20, 19, 31, 0.04); border-color: var(--muted); }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .status-pill.success { background: var(--success-bg); color: var(--success); }
+        .status-pill.warning { background: var(--warning-bg); color: var(--warning); }
+        .status-pill.danger  { background: var(--danger-bg);  color: var(--danger); }
+        .status-pill.neutral { background: var(--bg);         color: var(--muted); }
+
+        .se-input {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-size: 13.5px;
+            color: var(--ink);
+            outline: none;
+            transition: border-color 180ms ease, box-shadow 180ms ease;
+        }
+        .se-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(109, 91, 240, 0.16);
+        }
+        .se-input-pill {
+            border-radius: var(--radius-pill);
+            background: var(--bg);
+            border: 1px solid transparent;
+        }
+        .se-input-pill:focus {
+            background: var(--surface);
+            border-color: var(--primary);
+        }
+
+        /* App Layout Shell */
+        .app-shell { display: flex; min-height: 100vh; }
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--sidebar-bg);
+            color: #FFFFFF;
+            position: fixed;
+            top: 0; bottom: 0; left: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px 16px;
+        }
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            padding: 0 8px 24px 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .brand-icon-box {
+            width: 34px; height: 34px;
+            background: var(--primary-grad);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+        .brand-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 19px;
+            color: #FFFFFF;
+        }
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-top: 18px;
+        }
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            color: rgba(255, 255, 255, 0.65);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 13.5px;
+            transition: all 180ms ease;
+            cursor: pointer;
+        }
+        .sidebar-item:hover, .sidebar-item.active {
+            background: rgba(255, 255, 255, 0.08);
+            color: #FFFFFF;
+        }
+        .sidebar-item.active {
+            background: var(--primary);
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+        .sidebar-item svg { width: 18px; height: 18px; }
+
+        .main-wrapper {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .topbar {
+            height: 64px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+        .content-body { padding: 26px 28px; flex: 1; }
+
+        .payment-tab {
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            padding: 6px 12px;
+            border-radius: var(--radius-pill);
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--muted);
+            transition: all 160ms ease;
+        }
+        .payment-tab.active {
+            background: var(--surface);
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .tab-view { display: none; }
+        .tab-view.active { display: block; animation: fadeIn 0.2s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="app-shell">
+    <!-- 1. Fixed Dark Sidebar -->
+    <aside class="sidebar">
+        <div>
+            <a href="#" class="sidebar-brand">
+                <div class="brand-icon-box">S</div>
+                <span class="brand-text">ShopEase</span>
+            </a>
+            <nav class="sidebar-nav">
+                <a class="sidebar-item active" onclick="switchTab('dashboard', this)">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a class="sidebar-item" onclick="switchTab('pos', this)">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    <span>3D POS Terminal</span>
+                </a>
+                <a class="sidebar-item" onclick="switchTab('products', this)">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                    <span>Products & 3D</span>
+                </a>
+                <a class="sidebar-item" onclick="switchTab('sales', this)">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    <span>Sales & Invoices</span>
+                </a>
+                <a class="sidebar-item" onclick="switchTab('expenses', this)">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"></path></svg>
+                    <span>Expenses</span>
+                </a>
+                <a class="sidebar-item" onclick="switchTab('closing', this)">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span>Daily Closing</span>
+                </a>
+            </nav>
+        </div>
+        
+        <div style="background: rgba(255,255,255,0.06); border-radius: 14px; padding: 12px; display: flex; align-items: center; gap: 10px;">
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--primary-grad); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">A</div>
+            <div>
+                <div style="font-weight: 600; font-size: 13px;">Abdullah Admin</div>
+                <div style="font-size: 11px; color: rgba(255,255,255,0.5);">System Administrator</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 2. Main Wrapper -->
+    <div class="main-wrapper">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div style="position: relative; width: 320px;">
+                <svg style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--muted);" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                <input type="text" class="se-input se-input-pill" style="padding-left: 38px; height: 38px;" placeholder="Search SKU, customer, invoice...">
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <button type="button" class="btn-ghost" style="padding: 7px 14px; font-size: 12.5px;" onclick="toggleTheme()">
+                    <i class="bi bi-moon-stars me-1"></i> <span id="themeBtnText">Dark Mode</span>
+                </button>
+                <span class="status-pill success">
+                    <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--success); display: inline-block;"></span>
+                    POS Online (৳ BDT)
+                </span>
+            </div>
+        </header>
+
+        <!-- Content Body -->
+        <main class="content-body">
+            
+            <!-- VIEW 1: DASHBOARD -->
+            <div id="view-dashboard" class="tab-view active">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h1 class="h3 mb-1">Executive <span class="grad-text">Dashboard</span></h1>
+                        <p class="text-muted small mb-0">Live retail metrics, cashflow analytics, and inventory health.</p>
+                    </div>
+                </div>
+
+                <!-- 4 KPI Cards -->
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="se-card p-3 h-100">
+                            <span class="small text-muted fw-semibold d-block mb-1">Monthly Gross Sales</span>
+                            <div class="h3 mb-2 total-val">৳148,250.00</div>
+                            <span class="status-pill success" style="font-size: 11px;">+14.2% vs last mo</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="se-card p-3 h-100">
+                            <span class="small text-muted fw-semibold d-block mb-1">Operating Expenses</span>
+                            <div class="h3 mb-2 total-val text-danger">৳24,500.00</div>
+                            <span class="status-pill warning" style="font-size: 11px;">Within budget</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="se-card p-3 h-100">
+                            <span class="small text-muted fw-semibold d-block mb-1">Completed Orders</span>
+                            <div class="h3 mb-2 total-val">342</div>
+                            <span class="status-pill neutral" style="font-size: 11px;">Invoices issued</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="se-card p-3 h-100 text-white" style="background: var(--primary-grad); border: none;">
+                            <span class="small text-white-50 fw-semibold d-block mb-1">Estimated Net Profit</span>
+                            <div class="h3 mb-2 text-white total-val">৳62,400.00</div>
+                            <span class="status-pill" style="background: rgba(255,255,255,0.2); color: white; font-size: 11px;">42.1% Net Margin</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="row g-3">
+                    <div class="col-lg-8">
+                        <div class="se-card p-4">
+                            <h2 class="h6 mb-3">Revenue & Profit Overview (2026)</h2>
+                            <div style="height: 260px;">
+                                <canvas id="salesChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="se-card p-4">
+                            <h2 class="h6 mb-3">Expense Breakdown</h2>
+                            <div style="height: 260px;">
+                                <canvas id="expenseChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 2: 3D POS TERMINAL -->
+            <div id="view-pos" class="tab-view">
+                <div class="row g-3">
+                    <!-- Products Grid -->
+                    <div class="col-lg-8">
+                        <div class="se-card p-3 mb-3 d-flex justify-content-between align-items-center">
+                            <input type="text" class="se-input se-input-pill" style="max-width: 320px;" placeholder="Filter products...">
+                            <div class="d-flex gap-2">
+                                <span class="status-pill success" style="cursor: pointer;">All</span>
+                                <span class="status-pill neutral" style="cursor: pointer;">Beverages</span>
+                                <span class="status-pill neutral" style="cursor: pointer;">Electronics</span>
+                                <span class="status-pill neutral" style="cursor: pointer;">Confectionery</span>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <!-- Product 1 -->
+                            <div class="col-sm-6 col-md-4">
+                                <div class="se-card p-3 d-flex flex-column justify-content-between" style="cursor: pointer;" onclick="addToCart('Dark Chocolate 70%', 280)">
+                                    <div>
+                                        <div style="height: 110px; border-radius: 12px; background: rgba(109,91,240,0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+                                            <i class="bi bi-box-seam" style="font-size: 38px; color: var(--primary);"></i>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-baseline">
+                                            <span style="font-size: 11px; color: var(--muted); font-family: monospace;">SKU-CHOC-01</span>
+                                            <span class="status-pill success" style="padding: 1px 6px; font-size: 10px;">24 in stock</span>
+                                        </div>
+                                        <h3 class="h6 mb-1 mt-1" style="font-size: 14px;">Dark Chocolate 70%</h3>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center pt-2 border-top mt-2">
+                                        <span class="total-val" style="font-size: 16px; color: var(--primary);">৳280.00</span>
+                                        <button class="btn-primary-grad" style="padding: 4px 10px; font-size: 11.5px;">+ Add</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Product 2 -->
+                            <div class="col-sm-6 col-md-4">
+                                <div class="se-card p-3 d-flex flex-column justify-content-between" style="cursor: pointer;" onclick="addToCart('USB-C Fast Cable', 450)">
+                                    <div>
+                                        <div style="height: 110px; border-radius: 12px; background: rgba(147,51,234,0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+                                            <i class="bi bi-lightning-charge" style="font-size: 38px; color: #9333EA;"></i>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-baseline">
+                                            <span style="font-size: 11px; color: var(--muted); font-family: monospace;">SKU-ACC-04</span>
+                                            <span class="status-pill success" style="padding: 1px 6px; font-size: 10px;">40 in stock</span>
+                                        </div>
+                                        <h3 class="h6 mb-1 mt-1" style="font-size: 14px;">USB-C Fast Cable</h3>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center pt-2 border-top mt-2">
+                                        <span class="total-val" style="font-size: 16px; color: var(--primary);">৳450.00</span>
+                                        <button class="btn-primary-grad" style="padding: 4px 10px; font-size: 11.5px;">+ Add</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Product 3 -->
+                            <div class="col-sm-6 col-md-4">
+                                <div class="se-card p-3 d-flex flex-column justify-content-between" style="cursor: pointer;" onclick="addToCart('Wireless Earbuds Pro', 2200)">
+                                    <div>
+                                        <div style="height: 110px; border-radius: 12px; background: rgba(21,163,90,0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+                                            <i class="bi bi-headphones" style="font-size: 38px; color: var(--success);"></i>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-baseline">
+                                            <span style="font-size: 11px; color: var(--muted); font-family: monospace;">SKU-EAR-99</span>
+                                            <span class="status-pill warning" style="padding: 1px 6px; font-size: 10px;">Low: 3 left</span>
+                                        </div>
+                                        <h3 class="h6 mb-1 mt-1" style="font-size: 14px;">Wireless Earbuds Pro</h3>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center pt-2 border-top mt-2">
+                                        <span class="total-val" style="font-size: 16px; color: var(--primary);">৳2,200.00</span>
+                                        <button class="btn-primary-grad" style="padding: 4px 10px; font-size: 11.5px;">+ Add</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Cart Panel -->
+                    <div class="col-lg-4">
+                        <div class="se-card se-card-lg p-3 d-flex flex-column justify-content-between" style="min-height: 520px;">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
+                                    <h2 class="h5 mb-0">Order Summary</h2>
+                                    <button class="btn-ghost" style="padding: 2px 8px; font-size: 11px;" onclick="clearCart()">Clear</button>
+                                </div>
+
+                                <div class="mb-3">
+                                    <input type="text" class="se-input" placeholder="Customer Name (Walk-in)" style="padding: 6px 12px; font-size: 12px;">
+                                </div>
+
+                                <div id="cartList" style="max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
+                                    <div class="text-center text-muted py-4 small" id="emptyNotice">Cart is empty. Tap items to add.</div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="d-flex gap-1 p-1 mb-3 rounded-pill" style="background: var(--bg); border: 1px solid var(--border);">
+                                    <button class="payment-tab active flex-fill" onclick="setPay(this)">Cash</button>
+                                    <button class="payment-tab flex-fill" onclick="setPay(this)">Card</button>
+                                    <button class="payment-tab flex-fill" onclick="setPay(this)">bKash</button>
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-baseline pt-2 mb-3 border-top border-dashed">
+                                    <span class="fw-bold">Total Payable:</span>
+                                    <span class="total-val grad-text" id="cartTotal" style="font-size: 24px;">৳0.00</span>
+                                </div>
+
+                                <button class="btn-primary-grad w-100 py-2 mb-2" onclick="alert('Sale confirmed successfully! Receipt printing...')">
+                                    <span>Confirm Sale</span>
+                                </button>
+                                <button class="btn-ghost w-100 py-2" onclick="alert('Bill suspended under Held Bills [F8]')">
+                                    <span>Hold Bill (F8)</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 3: PRODUCTS INVENTORY -->
+            <div id="view-products" class="tab-view">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h1 class="h3 mb-1">Products & <span class="grad-text">Inventory</span></h1>
+                        <p class="text-muted small mb-0">Manage 3D models, barcode SKUs, and stock alert levels.</p>
+                    </div>
+                    <button class="btn-primary-grad" onclick="alert('Open Add Product Modal')">+ Add Product</button>
+                </div>
+
+                <div class="se-card overflow-hidden">
+                    <table class="w-100" style="border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: var(--bg); border-bottom: 1px solid var(--border); text-align: left; font-size: 12px; color: var(--muted);">
+                                <th style="padding: 12px 16px;">SKU</th>
+                                <th style="padding: 12px 16px;">Product Name</th>
+                                <th style="padding: 12px 16px;">Category</th>
+                                <th style="padding: 12px 16px;">Stock</th>
+                                <th style="padding: 12px 16px;">Price</th>
+                                <th style="padding: 12px 16px; text-align: right;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid var(--border);">
+                                <td style="padding: 14px 16px; font-family: monospace; font-weight: bold; color: var(--primary);">SKU-CHOC-01</td>
+                                <td style="padding: 14px 16px;">Dark Chocolate 70%</td>
+                                <td style="padding: 14px 16px;"><span class="status-pill neutral">Confectionery</span></td>
+                                <td style="padding: 14px 16px;"><span class="status-pill success">24 units</span></td>
+                                <td style="padding: 14px 16px; font-weight: bold;">৳280.00</td>
+                                <td style="padding: 14px 16px; text-align: right;"><button class="btn-ghost" style="padding: 4px 8px; font-size: 11px;">Edit</button></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border);">
+                                <td style="padding: 14px 16px; font-family: monospace; font-weight: bold; color: var(--primary);">SKU-ACC-04</td>
+                                <td style="padding: 14px 16px;">USB-C Fast Cable</td>
+                                <td style="padding: 14px 16px;"><span class="status-pill neutral">Accessories</span></td>
+                                <td style="padding: 14px 16px;"><span class="status-pill success">40 units</span></td>
+                                <td style="padding: 14px 16px; font-weight: bold;">৳450.00</td>
+                                <td style="padding: 14px 16px; text-align: right;"><button class="btn-ghost" style="padding: 4px 8px; font-size: 11px;">Edit</button></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 14px 16px; font-family: monospace; font-weight: bold; color: var(--primary);">SKU-EAR-99</td>
+                                <td style="padding: 14px 16px;">Wireless Earbuds Pro</td>
+                                <td style="padding: 14px 16px;"><span class="status-pill neutral">Electronics</span></td>
+                                <td style="padding: 14px 16px;"><span class="status-pill warning">Low: 3 left</span></td>
+                                <td style="padding: 14px 16px; font-weight: bold;">৳2,200.00</td>
+                                <td style="padding: 14px 16px; text-align: right;"><button class="btn-ghost" style="padding: 4px 8px; font-size: 11px;">Edit</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- VIEW 4: SALES & INVOICES -->
+            <div id="view-sales" class="tab-view">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h1 class="h3 mb-1">Sales & <span class="grad-text">Ledger</span></h1>
+                        <p class="text-muted small mb-0">Audit past sales invoices, cashier performance, and payments.</p>
+                    </div>
+                    <button class="btn-ghost">Export CSV</button>
+                </div>
+                <div class="se-card p-3 mb-3">
+                    <p class="mb-0 text-muted small">Showing last 3 completed invoices.</p>
+                </div>
+            </div>
+
+            <!-- VIEW 5: EXPENSES -->
+            <div id="view-expenses" class="tab-view">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h1 class="h3 mb-1">Operating <span class="grad-text">Expenses</span></h1>
+                        <p class="text-muted small mb-0">Record overhead expenses to calculate accurate net profit.</p>
+                    </div>
+                    <button class="btn-primary-grad">+ Log Expense</button>
+                </div>
+                <div class="se-card p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>Shop Electricity DESCO</strong>
+                            <div class="small text-muted">Utility • Nov 20, 2026</div>
+                        </div>
+                        <span class="total-val text-danger">৳4,250.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 6: DAILY CLOSING -->
+            <div id="view-closing" class="tab-view">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h1 class="h3 mb-1">Daily Register <span class="grad-text">Closing</span></h1>
+                        <p class="text-muted small mb-0">Cash drawer audit and immutable end-of-day register locking.</p>
+                    </div>
+                </div>
+                <div class="se-card p-4">
+                    <h2 class="h6 mb-3">Register Audit Summary</h2>
+                    <p class="text-muted small mb-4">Reconcile expected cash vs physically counted cash in the drawer.</p>
+                    <div class="d-flex justify-content-between py-2 border-bottom">
+                        <span>Expected Cash in Drawer:</span>
+                        <strong class="font-heading">৳12,850.00</strong>
+                    </div>
+                    <div class="d-flex justify-content-between py-2 border-bottom">
+                        <span>Card & bKash Digital Sales:</span>
+                        <strong class="font-heading">৳24,100.00</strong>
+                    </div>
+                    <button class="btn-primary-grad mt-4">Close & Lock Today's Register</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<script>
+    // Tab Switching
+    function switchTab(viewId, elem) {
+        document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+        document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+        document.getElementById('view-' + viewId).classList.add('active');
+        if (elem) elem.classList.add('active');
+    }
+
+    // Theme Toggle
+    function toggleTheme() {
+        const html = document.documentElement;
+        const current = html.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        document.getElementById('themeBtnText').textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+    }
+
+    // Interactive POS Cart
+    let cart = [];
+    function addToCart(name, price) {
+        cart.push({ name, price });
+        renderCart();
+    }
+    function clearCart() {
+        cart = [];
+        renderCart();
+    }
+    function renderCart() {
+        const list = document.getElementById('cartList');
+        const empty = document.getElementById('emptyNotice');
+        const total = document.getElementById('cartTotal');
+        list.innerHTML = '';
+        if (cart.length === 0) {
+            empty.style.display = 'block';
+            list.appendChild(empty);
+            total.textContent = '৳0.00';
+            return;
+        }
+        empty.style.display = 'none';
+        let sum = 0;
+        cart.forEach((item, idx) => {
+            sum += item.price;
+            const div = document.createElement('div');
+            div.className = 'd-flex justify-content-between align-items-center p-2 rounded';
+            div.style.background = 'var(--bg)';
+            div.innerHTML = `
+                <span class="small fw-semibold">${item.name}</span>
+                <span class="small fw-bold">৳${item.price.toFixed(2)}</span>
+            `;
+            list.appendChild(div);
+        });
+        total.textContent = '৳' + sum.toLocaleString('en-US', { minimumFractionDigits: 2 });
+    }
+
+    function setPay(btn) {
+        document.querySelectorAll('.payment-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    // Initialize Charts on Load
+    window.addEventListener('DOMContentLoaded', () => {
+        // Sales Bar Chart
+        const ctx = document.getElementById('salesChart')?.getContext('2d');
+        if (ctx) {
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
+                    datasets: [
+                        { label: 'Sales (৳)', data: [65000, 78000, 92000, 110000, 132000, 148250], backgroundColor: '#6D5BF0', borderRadius: 6 },
+                        { label: 'Net Profit (৳)', data: [24000, 31000, 39000, 48000, 56000, 62400], backgroundColor: '#9333EA', borderRadius: 6 }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        // Expense Donut Chart
+        const ctxDonut = document.getElementById('expenseChart')?.getContext('2d');
+        if (ctxDonut) {
+            new Chart(ctxDonut, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Rent', 'Utilities', 'Salaries', 'Supplies'],
+                    datasets: [{
+                        data: [12000, 4500, 6000, 2000],
+                        backgroundColor: ['#6D5BF0', '#15A35A', '#F2994A', '#E5484D']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, cutout: '70%' }
+            });
+        }
+    });
+</script>
+</body>
+</html>
