@@ -1,0 +1,1 @@
+shopease_csrf_token|s:64:"ccc80abfd07d332fb226c7a6d7c817adc23570c1a6dc3ca4348607307ee58e93";shopease_auth_user|a:8:{s:2:"id";i:1;s:4:"name";s:10:"Shop Admin";s:5:"email";s:20:"admin@shopease.local";s:4:"role";s:5:"admin";s:9:"is_active";i:1;s:13:"profile_photo";s:40:"assets/uploads/profiles/admin_avatar.png";s:5:"theme";s:5:"light";s:10:"created_at";s:19:"2026-11-14 20:30:55";}
