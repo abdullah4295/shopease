@@ -132,3 +132,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-11-04 08:07:31 +0600]` **#128** `sql/schema.dbml` — feat(sql): add and verify schema.dbml in testing branch (PASS)
 - `[2026-11-04 08:55:48 +0600]` **#129** `sql/schema.sql` — feat(sql): add and verify schema.sql in testing branch (PASS)
 - `[2026-11-04 09:43:05 +0600]` **#130** `sql/seed.sql` — feat(sql): add and verify seed.sql in testing branch (PASS)
+- `[2026-11-04 10:31:22 +0600]` **#131** `storage/.htaccess` — feat(storage): add and verify .htaccess in testing branch (PASS)
