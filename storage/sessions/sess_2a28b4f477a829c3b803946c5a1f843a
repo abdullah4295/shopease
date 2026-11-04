@@ -1,0 +1,1 @@
+shopease_auth_user|a:8:{s:2:"id";i:2;s:4:"role";s:7:"cashier";s:9:"is_active";i:1;s:4:"name";s:11:"Cashier One";s:5:"email";s:19:"cashier1@test.local";s:13:"profile_photo";N;s:5:"theme";s:5:"light";s:10:"created_at";s:19:"2026-12-03 19:20:17";}
