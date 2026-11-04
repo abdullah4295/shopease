@@ -129,3 +129,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-11-03 21:26:50 +0600]` **#125** `sql/migrations/002_enterprise_features.sql` — feat(sql/migrations): add and verify 002_enterprise_features.sql in testing branch (PASS)
 - `[2026-11-03 22:16:07 +0600]` **#126** `sql/migrations/20261115_release_hardening.php` — feat(sql/migrations): add and verify 20261115_release_hardening.php in testing branch (PASS)
 - `[2026-11-03 23:06:24 +0600]` **#127** `sql/reset.sql` — feat(sql): add and verify reset.sql in testing branch (PASS)
+- `[2026-11-04 08:07:31 +0600]` **#128** `sql/schema.dbml` — feat(sql): add and verify schema.dbml in testing branch (PASS)
