@@ -194,3 +194,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-05 21:10:07 +0600]` **#190** `storage/sessions/sess_f939a6fbf1344f936bfb44cd7c6ee752` — feat(storage/sessions): add sess_f939a6fbf1344f936bfb44cd7c6ee752
 - `[2026-11-05 21:56:26 +0600]` **#191** `storage/sessions/sess_fa6697077120ce4d668652ef43e1b677` — feat(storage/sessions): add sess_fa6697077120ce4d668652ef43e1b677
 - `[2026-11-05 22:42:45 +0600]` **#192** `storage/sessions/sess_fe373058c1d2221ab0cff1f11bef064e` — feat(storage/sessions): add sess_fe373058c1d2221ab0cff1f11bef064e
+- `[2026-11-05 23:28:04 +0600]` **#193** `sw.js` — chore(root): integrate sw.js
