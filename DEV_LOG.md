@@ -197,3 +197,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-05 23:28:04 +0600]` **#193** `sw.js` — chore(root): integrate sw.js
 - `[2026-11-06 08:09:57 +0600]` **#194** `tests/TEST_EXECUTION_LOG.md` — test(suite): add TEST_EXECUTION_LOG.md verification suite
 - `[2026-11-06 08:57:16 +0600]` **#195** `tests/a_to_z_test_suite.php` — test(suite): add a_to_z_test_suite.php verification suite
+- `[2026-11-06 09:45:35 +0600]` **#196** `tests/debug_login.php` — test(suite): add debug_login.php verification suite
