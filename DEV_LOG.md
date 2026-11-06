@@ -204,3 +204,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-06 12:57:51 +0600]` **#200** `tests/test_suite.php` — test(suite): add test_suite.php verification suite
 - `[2026-11-06 13:45:10 +0600]` **#201** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #201)
 - `[2026-11-06 14:33:29 +0600]` **#202** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #202)
+- `[2026-11-06 15:21:48 +0600]` **#203** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #203)
