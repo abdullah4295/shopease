@@ -210,3 +210,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-06 17:45:45 +0600]` **#206** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #206)
 - `[2026-11-06 18:33:04 +0600]` **#207** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #207)
 - `[2026-11-06 19:21:23 +0600]` **#208** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #208)
+- `[2026-11-06 20:09:42 +0600]` **#209** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #209)
