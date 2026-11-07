@@ -233,3 +233,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-07 20:10:55 +0600]` **#229** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #229)
 - `[2026-11-07 20:58:14 +0600]` **#230** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #230)
 - `[2026-11-07 21:46:33 +0600]` **#231** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #231)
+- `[2026-11-07 22:34:52 +0600]` **#232** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #232)
