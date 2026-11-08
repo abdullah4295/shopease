@@ -238,3 +238,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-08 08:11:23 +0600]` **#234** `release-milestone` — test(java): verify Java 11-methodology QA suite (Unit, EP, BVA, Mutation, System) (build #234)
 - `[2026-11-08 08:59:42 +0600]` **#235** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #235)
 - `[2026-11-08 09:47:01 +0600]` **#236** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #236)
+- `[2026-11-08 10:35:20 +0600]` **#237** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #237)
