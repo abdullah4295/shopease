@@ -224,3 +224,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-11-08 20:33:21 +0600]` **#220** `tests/comprehensive_qa_suite.php` — test(suite): integrate comprehensive_qa_suite.php QA module (PASS)
 - `[2026-11-08 21:26:38 +0600]` **#221** `tests/coverage_and_mutation.php` — test(suite): integrate coverage_and_mutation.php QA module (PASS)
 - `[2026-11-08 22:19:55 +0600]` **#222** `tests/debug_login.php` — test(suite): integrate debug_login.php QA module (PASS)
+- `[2026-11-08 23:12:12 +0600]` **#223** `tests/password_reset_probe.php` — test(suite): integrate password_reset_probe.php QA module (PASS)
