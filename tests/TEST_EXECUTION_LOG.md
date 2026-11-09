@@ -226,3 +226,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-11-08 22:19:55 +0600]` **#222** `tests/debug_login.php` — test(suite): integrate debug_login.php QA module (PASS)
 - `[2026-11-08 23:12:12 +0600]` **#223** `tests/password_reset_probe.php` — test(suite): integrate password_reset_probe.php QA module (PASS)
 - `[2026-11-09 08:12:36 +0600]` **#224** `tests/route_runner.php` — test(suite): integrate route_runner.php QA module (PASS)
+- `[2026-11-09 08:55:53 +0600]` **#225** `tests/test_csrf.php` — test(suite): integrate test_csrf.php QA module (PASS)
