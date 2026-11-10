@@ -289,3 +289,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-10 14:40:40 +0600]` **#285** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #285)
 - `[2026-11-10 15:23:59 +0600]` **#286** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #286)
 - `[2026-11-10 16:06:18 +0600]` **#287** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #287)
+- `[2026-11-10 16:49:37 +0600]` **#288** `release-milestone` — test(java): verify Java 11-methodology QA suite (Unit, EP, BVA, Mutation, System) (build #288)
