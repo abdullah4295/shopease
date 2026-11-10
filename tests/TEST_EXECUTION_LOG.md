@@ -257,3 +257,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-11-10 15:41:48 +0600]` **#253** `qa-11-methods` — test(unit): verify isolated helper, CSRF, currency, and CSV sanitizer units [qa #253] (PASS)
 - `[2026-11-10 16:45:05 +0600]` **#254** `qa-11-methods` — test(ep): validate Equivalence Partitioning classes for discount, qty, and IDs [qa #254] (PASS)
 - `[2026-11-10 17:49:22 +0600]` **#255** `qa-11-methods` — test(bva): check Boundary Value Analysis edges (0, 1, -0.01, subtotal, 72-byte) [qa #255] (PASS)
+- `[2026-11-10 18:53:39 +0600]` **#256** `qa-11-methods` — test(cause-effect): evaluate Cause-Effect decision table boolean combinations [qa #256] (PASS)
