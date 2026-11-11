@@ -303,3 +303,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-11 08:57:21 +0600]` **#299** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #299)
 - `[2026-11-11 09:40:40 +0600]` **#300** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #300)
 - `[2026-11-11 10:23:59 +0600]` **#301** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #301)
+- `[2026-11-11 11:06:18 +0600]` **#302** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #302)
