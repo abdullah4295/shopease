@@ -273,3 +273,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-11-11 13:50:18 +0600]` **#269** `qa-11-methods` — test(data-flow): trace Def-Use chains across Cart::calculate and Checkout [qa #269] (PASS)
 - `[2026-11-11 14:32:35 +0600]` **#270** `qa-11-methods` — test(statement): measure executable statement coverage via phpdbg oplog [qa #270] (PASS)
 - `[2026-11-11 15:14:52 +0600]` **#271** `qa-11-methods` — test(decision): verify Decision & Condition Coverage true/false branch outcomes [qa #271] (PASS)
+- `[2026-11-11 15:56:09 +0600]` **#272** `qa-11-methods` — test(mutation): inject Cart.php code mutants and verify test suite kill score [qa #272] (PASS)
