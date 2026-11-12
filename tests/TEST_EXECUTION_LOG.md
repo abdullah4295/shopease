@@ -292,3 +292,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-11-12 12:31:23 +0600]` **#288** `qa-11-methods` — test(security): audit XSS escaping, CSRF tokens, rate limiting, and fail-closed auth [qa #288] (PASS)
 - `[2026-11-12 13:35:40 +0600]` **#289** `qa-11-methods` — test(unit): verify isolated helper, CSRF, currency, and CSV sanitizer units [qa #289] (PASS)
 - `[2026-11-12 14:39:57 +0600]` **#290** `qa-11-methods` — test(ep): validate Equivalence Partitioning classes for discount, qty, and IDs [qa #290] (PASS)
+- `[2026-11-12 15:43:14 +0600]` **#291** `qa-11-methods` — test(bva): check Boundary Value Analysis edges (0, 1, -0.01, subtotal, 72-byte) [qa #291] (PASS)
