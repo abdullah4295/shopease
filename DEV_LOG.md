@@ -330,3 +330,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-12 13:03:09 +0600]` **#326** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #326)
 - `[2026-11-12 13:51:28 +0600]` **#327** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #327)
 - `[2026-11-12 14:39:47 +0600]` **#328** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #328)
+- `[2026-11-12 15:27:06 +0600]` **#329** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #329)
