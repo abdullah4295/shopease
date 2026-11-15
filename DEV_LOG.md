@@ -386,3 +386,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-15 09:04:13 +0600]` **#382** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #382)
 - `[2026-11-15 09:50:32 +0600]` **#383** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #383)
 - `[2026-11-15 10:36:51 +0600]` **#384** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #384)
+- `[2026-11-15 11:22:10 +0600]` **#385** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #385)
