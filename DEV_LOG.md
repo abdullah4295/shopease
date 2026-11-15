@@ -398,3 +398,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-15 18:16:01 +0600]` **#394** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #394)
 - `[2026-11-15 19:02:20 +0600]` **#395** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #395)
 - `[2026-11-15 19:48:39 +0600]` **#396** `release-milestone` — test(java): verify Java 11-methodology QA suite (Unit, EP, BVA, Mutation, System) (build #396)
+- `[2026-11-15 20:34:58 +0600]` **#397** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #397)
