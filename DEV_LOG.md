@@ -406,3 +406,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-16 08:19:07 +0600]` **#402** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #402)
 - `[2026-11-16 09:07:26 +0600]` **#403** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #403)
 - `[2026-11-16 09:55:45 +0600]` **#404** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #404)
+- `[2026-11-16 10:43:04 +0600]` **#405** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #405)
