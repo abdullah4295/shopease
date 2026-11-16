@@ -404,3 +404,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-15 22:52:55 +0600]` **#400** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #400)
 - `[2026-11-15 23:38:14 +0600]` **#401** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #401)
 - `[2026-11-16 08:19:07 +0600]` **#402** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #402)
+- `[2026-11-16 09:07:26 +0600]` **#403** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #403)
