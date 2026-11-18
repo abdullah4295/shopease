@@ -448,3 +448,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-18 09:07:52 +0600]` **#444** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #444)
 - `[2026-11-18 09:53:11 +0600]` **#445** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #445)
 - `[2026-11-18 10:39:30 +0600]` **#446** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #446)
+- `[2026-11-18 11:25:49 +0600]` **#447** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #447)
