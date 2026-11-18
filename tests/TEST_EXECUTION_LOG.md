@@ -407,3 +407,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-11-18 17:31:40 +0600]` **#403** `qa-11-methods` — test(decision): verify Decision & Condition Coverage true/false branch outcomes [qa #403] (PASS)
 - `[2026-11-18 18:21:57 +0600]` **#404** `qa-11-methods` — test(mutation): inject Cart.php code mutants and verify test suite kill score [qa #404] (PASS)
 - `[2026-11-18 19:11:14 +0600]` **#405** `qa-11-methods` — test(integration): run sandboxed DB integration tests for RBAC, locking, and closing [qa #405] (PASS)
+- `[2026-11-18 20:01:31 +0600]` **#406** `qa-11-methods` — test(system): execute end-to-end A-to-Z live HTTP route and API verification [qa #406] (PASS)
