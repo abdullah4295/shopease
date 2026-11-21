@@ -527,3 +527,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-21 20:35:35 +0600]` **#523** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #523)
 - `[2026-11-21 20:36:54 +0600]` **#524** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #524)
 - `[2026-11-21 21:19:13 +0600]` **#525** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #525)
+- `[2026-11-21 22:02:32 +0600]` **#526** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #526)
