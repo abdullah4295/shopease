@@ -463,3 +463,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-11-21 16:24:02 +0600]` **#459** `qa-11-methods` — test(bva): check Boundary Value Analysis edges (0, 1, -0.01, subtotal, 72-byte) [qa #459] (PASS)
 - `[2026-11-21 17:12:19 +0600]` **#460** `qa-11-methods` — test(cause-effect): evaluate Cause-Effect decision table boolean combinations [qa #460] (PASS)
 - `[2026-11-21 18:00:36 +0600]` **#461** `qa-11-methods` — test(data-flow): trace Def-Use chains across Cart::calculate and Checkout [qa #461] (PASS)
+- `[2026-11-21 18:48:53 +0600]` **#462** `qa-11-methods` — test(statement): measure executable statement coverage via phpdbg oplog [qa #462] (PASS)
