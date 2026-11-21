@@ -522,3 +522,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-21 17:00:00 +0600]` **#518** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #518)
 - `[2026-11-21 17:43:19 +0600]` **#519** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #519)
 - `[2026-11-21 18:26:38 +0600]` **#520** `release-milestone` — style(ui): polish light/dark theme tokens, 3D card tilt, and responsive sidebar (build #520)
+- `[2026-11-21 19:09:57 +0600]` **#521** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #521)
