@@ -533,3 +533,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-22 09:11:44 +0600]` **#529** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #529)
 - `[2026-11-22 09:57:03 +0600]` **#530** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #530)
 - `[2026-11-22 10:43:22 +0600]` **#531** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #531)
+- `[2026-11-22 11:29:41 +0600]` **#532** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #532)
