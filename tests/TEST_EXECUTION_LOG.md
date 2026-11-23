@@ -491,3 +491,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-11-23 10:50:29 +0600]` **#487** `qa-11-methods` — test(decision): verify Decision & Condition Coverage true/false branch outcomes [qa #487] (PASS)
 - `[2026-11-23 11:38:46 +0600]` **#488** `qa-11-methods` — test(mutation): inject Cart.php code mutants and verify test suite kill score [qa #488] (PASS)
 - `[2026-11-23 12:26:03 +0600]` **#489** `qa-11-methods` — test(integration): run sandboxed DB integration tests for RBAC, locking, and closing [qa #489] (PASS)
+- `[2026-11-23 13:14:20 +0600]` **#490** `qa-11-methods` — test(system): execute end-to-end A-to-Z live HTTP route and API verification [qa #490] (PASS)
