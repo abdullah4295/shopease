@@ -505,3 +505,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-11-23 22:02:27 +0600]` **#501** `qa-11-methods` — test(integration): run sandboxed DB integration tests for RBAC, locking, and closing [qa #501] (PASS)
 - `[2026-11-23 22:50:44 +0600]` **#502** `qa-11-methods` — test(system): execute end-to-end A-to-Z live HTTP route and API verification [qa #502] (PASS)
 - `[2026-11-23 23:38:01 +0600]` **#503** `qa-11-methods` — test(uat): validate User Acceptance criteria for mobile POS, thermal print, and PWA [qa #503] (PASS)
+- `[2026-11-24 08:27:51 +0600]` **#504** `qa-11-methods` — test(security): audit XSS escaping, CSRF tokens, rate limiting, and fail-closed auth [qa #504] (PASS)
