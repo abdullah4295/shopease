@@ -528,3 +528,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-11-25 12:28:29 +0600]` **#524** `qa-11-methods` — test(mutation): inject Cart.php code mutants and verify test suite kill score [qa #524] (PASS)
 - `[2026-11-25 13:16:46 +0600]` **#525** `qa-11-methods` — test(integration): run sandboxed DB integration tests for RBAC, locking, and closing [qa #525] (PASS)
 - `[2026-11-25 14:04:03 +0600]` **#526** `qa-11-methods` — test(system): execute end-to-end A-to-Z live HTTP route and API verification [qa #526] (PASS)
+- `[2026-11-25 14:52:20 +0600]` **#527** `qa-11-methods` — test(uat): validate User Acceptance criteria for mobile POS, thermal print, and PWA [qa #527] (PASS)
