@@ -554,3 +554,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-11-26 18:45:24 +0600]` **#550** `qa-11-methods` — test(system): execute end-to-end A-to-Z live HTTP route and API verification [qa #550] (PASS)
 - `[2026-11-26 19:41:41 +0600]` **#551** `qa-11-methods` — test(uat): validate User Acceptance criteria for mobile POS, thermal print, and PWA [qa #551] (PASS)
 - `[2026-11-26 20:37:58 +0600]` **#552** `qa-11-methods` — test(security): audit XSS escaping, CSRF tokens, rate limiting, and fail-closed auth [qa #552] (PASS)
+- `[2026-11-26 21:33:15 +0600]` **#553** `qa-11-methods` — test(unit): verify isolated helper, CSRF, currency, and CSV sanitizer units [qa #553] (PASS)
