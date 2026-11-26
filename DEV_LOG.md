@@ -628,3 +628,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-26 18:53:24 +0600]` **#624** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #624)
 - `[2026-11-26 19:41:43 +0600]` **#625** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #625)
 - `[2026-11-26 20:29:02 +0600]` **#626** `release-milestone` — feat(audit): expand staff activity audit trail logging and filter views (build #626)
+- `[2026-11-26 21:17:21 +0600]` **#627** `release-milestone` — feat(backup): verify one-click SQL snapshot export and backup retention (build #627)
