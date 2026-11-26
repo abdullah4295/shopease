@@ -615,3 +615,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-26 08:29:17 +0600]` **#611** `release-milestone` — perf(db): optimize dashboard KPI queries and indexed lookups (build #611)
 - `[2026-11-26 09:17:36 +0600]` **#612** `release-milestone` — test(java): verify Java 11-methodology QA suite (Unit, EP, BVA, Mutation, System) (build #612)
 - `[2026-11-26 10:05:55 +0600]` **#613** `release-milestone` — feat(core): refine PDO singleton, base URL proxy detection, and env configuration (build #613)
+- `[2026-11-26 10:53:14 +0600]` **#614** `release-milestone` — feat(security): harden CSRF token validation, session regeneration, and rate limits (build #614)
