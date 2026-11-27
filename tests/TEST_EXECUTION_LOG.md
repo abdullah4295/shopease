@@ -567,3 +567,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-11-27 13:52:29 +0600]` **#563** `qa-11-methods` — test(uat): validate User Acceptance criteria for mobile POS, thermal print, and PWA [qa #563] (PASS)
 - `[2026-11-27 14:38:46 +0600]` **#564** `qa-11-methods` — test(security): audit XSS escaping, CSRF tokens, rate limiting, and fail-closed auth [qa #564] (PASS)
 - `[2026-11-27 15:24:03 +0600]` **#565** `qa-11-methods` — test(unit): verify isolated helper, CSRF, currency, and CSV sanitizer units [qa #565] (PASS)
+- `[2026-11-27 16:10:20 +0600]` **#566** `qa-11-methods` — test(ep): validate Equivalence Partitioning classes for discount, qty, and IDs [qa #566] (PASS)
