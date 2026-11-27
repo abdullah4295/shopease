@@ -643,3 +643,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-27 14:38:02 +0600]` **#639** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #639)
 - `[2026-11-27 15:24:21 +0600]` **#640** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #640)
 - `[2026-11-27 16:10:40 +0600]` **#641** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #641)
+- `[2026-11-27 16:56:59 +0600]` **#642** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #642)
