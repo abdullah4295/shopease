@@ -657,3 +657,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-11-28 09:17:02 +0600]` **#653** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #653)
 - `[2026-11-28 10:03:21 +0600]` **#654** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #654)
 - `[2026-11-28 10:49:40 +0600]` **#655** `release-milestone` — feat(invoice): refine 80mm/58mm thermal receipt printing and A4 invoice layout (build #655)
+- `[2026-11-28 11:35:59 +0600]` **#656** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #656)
