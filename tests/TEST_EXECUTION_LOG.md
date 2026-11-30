@@ -634,3 +634,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-11-30 19:33:16 +0600]` **#630** `qa-11-methods` — test(statement): measure executable statement coverage via phpdbg oplog [qa #630] (PASS)
 - `[2026-11-30 20:33:33 +0600]` **#631** `qa-11-methods` — test(decision): verify Decision & Condition Coverage true/false branch outcomes [qa #631] (PASS)
 - `[2026-11-30 21:33:50 +0600]` **#632** `qa-11-methods` — test(mutation): inject Cart.php code mutants and verify test suite kill score [qa #632] (PASS)
+- `[2026-11-30 22:33:07 +0600]` **#633** `qa-11-methods` — test(integration): run sandboxed DB integration tests for RBAC, locking, and closing [qa #633] (PASS)
