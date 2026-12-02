@@ -745,3 +745,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-12-02 11:23:51 +0600]` **#741** `release-milestone` — feat(auth): optimize RBAC permissions for admin and cashier roles (build #741)
 - `[2026-12-02 12:05:10 +0600]` **#742** `release-milestone` — feat(catalog): enhance product SKU indexing, category filtering, and supplier links (build #742)
 - `[2026-12-02 12:06:29 +0600]` **#743** `release-milestone` — feat(pos): polish POS terminal grid, barcode scanning, and mobile bottom bill dock (build #743)
+- `[2026-12-02 12:48:48 +0600]` **#744** `release-milestone` — feat(checkout): verify atomic row locking, idempotency keys, and split payments (build #744)
