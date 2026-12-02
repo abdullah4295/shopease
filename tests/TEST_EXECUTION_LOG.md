@@ -668,3 +668,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-12-02 13:57:34 +0600]` **#664** `qa-11-methods` — test(cause-effect): evaluate Cause-Effect decision table boolean combinations [qa #664] (PASS)
 - `[2026-12-02 14:43:51 +0600]` **#665** `qa-11-methods` — test(data-flow): trace Def-Use chains across Cart::calculate and Checkout [qa #665] (PASS)
 - `[2026-12-02 15:29:08 +0600]` **#666** `qa-11-methods` — test(statement): measure executable statement coverage via phpdbg oplog [qa #666] (PASS)
+- `[2026-12-02 15:30:25 +0600]` **#667** `qa-11-methods` — test(decision): verify Decision & Condition Coverage true/false branch outcomes [qa #667] (PASS)
