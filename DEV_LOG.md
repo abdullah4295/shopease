@@ -752,3 +752,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-12-02 15:36:04 +0600]` **#748** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #748)
 - `[2026-12-02 16:18:23 +0600]` **#749** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #749)
 - `[2026-12-02 17:00:42 +0600]` **#750** `release-milestone` — feat(returns): verify sales return refund calculation and automatic stock restore (build #750)
+- `[2026-12-02 17:42:01 +0600]` **#751** `release-milestone` — feat(forecast): tune AI demand forecasting rolling window and stockout alerts (build #751)
