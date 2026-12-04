@@ -804,3 +804,4 @@ Complete development, feature integration, and Java/PHP QA history (`2026-10-28`
 - `[2026-12-04 20:06:24 +0600]` **#800** `release-milestone` — feat(closing): audit daily register closing reconciliation and closed-day guards (build #800)
 - `[2026-12-04 20:49:43 +0600]` **#801** `release-milestone` — feat(crm): enhance customer due ledger, loyalty points, and phone lookup (build #801)
 - `[2026-12-04 21:32:02 +0600]` **#802** `release-milestone` — feat(branches): refine multi-branch context switching and branch-level stock isolation (build #802)
+- `[2026-12-04 22:15:21 +0600]` **#803** `release-milestone` — feat(purchases): optimize purchase order workflow and stock-in receiving (build #803)
