@@ -702,3 +702,4 @@ Combined testing log (`2026-10-28` to `2026-12-05`) covering Unit, EP, BVA, Caus
 - `[2026-12-04 09:23:18 +0600]` **#698** `qa-11-methods` — test(ep): validate Equivalence Partitioning classes for discount, qty, and IDs [qa #698] (PASS)
 - `[2026-12-04 10:09:35 +0600]` **#699** `qa-11-methods` — test(bva): check Boundary Value Analysis edges (0, 1, -0.01, subtotal, 72-byte) [qa #699] (PASS)
 - `[2026-12-04 10:55:52 +0600]` **#700** `qa-11-methods` — test(cause-effect): evaluate Cause-Effect decision table boolean combinations [qa #700] (PASS)
+- `[2026-12-04 11:41:09 +0600]` **#701** `qa-11-methods` — test(data-flow): trace Def-Use chains across Cart::calculate and Checkout [qa #701] (PASS)
