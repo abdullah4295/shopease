@@ -17,3 +17,8 @@ error.log
 .idea/
 *.sublime-workspace
 *.sublime-project
+
+# Java build artifacts & scratch
+*.class
+java-tests/out/
+scratch/
