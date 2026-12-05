@@ -888,10 +888,11 @@ $pageTitle = 'ShopEase — Log in or sign up';
     </div>
 </div>
 
-<!-- Hidden POST Form for Google Identity Services credential submission -->
+<!-- Hidden POST Form for Google Identity Services credential / access_token submission -->
 <form method="POST" action="google_auth.php" id="googleCredentialForm" style="display:none;">
     <?= Csrf::field() ?>
     <input type="hidden" name="credential" id="googleCredentialInput" value="">
+    <input type="hidden" name="access_token" id="googleAccessTokenInput" value="">
     <input type="hidden" name="role" id="googleRoleInput" value="admin">
 </form>
 
@@ -932,19 +933,19 @@ $pageTitle = 'ShopEase — Log in or sign up';
                 </button>
             </form>
 
-            <button type="button" class="coffee-link mt-1 mb-2" style="font-size:12.5px;" onclick="document.getElementById('quickGoogleForm').style.display='block'; this.style.display='none';">
+            <button type="button" class="coffee-link mt-1 mb-2" style="font-size:12.5px;" onclick="document.getElementById('quickGoogleForm').style.display='block'; this.style.display='none'; document.getElementById('quick_google_email')?.focus();">
                 Use another Google account
             </button>
         <?php endif; ?>
 
-        <form method="POST" action="google_auth.php" id="quickGoogleForm" style="<?= ($savedGoogleUser && $googleLinkEmail === '' && empty($_GET['google_modal'])) ? 'display:none;' : '' ?>">
+        <form method="POST" action="google_auth.php" id="quickGoogleForm" autocomplete="on" style="<?= ($savedGoogleUser && $googleLinkEmail === '' && empty($_GET['google_modal'])) ? 'display:none;' : '' ?>">
             <?= Csrf::field() ?>
             <input type="hidden" name="auth_mode" value="quick_google">
 
             <?php if ($googleLinkEmail !== ''): ?>
                 <div class="mb-2">
                     <label for="quick_google_email" class="small fw-semibold d-block mb-1" style="color: var(--coffee-roast);">Google Email</label>
-                    <input type="email" name="google_email" id="quick_google_email" class="coffee-input" value="<?= e($googleLinkEmail) ?>" readonly>
+                    <input type="email" name="email" id="quick_google_email" class="coffee-input" value="<?= e($googleLinkEmail) ?>" readonly>
                 </div>
                 <div class="mb-3 pw-field-wrap">
                     <label for="quick_google_link_pw" class="small fw-semibold d-block mb-1" style="color: var(--coffee-roast);">Verify Account Password (one time)</label>
@@ -953,14 +954,16 @@ $pageTitle = 'ShopEase — Log in or sign up';
                 <button type="submit" class="coffee-btn-primary" style="height:42px;font-size:14px;">Verify &amp; Continue with Google</button>
             <?php else: ?>
                 <div class="mb-2">
-                    <label for="quick_google_name" class="visually-hidden">Full name</label>
-                    <input type="text" name="google_name" id="quick_google_name" class="coffee-input"
-                           value="<?= e($googlePrefillName) ?>" placeholder="Your Name (e.g. Abdullah)" required>
+                    <label for="quick_google_email" class="visually-hidden">Google email</label>
+                    <input type="email" name="email" id="quick_google_email" class="coffee-input"
+                           value="<?= e($googlePrefillEmail) ?>" placeholder="Tap to select your Google email"
+                           autocomplete="email" inputmode="email" required>
                 </div>
                 <div class="mb-2">
-                    <label for="quick_google_email" class="visually-hidden">Google email</label>
-                    <input type="email" name="google_email" id="quick_google_email" class="coffee-input"
-                           value="<?= e($googlePrefillEmail) ?>" placeholder="Google Email (e.g. name@gmail.com)" required>
+                    <label for="quick_google_name" class="visually-hidden">Your name (optional)</label>
+                    <input type="text" name="name" id="quick_google_name" class="coffee-input"
+                           value="<?= e($googlePrefillName) ?>" placeholder="Your Name (optional)"
+                           autocomplete="name">
                 </div>
                 <div class="mb-3">
                     <label for="quick_google_role" class="small fw-semibold d-block mb-1" style="color: var(--coffee-muted);">Account Type</label>
@@ -975,7 +978,7 @@ $pageTitle = 'ShopEase — Log in or sign up';
     </div>
 </div>
 
-<?php if (GOOGLE_CLIENT_ID !== '' && GOOGLE_CLIENT_SECRET === ''): ?>
+<?php if (GOOGLE_CLIENT_ID !== ''): ?>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <?php endif; ?>
 
@@ -991,27 +994,50 @@ function handleGoogleCredentialResponse(response) {
     if (!response || !response.credential) return;
     const roleSelect = document.getElementById('signup_role');
     document.getElementById('googleCredentialInput').value = response.credential;
+    document.getElementById('googleAccessTokenInput').value = '';
     document.getElementById('googleRoleInput').value = roleSelect ? roleSelect.value : 'admin';
     document.getElementById('googleCredentialForm').submit();
 }
 
 function startGoogleSignIn() {
+    const roleSelect = document.getElementById('signup_role');
+    const roleVal = roleSelect ? roleSelect.value : 'admin';
+
     if (!GOOGLE_CLIENT_ID) {
         document.getElementById('googleSignInModal')?.classList.add('open');
         setTimeout(() => {
-            const nameInput = document.getElementById('quick_google_name');
             const pwInput = document.getElementById('quick_google_link_pw');
+            const emailInput = document.getElementById('quick_google_email');
             if (pwInput) pwInput.focus();
-            else if (nameInput && nameInput.offsetParent !== null) nameInput.focus();
+            else if (emailInput && emailInput.offsetParent !== null) emailInput.focus();
         }, 60);
         return;
     }
-    const roleSelect = document.getElementById('signup_role');
-    const roleVal = roleSelect ? roleSelect.value : 'admin';
+
+    // Native Google Account Chooser popup (lists all Google accounts on the device)
+    if (window.google && google.accounts && google.accounts.oauth2) {
+        const tokenClient = google.accounts.oauth2.initTokenClient({
+            client_id: GOOGLE_CLIENT_ID,
+            scope: 'openid email profile',
+            prompt: 'select_account',
+            callback: (tokenResponse) => {
+                if (tokenResponse && tokenResponse.access_token) {
+                    document.getElementById('googleCredentialInput').value = '';
+                    document.getElementById('googleAccessTokenInput').value = tokenResponse.access_token;
+                    document.getElementById('googleRoleInput').value = roleVal;
+                    document.getElementById('googleCredentialForm').submit();
+                }
+            }
+        });
+        tokenClient.requestAccessToken();
+        return;
+    }
+
     if (HAS_GOOGLE_SECRET) {
         window.location.href = 'google_auth.php?action=redirect&role=' + encodeURIComponent(roleVal);
         return;
     }
+
     if (window.google && google.accounts && google.accounts.id) {
         google.accounts.id.initialize({
             client_id: GOOGLE_CLIENT_ID,
