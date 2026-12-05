@@ -18,19 +18,22 @@ header('Pragma: no-cache');
 $error = '';
 $success = '';
 $resetUrl = '';
+$otpCode = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!Csrf::validateRequest()) {
         $error = 'Security session expired. Please refresh and try again.';
     } else {
-        $email = trim($_POST['email'] ?? '');
-        $res = User::createPasswordReset($email);
+        $identifier = trim($_POST['email'] ?? '');
+        $otpRes = User::createVerificationCode($identifier);
+        $linkRes = str_contains($identifier, '@') ? User::createPasswordReset($identifier) : ['reset_url' => ''];
 
-        if ($res['success']) {
-            $success = $res['message'];
-            $resetUrl = $res['reset_url'] ?? '';
+        if ($otpRes['success']) {
+            $success = $otpRes['message'];
+            $otpCode = $otpRes['verification_code'] ?? '';
+            $resetUrl = $linkRes['reset_url'] ?? '';
         } else {
-            $error = $res['message'];
+            $error = $otpRes['message'];
         }
     }
 }
@@ -73,7 +76,7 @@ $pageTitle = 'Reset Password - ' . APP_NAME;
             <img src="<?= asset('images/logo.jpg') ?>" alt="ShopEase"
                  style="width: 72px; height: 72px; border-radius: 18px; object-fit: cover; margin-bottom: 12px; box-shadow: 0 4px 18px rgba(109,91,240,0.18);">
             <h1 class="h4 mb-1">Reset Password</h1>
-            <p class="text-muted small mb-0">Enter your registered email to receive a recovery link</p>
+            <p class="text-muted small mb-0">Enter your registered email or phone number to receive a recovery code</p>
         </div>
 
         <?php if (!empty($error)): ?>
@@ -86,6 +89,16 @@ $pageTitle = 'Reset Password - ' . APP_NAME;
             <div class="se-alert success mb-3" role="status">
                 <?= e($success) ?>
             </div>
+
+            <?php if (!empty($otpCode)): ?>
+            <div class="p-3 mb-3 rounded text-center" style="background: var(--bg); border: 1px dashed var(--primary);">
+                <div class="small fw-bold text-primary mb-1">6-Digit Verification Code (Local Preview)</div>
+                <div class="h4 fw-bold mb-2" style="letter-spacing: 0.2em;"><?= e($otpCode) ?></div>
+                <a href="<?= e(url('login.php?tab=verify')) ?>" class="btn-primary-grad w-100 py-2 text-center" style="font-size: 13px;">
+                    Enter Code &amp; Reset Password
+                </a>
+            </div>
+            <?php endif; ?>
 
             <!-- Simulated Email Delivery Box (Shown strictly in development/local test mode) -->
             <?php if (!empty($resetUrl) && defined('APP_ENV') && APP_ENV !== 'production'): ?>
@@ -103,9 +116,9 @@ $pageTitle = 'Reset Password - ' . APP_NAME;
             <input type="hidden" name="csrf_token" value="<?= e(Csrf::getToken()) ?>">
 
             <div class="mb-4">
-                <label for="email" class="form-label small fw-semibold text-muted mb-1">Email Address</label>
-                <input type="email" name="email" id="email" class="se-input"
-                       placeholder="name@domain.com" autocomplete="email" required autofocus>
+                <label for="email" class="form-label small fw-semibold text-muted mb-1">Email Address or Phone Number</label>
+                <input type="text" name="email" id="email" class="se-input"
+                       placeholder="name@domain.com or 017XXXXXXXX" autocomplete="username" required autofocus>
             </div>
 
             <button type="submit" class="btn-primary-grad w-100 py-2 mb-3">
