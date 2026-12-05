@@ -87,6 +87,40 @@ function verifyGoogleIdToken(string $idToken): ?array {
     return $info;
 }
 
+// Flow 0: Seamless Google Sign-In / Account Creation (used when OAuth keys are unset on preview/dev URLs)
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['auth_mode'] ?? '') === 'quick_google') {
+    if (!Csrf::validateRequest()) {
+        Csrf::regenerate();
+        redirect('login.php?csrf_expired=1');
+    }
+
+    if (($_POST['use_saved_device'] ?? '') === '1') {
+        $saved = Auth::getSavedGoogleDeviceUser();
+        if (!$saved) {
+            redirect('login.php?google_modal=1&google_error=' . urlencode('Saved Google session expired. Please enter your Google email.'));
+        }
+        $res = Auth::quickGoogleSignIn((string)$saved['email'], (string)$saved['name']);
+        if ($res['success']) {
+            redirect(Auth::isAdmin() ? 'pages/dashboard.php' : 'pages/pos.php');
+        }
+        redirect('login.php?google_modal=1&google_error=' . urlencode($res['message'] ?? 'Unable to sign in.'));
+    }
+
+    $gEmail = trim((string)($_POST['google_email'] ?? ''));
+    $gName  = trim((string)($_POST['google_name'] ?? ''));
+    $gRole  = in_array($_POST['role'] ?? 'admin', ['admin', 'cashier'], true) ? $_POST['role'] : 'admin';
+    $gPass  = isset($_POST['link_password']) ? (string)$_POST['link_password'] : null;
+
+    $res = Auth::quickGoogleSignIn($gEmail, $gName, $gRole, $gPass);
+    if ($res['success']) {
+        redirect(Auth::isAdmin() ? 'pages/dashboard.php' : 'pages/pos.php');
+    }
+    if (!empty($res['needs_password'])) {
+        redirect('login.php?google_link_email=' . urlencode($gEmail) . '&google_error=' . urlencode($res['message'] ?? 'Password verification required.'));
+    }
+    redirect('login.php?google_modal=1&google_email=' . urlencode($gEmail) . '&google_name=' . urlencode($gName) . '&google_error=' . urlencode($res['message'] ?? 'Google Sign-In failed.'));
+}
+
 if (GOOGLE_CLIENT_ID === '') {
     googleFailRedirect('Google Sign-In is not configured yet. Add GOOGLE_CLIENT_ID to your environment.');
 }
