@@ -83,6 +83,18 @@ define('DB_USER', $dbUser);
 define('DB_PASS', $dbPass);
 define('DB_CHARSET', $dbCharset);
 
+// Optional TLS/SSL CA certificate path (required for TiDB Cloud Serverless)
+$dbSslCa = getenv('DB_SSL_CA') !== false ? trim((string)getenv('DB_SSL_CA')) : '';
+if ($dbSslCa === '' && str_contains($dbHost, 'tidbcloud.com')) {
+    foreach (['/etc/ssl/certs/ca-certificates.crt', '/etc/pki/tls/certs/ca-bundle.crt', 'C:\\xampp\\apache\\bin\\curl-ca-bundle.crt'] as $candidateCa) {
+        if (file_exists($candidateCa)) {
+            $dbSslCa = $candidateCa;
+            break;
+        }
+    }
+}
+define('DB_SSL_CA', $dbSslCa);
+
 // 6. Application Identity
 define('APP_NAME', getenv('APP_NAME') ?: 'ShopEase');
 define('APP_VERSION', '3.0.0');
