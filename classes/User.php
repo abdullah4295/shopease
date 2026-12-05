@@ -331,25 +331,41 @@ class User {
     }
 
     /**
-     * Create a 6-digit verification code (OTP) for password reset with rate limiting and anti-enumeration.
+     * Resolve Email or Phone identifier for OTP verification. Returns [$lookupValue, $isPhone] or [null, false].
      */
-    public static function createVerificationCode(string $email): array {
-        $email = trim(filter_var($email, FILTER_SANITIZE_EMAIL));
+    private static function parseOtpIdentifier(string $identifier): array {
+        $raw = trim($identifier);
+        if ($raw === '') {
+            return [null, false];
+        }
+        if (str_contains($raw, '@')) {
+            $email = strtolower(trim((string)filter_var($raw, FILTER_SANITIZE_EMAIL)));
+            return filter_var($email, FILTER_VALIDATE_EMAIL) ? [$email, false] : [null, false];
+        }
+        $phone = Auth::normalizePhone($raw);
+        return $phone !== null ? [$phone, true] : [null, false];
+    }
+
+    /**
+     * Create a 6-digit verification code (OTP) for password reset via Email or Phone Number.
+     */
+    public static function createVerificationCode(string $identifier): array {
+        [$lookup, $isPhone] = self::parseOtpIdentifier($identifier);
         $ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
 
-        $genericMsg = 'If an active account exists with that email address, a 6-digit verification code has been sent.';
+        $genericMsg = 'If an active account exists with that email or phone number, a 6-digit verification code has been sent.';
 
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        if ($lookup === null) {
             return [
-                'success' => true,
-                'message' => $genericMsg
+                'success' => false,
+                'message' => 'Please enter a valid email address or phone number.'
             ];
         }
 
-        $attemptKey = 'otp:' . hash('sha256', strtolower($email));
+        $attemptKey = 'otp:' . hash('sha256', strtolower($lookup));
         self::pruneExpiredResets();
 
-        // Rate limit: max 5 OTP requests per 15 minutes per email/IP
+        // Rate limit: max 5 OTP requests per 15 minutes per identifier/IP
         $timeWindow = date('Y-m-d H:i:s', strtotime('-15 minutes'));
         $recentAttempts = Database::fetch(
             "SELECT COUNT(*) as cnt FROM `login_attempts`
@@ -371,10 +387,17 @@ class User {
             [$attemptKey, $ip]
         );
 
-        $user = Database::fetch(
-            "SELECT `id`, `name`, `email` FROM `users` WHERE `email` = ? AND `is_active` = 1 LIMIT 1",
-            [$email]
-        );
+        if ($isPhone) {
+            $user = Database::fetch(
+                "SELECT `id`, `name`, `email`, `phone` FROM `users` WHERE (`phone` = ? OR `email` = ?) AND `is_active` = 1 LIMIT 1",
+                [$lookup, $lookup]
+            );
+        } else {
+            $user = Database::fetch(
+                "SELECT `id`, `name`, `email`, `phone` FROM `users` WHERE `email` = ? AND `is_active` = 1 LIMIT 1",
+                [$lookup]
+            );
+        }
 
         if (!$user) {
             return [
@@ -384,7 +407,7 @@ class User {
         }
 
         $code = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT);
-        $tokenHash = hash('sha256', 'OTP:' . strtolower($user['email']) . ':' . $code);
+        $tokenHash = hash('sha256', 'OTP:UID:' . (int)$user['id'] . ':' . $code);
 
         Database::execute(
             "INSERT INTO `password_resets` (`user_id`, `token_hash`, `expires_at`) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 15 MINUTE))",
@@ -395,45 +418,60 @@ class User {
         $hostOnly = strtolower(explode(':', (string)($_SERVER['HTTP_HOST'] ?? ''))[0]);
         $isLocalHost = in_array($hostOnly, ['127.0.0.1', 'localhost', '::1'], true)
             || in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true);
-        if ($isProduction) {
-            $fromAddress = defined('MAIL_FROM_ADDRESS') ? MAIL_FROM_ADDRESS : '';
-            if (filter_var($fromAddress, FILTER_VALIDATE_EMAIL)) {
-                $subject = 'ShopEase Verification Code: ' . $code;
-                $body = "Hello " . $user['name'] . ",\n\n"
-                      . "Your 6-digit verification code for ShopEase is: " . $code . "\n\n"
-                      . "This code will expire in 15 minutes.\n"
-                      . "If you did not request this, please ignore this email.";
-                $headers = 'From: ' . $fromAddress . "\r\n"
-                         . 'Reply-To: ' . $fromAddress . "\r\n"
-                         . 'X-Mailer: PHP/' . phpversion();
-                try {
-                    if (self::$mailSender !== null && is_callable(self::$mailSender)) {
-                        call_user_func(self::$mailSender, $user['email'], $subject, $body, $headers);
-                    } else {
-                        @mail($user['email'], $subject, $body, $headers);
-                    }
-                } catch (Throwable $e) {
-                    error_log("Verification code mail transport raised " . get_class($e));
-                }
+
+        $sent = false;
+        $configured = false;
+
+        if ($isPhone) {
+            $configured = OtpMailer::isSmsConfigured();
+            if ($configured) {
+                $sent = OtpMailer::sendOtpSms($lookup, $code);
+            } elseif (!empty($user['email']) && filter_var($user['email'], FILTER_VALIDATE_EMAIL) && OtpMailer::isEmailConfigured()) {
+                $configured = true;
+                $sent = OtpMailer::sendOtpEmail((string)$user['email'], (string)$user['name'], $code);
+            }
+        } else {
+            $configured = OtpMailer::isEmailConfigured();
+            if ($configured) {
+                $sent = OtpMailer::sendOtpEmail((string)$user['email'], (string)$user['name'], $code);
             }
         }
 
+        if (!$sent && $isProduction) {
+            error_log(sprintf(
+                'ShopEase OTP delivery skipped/failed for user ID %d (%s). Configure BREVO_API_KEY, RESEND_API_KEY, SMTP_HOST, or SMS_API_URL.',
+                (int)$user['id'],
+                $isPhone ? 'phone' : 'email'
+            ));
+        }
+
+        $displayMsg = $genericMsg;
+        if ($sent) {
+            $displayMsg = $isPhone
+                ? 'A 6-digit verification code has been sent to your phone number.'
+                : 'A 6-digit verification code has been sent to your email address.';
+        } elseif (!$configured && (!$isProduction || $isLocalHost)) {
+            $displayMsg = 'SMTP/SMS gateway is not configured yet — use the 6-digit preview code shown below.';
+        }
+
         return [
-            'success'           => true,
-            'message'           => $genericMsg,
-            'verification_code' => (!$isProduction || $isLocalHost) ? $code : null
+            'success'             => true,
+            'message'             => $displayMsg,
+            'delivered'           => $sent,
+            'provider_configured' => $configured,
+            'verification_code'   => (!$isProduction || $isLocalHost) ? $code : null
         ];
     }
 
     /**
-     * Verify a 6-digit OTP code and reset the user's password atomically.
+     * Verify a 6-digit OTP code (by Email or Phone) and reset the user's password atomically.
      */
-    public static function resetPasswordWithOtp(string $email, string $code, string $newPassword): array {
-        $email = trim(filter_var($email, FILTER_SANITIZE_EMAIL));
+    public static function resetPasswordWithOtp(string $identifier, string $code, string $newPassword): array {
+        [$lookup, $isPhone] = self::parseOtpIdentifier($identifier);
         $code = preg_replace('/\s+/', '', trim($code));
 
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            return ['success' => false, 'message' => 'Please enter a valid email address.'];
+        if ($lookup === null) {
+            return ['success' => false, 'message' => 'Please enter a valid email address or phone number.'];
         }
 
         if (!preg_match('/^\d{6}$/', $code)) {
@@ -448,24 +486,33 @@ class User {
             return ['success' => false, 'message' => 'Password must not exceed 72 characters (bcrypt limit).'];
         }
 
-        $tokenHash = hash('sha256', 'OTP:' . strtolower($email) . ':' . $code);
         $newHash = password_hash($newPassword, PASSWORD_DEFAULT);
 
-        $result = Database::transaction(function() use ($email, $tokenHash, $newHash) {
-            $user = Database::fetch(
-                "SELECT `id` FROM `users` WHERE `email` = ? AND `is_active` = 1 LIMIT 1 FOR UPDATE",
-                [$email]
-            );
+        $result = Database::transaction(function() use ($lookup, $isPhone, $code, $newHash) {
+            if ($isPhone) {
+                $user = Database::fetch(
+                    "SELECT `id`, `email` FROM `users` WHERE (`phone` = ? OR `email` = ?) AND `is_active` = 1 LIMIT 1 FOR UPDATE",
+                    [$lookup, $lookup]
+                );
+            } else {
+                $user = Database::fetch(
+                    "SELECT `id`, `email` FROM `users` WHERE `email` = ? AND `is_active` = 1 LIMIT 1 FOR UPDATE",
+                    [$lookup]
+                );
+            }
             if (!$user) {
                 return false;
             }
 
+            $uidHash = hash('sha256', 'OTP:UID:' . (int)$user['id'] . ':' . $code);
+            $legacyHash = hash('sha256', 'OTP:' . strtolower((string)$user['email']) . ':' . $code);
+
             $reset = Database::fetch(
                 "SELECT `id`, `user_id` FROM `password_resets`
-                 WHERE `token_hash` = ? AND `user_id` = ?
+                 WHERE `token_hash` IN (?, ?) AND `user_id` = ?
                    AND `used_at` IS NULL AND `expires_at` > NOW()
                  LIMIT 1 FOR UPDATE",
-                [$tokenHash, $user['id']]
+                [$uidHash, $legacyHash, $user['id']]
             );
             if (!$reset) {
                 return false;

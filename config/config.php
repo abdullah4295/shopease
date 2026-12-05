@@ -211,6 +211,18 @@ define('CURRENCY_CODE', getenv('CURRENCY_CODE') ?: 'BDT');
 define('GOOGLE_CLIENT_ID', trim((string)(getenv('GOOGLE_CLIENT_ID') ?: '')));
 define('GOOGLE_CLIENT_SECRET', trim((string)(getenv('GOOGLE_CLIENT_SECRET') ?: '')));
 
+// 8c. Email (SMTP / HTTP API) & SMS OTP Delivery Configuration
+define('SMTP_HOST', trim((string)(getenv('SMTP_HOST') ?: '')));
+define('SMTP_PORT', (int)(getenv('SMTP_PORT') ?: 465));
+define('SMTP_USER', trim((string)(getenv('SMTP_USER') ?: '')));
+define('SMTP_PASS', (string)(getenv('SMTP_PASS') !== false ? getenv('SMTP_PASS') : ''));
+define('BREVO_API_KEY', trim((string)(getenv('BREVO_API_KEY') ?: '')));
+define('RESEND_API_KEY', trim((string)(getenv('RESEND_API_KEY') ?: '')));
+define('MAIL_WEBHOOK_URL', trim((string)(getenv('MAIL_WEBHOOK_URL') ?: '')));
+define('SMS_API_URL', trim((string)(getenv('SMS_API_URL') ?: '')));
+define('SMS_API_KEY', trim((string)(getenv('SMS_API_KEY') ?: '')));
+define('SMS_SENDER_ID', trim((string)(getenv('SMS_SENDER_ID') ?: '')));
+
 /**
  * Centralized Currency Formatter
  */

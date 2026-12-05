@@ -71,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $activeView = 'verify';
         $emailValue = trim($_POST['email'] ?? '');
         $otpRes = User::createVerificationCode($emailValue);
-        $linkRes = User::createPasswordReset($emailValue);
+        $linkRes = str_contains($emailValue, '@') ? User::createPasswordReset($emailValue) : ['reset_url' => null];
 
         if ($otpRes['success']) {
             $success = $otpRes['message'];
@@ -785,7 +785,7 @@ $pageTitle = 'ShopEase — Log in or sign up';
                     </div>
                     <h2 class="h6 fw-bold mb-1" style="color: var(--coffee-dark);">Trouble logging in?</h2>
                     <p class="small mb-0" style="color: var(--coffee-muted);">
-                        Enter your email and we'll send you a 6-digit verification code to reset your password.
+                        Enter your email address or phone number and we'll send you a 6-digit verification code to reset your password.
                     </p>
                 </div>
 
@@ -794,10 +794,10 @@ $pageTitle = 'ShopEase — Log in or sign up';
                     <input type="hidden" name="auth_action" value="forgot">
 
                     <div class="mb-3">
-                        <label for="forgot_email" class="visually-hidden">Email address</label>
-                        <input type="email" name="email" id="forgot_email" class="coffee-input"
-                               value="<?= e($emailValue) ?>" placeholder="Email address"
-                               autocomplete="email" required>
+                        <label for="forgot_email" class="visually-hidden">Email address or phone number</label>
+                        <input type="text" name="email" id="forgot_email" class="coffee-input"
+                               value="<?= e($emailValue) ?>" placeholder="Email address or phone number"
+                               autocomplete="username" required>
                     </div>
 
                     <button type="submit" class="coffee-btn-primary">Send verification code</button>
@@ -829,7 +829,7 @@ $pageTitle = 'ShopEase — Log in or sign up';
                         <svg width="26" height="26" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                     </div>
                     <p class="small mb-0" style="color: var(--coffee-muted);">
-                        Enter the 6-digit code sent to <strong id="verifyEmailDisplay" style="color: var(--coffee-dark);"><?= e($emailValue ?: 'your email') ?></strong>
+                        Enter the 6-digit code sent to <strong id="verifyEmailDisplay" style="color: var(--coffee-dark);"><?= e($emailValue ?: 'your email or phone') ?></strong>
                     </p>
                 </div>
 
@@ -839,10 +839,10 @@ $pageTitle = 'ShopEase — Log in or sign up';
                     <input type="hidden" name="verification_code" id="verification_code_hidden" value="">
 
                     <div class="mb-2">
-                        <label for="verify_email" class="visually-hidden">Email address</label>
-                        <input type="email" name="email" id="verify_email" class="coffee-input"
-                               value="<?= e($emailValue) ?>" placeholder="Email address"
-                               autocomplete="email" required oninput="document.getElementById('verifyEmailDisplay').textContent = this.value || 'your email';">
+                        <label for="verify_email" class="visually-hidden">Email address or phone number</label>
+                        <input type="text" name="email" id="verify_email" class="coffee-input"
+                               value="<?= e($emailValue) ?>" placeholder="Email address or phone number"
+                               autocomplete="username" required oninput="document.getElementById('verifyEmailDisplay').textContent = this.value || 'your email or phone';">
                     </div>
 
                     <div class="mb-3">
