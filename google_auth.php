@@ -106,8 +106,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['auth_mode'] ?? '') === 'qu
         redirect('login.php?google_modal=1&google_error=' . urlencode($res['message'] ?? 'Unable to sign in.'));
     }
 
-    $gEmail = trim((string)($_POST['google_email'] ?? ''));
-    $gName  = trim((string)($_POST['google_name'] ?? ''));
+    $gEmail = trim((string)($_POST['email'] ?? $_POST['google_email'] ?? ''));
+    $gName  = trim((string)($_POST['name'] ?? $_POST['google_name'] ?? ''));
     $gRole  = in_array($_POST['role'] ?? 'admin', ['admin', 'cashier'], true) ? $_POST['role'] : 'admin';
     $gPass  = isset($_POST['link_password']) ? (string)$_POST['link_password'] : null;
 
@@ -125,21 +125,39 @@ if (GOOGLE_CLIENT_ID === '') {
     googleFailRedirect('Google Sign-In is not configured yet. Add GOOGLE_CLIENT_ID to your environment.');
 }
 
-// Flow 1: POST `credential` from Google Identity Services popup / button
+// Flow 1 & 1b: POST `access_token` (GIS initTokenClient account chooser) or `credential` (GIS One-Tap ID token)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $credential = trim((string)($_POST['credential'] ?? ''));
-    if ($credential === '') {
-        googleFailRedirect('Missing Google credential token.');
-    }
+    $accessToken = trim((string)($_POST['access_token'] ?? ''));
+    $credential  = trim((string)($_POST['credential'] ?? ''));
 
-    // Optional CSRF check for manual JS form posts (Google redirect GIS posts include g_csrf_token instead)
+    // CSRF check for JS form posts (Google redirect GIS posts include g_csrf_token instead)
     if (!empty($_POST['csrf_token']) && !Csrf::validateRequest()) {
         googleFailRedirect('Security session expired. Please try again.');
     }
 
-    $info = verifyGoogleIdToken($credential);
-    if (!$info) {
-        googleFailRedirect('Unable to verify your Google account token.');
+    if ($accessToken !== '') {
+        if (!Csrf::validateRequest()) {
+            googleFailRedirect('Security session expired. Please try again.');
+        }
+        [$tCode, $tokInfo] = httpJsonRequest('https://oauth2.googleapis.com/tokeninfo?access_token=' . urlencode($accessToken));
+        $tokAud = (string)($tokInfo['aud'] ?? '');
+        $tokAzp = (string)($tokInfo['azp'] ?? '');
+        if ($tCode !== 200 || ($tokAud !== GOOGLE_CLIENT_ID && $tokAzp !== GOOGLE_CLIENT_ID)) {
+            googleFailRedirect('Unable to verify your Google access token.');
+        }
+        [$uCode, $uInfo] = httpJsonRequest('https://www.googleapis.com/oauth2/v3/userinfo', null, $accessToken);
+        $uVerified = $uInfo['email_verified'] ?? false;
+        if ($uCode !== 200 || empty($uInfo['sub']) || empty($uInfo['email']) || ($uVerified !== true && $uVerified !== 'true' && $uVerified !== '1')) {
+            googleFailRedirect('Could not verify your Google account email.');
+        }
+        $info = $uInfo;
+    } elseif ($credential !== '') {
+        $info = verifyGoogleIdToken($credential);
+        if (!$info) {
+            googleFailRedirect('Unable to verify your Google account token.');
+        }
+    } else {
+        googleFailRedirect('Missing Google credential token.');
     }
 
     $roleChoice = in_array($_POST['role'] ?? 'admin', ['admin', 'cashier'], true) ? $_POST['role'] : 'admin';
