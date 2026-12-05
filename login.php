@@ -32,6 +32,8 @@ $devResetUrl = null;
 
 if (!empty($_GET['csrf_expired'])) {
     $error = 'Your session expired. Please try again.';
+} elseif (!empty($_GET['google_error'])) {
+    $error = (string)$_GET['google_error'];
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -297,6 +299,68 @@ $pageTitle = 'ShopEase — Log in or sign up';
             filter: brightness(1.06);
         }
 
+        /* Continue with Google Button */
+        .coffee-btn-google {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            height: 44px;
+            padding: 0 18px;
+            border-radius: 10px;
+            border: 1.5px solid var(--cream-border);
+            background: #FFFFFF;
+            color: var(--coffee-dark);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(42, 29, 23, 0.06);
+            transition: background 150ms ease, border-color 150ms ease, transform 120ms ease;
+        }
+        .coffee-btn-google:hover {
+            background: var(--cream-soft);
+            border-color: var(--coffee-caramel);
+            color: var(--coffee-dark);
+        }
+        .coffee-btn-google:active {
+            transform: scale(0.99);
+        }
+
+        .google-setup-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(42, 29, 23, 0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1090;
+        }
+        .google-setup-backdrop.open {
+            display: flex;
+        }
+        .google-setup-card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--cream-card);
+            border: 1px solid var(--cream-border);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 18px 44px rgba(42, 29, 23, 0.22);
+        }
+        .google-uri-box {
+            background: var(--cream-soft);
+            border: 1px solid var(--cream-border);
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-family: ui-monospace, monospace;
+            font-size: 12px;
+            color: var(--coffee-dark);
+            word-break: break-all;
+        }
+
         .coffee-link {
             display: block;
             text-align: center;
@@ -521,10 +585,10 @@ $pageTitle = 'ShopEase — Log in or sign up';
                     <input type="hidden" name="auth_action" value="login">
 
                     <div class="mb-3">
-                        <label for="login_email" class="visually-hidden">Email address</label>
-                        <input type="email" name="email" id="login_email" class="coffee-input"
-                               value="<?= e($emailValue) ?>" placeholder="Email address"
-                               autocomplete="email" required>
+                        <label for="login_email" class="visually-hidden">Email address or phone number</label>
+                        <input type="text" name="email" id="login_email" class="coffee-input"
+                               value="<?= e($emailValue) ?>" placeholder="Email address or phone number"
+                               autocomplete="username" required>
                     </div>
 
                     <div class="mb-3 pw-field-wrap">
@@ -545,9 +609,19 @@ $pageTitle = 'ShopEase — Log in or sign up';
 
                 <div class="coffee-or-divider">or</div>
 
-                <div class="text-center">
+                <div class="text-center d-flex flex-column align-items-center gap-2">
                     <button type="button" class="coffee-btn-create" onclick="showAuthScreen('signup')">
                         Create new account
+                    </button>
+
+                    <button type="button" class="coffee-btn-google mt-1" style="max-width: 260px;" onclick="startGoogleSignIn()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                            <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.09.73-2.48 1.16-4.22 1.16-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.2 7.24 24 12 24z"/>
+                            <path fill="#FBBC05" d="M5.02 14.01c-.25-.73-.39-1.52-.39-2.33s.14-1.6.39-2.33V6.21H1.01C.37 7.49 0 8.94 0 11.68s.37 4.19 1.01 5.47l4.01-3.14z"/>
+                            <path fill="#EA4335" d="M12 4.75c1.79 0 3.4.62 4.67 1.83l3.5-3.5C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.01 6.21l4.01 3.14C6 6.94 8.75 4.75 12 4.75z"/>
+                        </svg>
+                        <span>Continue with Google</span>
                     </button>
                 </div>
 
@@ -607,10 +681,10 @@ $pageTitle = 'ShopEase — Log in or sign up';
                     </div>
 
                     <div class="mb-2">
-                        <label for="signup_email" class="visually-hidden">Email address</label>
-                        <input type="email" name="email" id="signup_email" class="coffee-input"
-                               value="<?= e($emailValue) ?>" placeholder="Email address"
-                               autocomplete="email" required>
+                        <label for="signup_email" class="visually-hidden">Email address or phone number</label>
+                        <input type="text" name="email" id="signup_email" class="coffee-input"
+                               value="<?= e($emailValue) ?>" placeholder="Email address or phone number"
+                               autocomplete="username" required>
                     </div>
 
                     <div class="mb-2 pw-field-wrap">
@@ -638,7 +712,19 @@ $pageTitle = 'ShopEase — Log in or sign up';
                         </select>
                     </div>
 
-                    <button type="submit" class="coffee-btn-create w-100 mb-3">Sign Up</button>
+                    <button type="submit" class="coffee-btn-create w-100 mb-2">Sign Up</button>
+
+                    <div class="coffee-or-divider my-2">or</div>
+
+                    <button type="button" class="coffee-btn-google mb-3" onclick="startGoogleSignIn()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                            <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.09.73-2.48 1.16-4.22 1.16-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.2 7.24 24 12 24z"/>
+                            <path fill="#FBBC05" d="M5.02 14.01c-.25-.73-.39-1.52-.39-2.33s.14-1.6.39-2.33V6.21H1.01C.37 7.49 0 8.94 0 11.68s.37 4.19 1.01 5.47l4.01-3.14z"/>
+                            <path fill="#EA4335" d="M12 4.75c1.79 0 3.4.62 4.67 1.83l3.5-3.5C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.01 6.21l4.01 3.14C6 6.94 8.75 4.75 12 4.75z"/>
+                        </svg>
+                        <span>Continue with Google</span>
+                    </button>
 
                     <div class="text-center">
                         <button type="button" class="coffee-link m-0" onclick="showAuthScreen('login')">
@@ -766,7 +852,84 @@ $pageTitle = 'ShopEase — Log in or sign up';
     </div>
 </div>
 
+<!-- Hidden POST Form for Google Identity Services credential submission -->
+<form method="POST" action="google_auth.php" id="googleCredentialForm" style="display:none;">
+    <?= Csrf::field() ?>
+    <input type="hidden" name="credential" id="googleCredentialInput" value="">
+    <input type="hidden" name="role" id="googleRoleInput" value="admin">
+</form>
+
+<!-- Modal shown if GOOGLE_CLIENT_ID is not yet configured in .env / Render -->
+<div id="googleSetupModal" class="google-setup-backdrop" role="dialog" aria-modal="true" aria-labelledby="googleSetupTitle" onclick="if (event.target === this) closeGoogleSetupModal()">
+    <div class="google-setup-card">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h3 class="h6 fw-bold mb-0" id="googleSetupTitle" style="color: var(--coffee-dark);">Connect Google Sign-In</h3>
+            <button type="button" class="back-icon-btn" style="width:28px;height:28px;" onclick="closeGoogleSetupModal()" aria-label="Close">&#x2715;</button>
+        </div>
+        <p class="small mb-2" style="color: var(--coffee-muted);">
+            Add your Google OAuth <strong>Client ID</strong> &amp; <strong>Client Secret</strong> as <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code> in Render Environment Variables (or <code>.env</code>).
+        </p>
+        <div class="small fw-semibold mb-1" style="color: var(--coffee-roast);">Authorized JavaScript Origin:</div>
+        <div class="google-uri-box mb-2"><?= e(BASE_URL) ?></div>
+        <div class="small fw-semibold mb-1" style="color: var(--coffee-roast);">Authorized Redirect URI:</div>
+        <div class="google-uri-box mb-3"><?= e(url('google_auth.php')) ?></div>
+        <div id="gisButtonHost" class="mb-2"></div>
+        <button type="button" class="coffee-btn-primary" style="height:40px;font-size:14px;" onclick="closeGoogleSetupModal()">Got it</button>
+    </div>
+</div>
+
+<?php if (GOOGLE_CLIENT_ID !== '' && GOOGLE_CLIENT_SECRET === ''): ?>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<?php endif; ?>
+
 <script>
+const GOOGLE_CLIENT_ID = <?= json_encode(GOOGLE_CLIENT_ID) ?>;
+const HAS_GOOGLE_SECRET = <?= json_encode(GOOGLE_CLIENT_SECRET !== '') ?>;
+
+function closeGoogleSetupModal() {
+    document.getElementById('googleSetupModal')?.classList.remove('open');
+}
+
+function handleGoogleCredentialResponse(response) {
+    if (!response || !response.credential) return;
+    const roleSelect = document.getElementById('signup_role');
+    document.getElementById('googleCredentialInput').value = response.credential;
+    document.getElementById('googleRoleInput').value = roleSelect ? roleSelect.value : 'admin';
+    document.getElementById('googleCredentialForm').submit();
+}
+
+function startGoogleSignIn() {
+    if (!GOOGLE_CLIENT_ID) {
+        document.getElementById('googleSetupModal')?.classList.add('open');
+        return;
+    }
+    const roleSelect = document.getElementById('signup_role');
+    const roleVal = roleSelect ? roleSelect.value : 'admin';
+    if (HAS_GOOGLE_SECRET) {
+        window.location.href = 'google_auth.php?action=redirect&role=' + encodeURIComponent(roleVal);
+        return;
+    }
+    if (window.google && google.accounts && google.accounts.id) {
+        google.accounts.id.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+            callback: handleGoogleCredentialResponse,
+            ux_mode: 'popup'
+        });
+        google.accounts.id.prompt((notification) => {
+            if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
+                const host = document.getElementById('gisButtonHost');
+                if (host) {
+                    host.innerHTML = '';
+                    google.accounts.id.renderButton(host, { theme: 'outline', size: 'large', width: 360 });
+                    document.getElementById('googleSetupModal')?.classList.add('open');
+                }
+            }
+        });
+    } else {
+        alert('Google Sign-In script is still loading. Please try again in a moment.');
+    }
+}
+
 function showAuthScreen(name) {
     document.querySelectorAll('.auth-screen').forEach(el => {
         el.classList.toggle('active', el.id === 'screen-' + name);

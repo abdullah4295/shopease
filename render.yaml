@@ -28,4 +28,8 @@ services:
       - key: CURRENCY_CODE
         value: BDT
       - key: ALLOW_PUBLIC_SIGNUP
-        value: "false"
+        value: "true"
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
