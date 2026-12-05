@@ -43,6 +43,13 @@ class Database {
                 PDO::ATTR_EMULATE_PREPARES   => false, // True native prepared statements
             ];
 
+            if (defined('DB_SSL_CA') && DB_SSL_CA !== '' && defined('PDO::MYSQL_ATTR_SSL_CA')) {
+                $options[PDO::MYSQL_ATTR_SSL_CA] = DB_SSL_CA;
+                if (defined('PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT')) {
+                    $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
+                }
+            }
+
             try {
                 self::$instance = new PDO($dsn, DB_USER, DB_PASS, $options);
                 self::$instance->exec("SET NAMES " . DB_CHARSET . " COLLATE utf8mb4_unicode_ci");
