@@ -29,6 +29,11 @@ $emailValue = trim($_GET['email'] ?? '');
 $nameValue = '';
 $devOtpCode = null;
 $devResetUrl = null;
+$savedGoogleUser = Auth::getSavedGoogleDeviceUser();
+$googleLinkEmail = trim((string)($_GET['google_link_email'] ?? ''));
+$googlePrefillEmail = trim((string)($_GET['google_email'] ?? $googleLinkEmail));
+$googlePrefillName = trim((string)($_GET['google_name'] ?? ''));
+$openGoogleModal = !empty($_GET['google_modal']) || $googleLinkEmail !== '';
 
 if (!empty($_GET['csrf_expired'])) {
     $error = 'Your session expired. Please try again.';
@@ -359,6 +364,37 @@ $pageTitle = 'ShopEase — Log in or sign up';
             font-size: 12px;
             color: var(--coffee-dark);
             word-break: break-all;
+        }
+        .google-account-chip {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1.5px solid var(--cream-border);
+            background: #FFFFFF;
+            color: var(--coffee-dark);
+            text-align: left;
+            cursor: pointer;
+            transition: background 150ms ease, border-color 150ms ease;
+        }
+        .google-account-chip:hover {
+            background: var(--cream-soft);
+            border-color: var(--coffee-caramel);
+        }
+        .google-avatar-circle {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4285F4, #34A853);
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
 
         .coffee-link {
@@ -859,22 +895,83 @@ $pageTitle = 'ShopEase — Log in or sign up';
     <input type="hidden" name="role" id="googleRoleInput" value="admin">
 </form>
 
-<!-- Modal shown if GOOGLE_CLIENT_ID is not yet configured in .env / Render -->
-<div id="googleSetupModal" class="google-setup-backdrop" role="dialog" aria-modal="true" aria-labelledby="googleSetupTitle" onclick="if (event.target === this) closeGoogleSetupModal()">
+<!-- Continue with Google Dialog (works seamlessly via GIS/OAuth when keys set, or 1-tap/email account chooser) -->
+<div id="googleSignInModal" class="google-setup-backdrop <?= $openGoogleModal ? 'open' : '' ?>" role="dialog" aria-modal="true" aria-labelledby="googleSignInTitle" onclick="if (event.target === this) closeGoogleSignInModal()">
     <div class="google-setup-card">
         <div class="d-flex justify-content-between align-items-center mb-2">
-            <h3 class="h6 fw-bold mb-0" id="googleSetupTitle" style="color: var(--coffee-dark);">Connect Google Sign-In</h3>
-            <button type="button" class="back-icon-btn" style="width:28px;height:28px;" onclick="closeGoogleSetupModal()" aria-label="Close">&#x2715;</button>
+            <div class="d-flex align-items-center gap-2">
+                <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                    <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.09.73-2.48 1.16-4.22 1.16-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.2 7.24 24 12 24z"/>
+                    <path fill="#FBBC05" d="M5.02 14.01c-.25-.73-.39-1.52-.39-2.33s.14-1.6.39-2.33V6.21H1.01C.37 7.49 0 8.94 0 11.68s.37 4.19 1.01 5.47l4.01-3.14z"/>
+                    <path fill="#EA4335" d="M12 4.75c1.79 0 3.4.62 4.67 1.83l3.5-3.5C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.01 6.21l4.01 3.14C6 6.94 8.75 4.75 12 4.75z"/>
+                </svg>
+                <h3 class="h6 fw-bold mb-0" id="googleSignInTitle" style="color: var(--coffee-dark);">Sign in with Google</h3>
+            </div>
+            <button type="button" class="back-icon-btn" style="width:28px;height:28px;" onclick="closeGoogleSignInModal()" aria-label="Close">&#x2715;</button>
         </div>
-        <p class="small mb-2" style="color: var(--coffee-muted);">
-            Add your Google OAuth <strong>Client ID</strong> &amp; <strong>Client Secret</strong> as <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code> in Render Environment Variables (or <code>.env</code>).
-        </p>
-        <div class="small fw-semibold mb-1" style="color: var(--coffee-roast);">Authorized JavaScript Origin:</div>
-        <div class="google-uri-box mb-2"><?= e(BASE_URL) ?></div>
-        <div class="small fw-semibold mb-1" style="color: var(--coffee-roast);">Authorized Redirect URI:</div>
-        <div class="google-uri-box mb-3"><?= e(url('google_auth.php')) ?></div>
+        <p class="small mb-3" style="color: var(--coffee-muted);">Continue to <strong>ShopEase</strong> using your Google account.</p>
+
+        <?php if ($openGoogleModal && $error): ?>
+            <div class="se-alert danger mb-3"><?= e($error) ?></div>
+        <?php endif; ?>
+
         <div id="gisButtonHost" class="mb-2"></div>
-        <button type="button" class="coffee-btn-primary" style="height:40px;font-size:14px;" onclick="closeGoogleSetupModal()">Got it</button>
+
+        <?php if ($savedGoogleUser && $googleLinkEmail === ''): ?>
+            <form method="POST" action="google_auth.php" class="mb-2">
+                <?= Csrf::field() ?>
+                <input type="hidden" name="auth_mode" value="quick_google">
+                <input type="hidden" name="use_saved_device" value="1">
+                <button type="submit" class="google-account-chip">
+                    <span class="google-avatar-circle"><?= e(strtoupper(substr((string)$savedGoogleUser['name'], 0, 1))) ?></span>
+                    <span class="flex-grow-1" style="min-width:0;">
+                        <span class="d-block fw-bold text-truncate" style="font-size:14px;">Continue as <?= e($savedGoogleUser['name']) ?></span>
+                        <span class="d-block text-truncate" style="font-size:12px; color: var(--coffee-muted);"><?= e($savedGoogleUser['email']) ?></span>
+                    </span>
+                </button>
+            </form>
+
+            <button type="button" class="coffee-link mt-1 mb-2" style="font-size:12.5px;" onclick="document.getElementById('quickGoogleForm').style.display='block'; this.style.display='none';">
+                Use another Google account
+            </button>
+        <?php endif; ?>
+
+        <form method="POST" action="google_auth.php" id="quickGoogleForm" style="<?= ($savedGoogleUser && $googleLinkEmail === '' && empty($_GET['google_modal'])) ? 'display:none;' : '' ?>">
+            <?= Csrf::field() ?>
+            <input type="hidden" name="auth_mode" value="quick_google">
+
+            <?php if ($googleLinkEmail !== ''): ?>
+                <div class="mb-2">
+                    <label for="quick_google_email" class="small fw-semibold d-block mb-1" style="color: var(--coffee-roast);">Google Email</label>
+                    <input type="email" name="google_email" id="quick_google_email" class="coffee-input" value="<?= e($googleLinkEmail) ?>" readonly>
+                </div>
+                <div class="mb-3 pw-field-wrap">
+                    <label for="quick_google_link_pw" class="small fw-semibold d-block mb-1" style="color: var(--coffee-roast);">Verify Account Password (one time)</label>
+                    <input type="password" name="link_password" id="quick_google_link_pw" class="coffee-input" placeholder="Enter your ShopEase password" required autofocus>
+                </div>
+                <button type="submit" class="coffee-btn-primary" style="height:42px;font-size:14px;">Verify &amp; Continue with Google</button>
+            <?php else: ?>
+                <div class="mb-2">
+                    <label for="quick_google_name" class="visually-hidden">Full name</label>
+                    <input type="text" name="google_name" id="quick_google_name" class="coffee-input"
+                           value="<?= e($googlePrefillName) ?>" placeholder="Your Name (e.g. Abdullah)" required>
+                </div>
+                <div class="mb-2">
+                    <label for="quick_google_email" class="visually-hidden">Google email</label>
+                    <input type="email" name="google_email" id="quick_google_email" class="coffee-input"
+                           value="<?= e($googlePrefillEmail) ?>" placeholder="Google Email (e.g. name@gmail.com)" required>
+                </div>
+                <div class="mb-3">
+                    <label for="quick_google_role" class="small fw-semibold d-block mb-1" style="color: var(--coffee-muted);">Account Type</label>
+                    <select name="role" id="quick_google_role" class="coffee-input">
+                        <option value="admin" selected>Store Admin (Add / Delete Products &amp; Categories)</option>
+                        <option value="cashier">Sales Cashier (POS Terminal Only)</option>
+                    </select>
+                </div>
+                <button type="submit" class="coffee-btn-primary" style="height:42px;font-size:14px;">Continue with Google</button>
+            <?php endif; ?>
+        </form>
     </div>
 </div>
 
@@ -886,8 +983,8 @@ $pageTitle = 'ShopEase — Log in or sign up';
 const GOOGLE_CLIENT_ID = <?= json_encode(GOOGLE_CLIENT_ID) ?>;
 const HAS_GOOGLE_SECRET = <?= json_encode(GOOGLE_CLIENT_SECRET !== '') ?>;
 
-function closeGoogleSetupModal() {
-    document.getElementById('googleSetupModal')?.classList.remove('open');
+function closeGoogleSignInModal() {
+    document.getElementById('googleSignInModal')?.classList.remove('open');
 }
 
 function handleGoogleCredentialResponse(response) {
@@ -900,7 +997,13 @@ function handleGoogleCredentialResponse(response) {
 
 function startGoogleSignIn() {
     if (!GOOGLE_CLIENT_ID) {
-        document.getElementById('googleSetupModal')?.classList.add('open');
+        document.getElementById('googleSignInModal')?.classList.add('open');
+        setTimeout(() => {
+            const nameInput = document.getElementById('quick_google_name');
+            const pwInput = document.getElementById('quick_google_link_pw');
+            if (pwInput) pwInput.focus();
+            else if (nameInput && nameInput.offsetParent !== null) nameInput.focus();
+        }, 60);
         return;
     }
     const roleSelect = document.getElementById('signup_role');
@@ -921,12 +1024,12 @@ function startGoogleSignIn() {
                 if (host) {
                     host.innerHTML = '';
                     google.accounts.id.renderButton(host, { theme: 'outline', size: 'large', width: 360 });
-                    document.getElementById('googleSetupModal')?.classList.add('open');
+                    document.getElementById('googleSignInModal')?.classList.add('open');
                 }
             }
         });
     } else {
-        alert('Google Sign-In script is still loading. Please try again in a moment.');
+        document.getElementById('googleSignInModal')?.classList.add('open');
     }
 }
 

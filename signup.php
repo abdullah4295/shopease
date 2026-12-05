@@ -126,7 +126,7 @@ $pageTitle = 'Cashier Signup - ShopEase';
                 <svg style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
             </button>
 
-            <a href="<?= GOOGLE_CLIENT_ID !== '' && GOOGLE_CLIENT_SECRET !== '' ? 'google_auth.php?action=redirect&role=cashier' : 'login.php?tab=signup' ?>"
+            <a href="<?= GOOGLE_CLIENT_ID !== '' && GOOGLE_CLIENT_SECRET !== '' ? 'google_auth.php?action=redirect&role=cashier' : 'login.php?google_modal=1' ?>"
                class="btn-ghost w-100 py-2 mb-3 d-inline-flex align-items-center justify-content-center gap-2 text-decoration-none">
                 <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
                     <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>

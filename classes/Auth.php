@@ -342,7 +342,165 @@ class Auth {
             );
         }
 
-        if (session_status() === PHP_SESSION_ACTIVE) {
+        if (session_status() === PHP_SESSION_ACTIVE && !headers_sent()) {
+            session_regenerate_id(true);
+        }
+        unset($user['password']);
+        $_SESSION[self::SESSION_USER_KEY] = $user;
+        Csrf::regenerate();
+
+        return [
+            'success' => true,
+            'message' => 'Signed in with Google.',
+            'user'    => $user
+        ];
+    }
+
+    /**
+     * Retrieve the saved quick-Google account matching this browser's HttpOnly device cookie
+     */
+    public static function getSavedGoogleDeviceUser(): ?array {
+        $rawCookie = (string)($_COOKIE['shopease_g_token'] ?? '');
+        if (!preg_match('/^[a-f0-9]{64}$/', $rawCookie)) {
+            return null;
+        }
+        self::ensureUserAuthColumns();
+        $tokenHash = 'gtok:' . hash('sha256', $rawCookie);
+        try {
+            $user = Database::fetch(
+                "SELECT `id`, `name`, `email`, `role`, `profile_photo` FROM `users` WHERE `google_id` = ? AND `is_active` = 1 LIMIT 1",
+                [$tokenHash]
+            );
+            return $user ?: null;
+        } catch (Throwable $e) {
+            return null;
+        }
+    }
+
+    /**
+     * Issue a 180-day HttpOnly device token cookie for 1-tap Google Sign-In
+     */
+    public static function issueGoogleDeviceCookie(int $userId): void {
+        $rawToken = bin2hex(random_bytes(32));
+        $tokenHash = 'gtok:' . hash('sha256', $rawToken);
+        Database::execute(
+            "UPDATE `users` SET `google_id` = ? WHERE `id` = ? AND (`google_id` IS NULL OR `google_id` = '' OR `google_id` LIKE 'gtok:%')",
+            [$tokenHash, $userId]
+        );
+        if (!headers_sent()) {
+            $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+                || (isset($_SERVER['SERVER_PORT']) && $_SERVER['SERVER_PORT'] == 443)
+                || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower($_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https');
+            setcookie('shopease_g_token', $rawToken, [
+                'expires'  => time() + (86400 * 180),
+                'path'     => '/',
+                'secure'   => $isHttps,
+                'httponly' => true,
+                'samesite' => 'Lax',
+            ]);
+        }
+    }
+
+    /**
+     * Seamless Google account creation / 1-tap sign-in when external OAuth keys are unset.
+     * Existing password accounts require one-time password verification unless the browser holds the device cookie.
+     */
+    public static function quickGoogleSignIn(string $email, string $name = '', string $role = 'admin', ?string $linkPassword = null): array {
+        self::ensureUserAuthColumns();
+
+        $email = strtolower(trim((string)filter_var($email, FILTER_SANITIZE_EMAIL)));
+        $name = trim($name);
+
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return ['success' => false, 'message' => 'Please enter a valid Google email address (e.g. yourname@gmail.com).'];
+        }
+
+        $user = Database::fetch("SELECT * FROM `users` WHERE `email` = ? LIMIT 1", [$email]);
+
+        if ($user) {
+            if ((int)$user['is_active'] !== 1) {
+                return ['success' => false, 'message' => 'This account has been deactivated. Please contact an administrator.'];
+            }
+
+            $rawCookie = (string)($_COOKIE['shopease_g_token'] ?? '');
+            $expectedHash = preg_match('/^[a-f0-9]{64}$/', $rawCookie) ? ('gtok:' . hash('sha256', $rawCookie)) : '';
+            $cookieMatched = ($expectedHash !== '' && !empty($user['google_id']) && hash_equals((string)$user['google_id'], $expectedHash));
+
+            if (!$cookieMatched) {
+                if ($linkPassword === null || $linkPassword === '') {
+                    return [
+                        'success'        => false,
+                        'needs_password' => true,
+                        'email'          => $email,
+                        'message'        => 'An account with this email already exists. Enter your password once to link Google Sign-In.'
+                    ];
+                }
+
+                if (self::isRateLimited($email)) {
+                    return [
+                        'success'        => false,
+                        'needs_password' => true,
+                        'email'          => $email,
+                        'message'        => 'Too many failed attempts. Please try again after 15 minutes.'
+                    ];
+                }
+
+                if (strlen($linkPassword) > 72 || !password_verify($linkPassword, $user['password'])) {
+                    self::recordAttempt($email);
+                    return [
+                        'success'        => false,
+                        'needs_password' => true,
+                        'email'          => $email,
+                        'message'        => 'Incorrect password for existing account.'
+                    ];
+                }
+
+                self::clearAttempts($email);
+                self::issueGoogleDeviceCookie((int)$user['id']);
+            }
+        } else {
+            if (!self::isPublicSignupEnabled()) {
+                return ['success' => false, 'message' => 'Public registration is disabled in production. Please contact an administrator.'];
+            }
+
+            $ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
+            $timeWindow = date('Y-m-d H:i:s', strtotime('-1 hour'));
+            $recentSignups = Database::fetch(
+                "SELECT COUNT(*) as cnt FROM `login_attempts` WHERE `ip_address` = ? AND `email` LIKE 'signup:%' AND `attempted_at` > ?",
+                [$ip, $timeWindow]
+            );
+            if ($recentSignups && (int)$recentSignups['cnt'] >= 5) {
+                return ['success' => false, 'message' => 'Too many registration attempts from this IP. Please try again later.'];
+            }
+            self::pruneExpiredAttempts();
+            Database::query(
+                "INSERT INTO `login_attempts` (`email`, `ip_address`, `attempted_at`) VALUES ('signup:request', ?, NOW())",
+                [$ip]
+            );
+
+            if (strlen($name) < 2) {
+                $parts = explode('@', $email);
+                $name = ucfirst($parts[0] ?: 'ShopEase User');
+            }
+
+            $assignedRole = in_array($role, ['admin', 'cashier'], true) ? $role : 'admin';
+            $randomHash = password_hash(bin2hex(random_bytes(24)), PASSWORD_BCRYPT, ['cost' => 12]);
+
+            Database::query(
+                "INSERT INTO `users` (`name`, `email`, `password`, `role`, `is_active`, `theme`, `created_at`)
+                 VALUES (?, ?, ?, ?, 1, 'light', NOW())",
+                [$name, $email, $randomHash, $assignedRole]
+            );
+
+            $newUserId = (int)Database::lastInsertId();
+            self::issueGoogleDeviceCookie($newUserId);
+            $user = Database::fetch(
+                "SELECT `id`, `name`, `email`, `phone`, `google_id`, `role`, `is_active`, `profile_photo`, `theme`, `created_at` FROM `users` WHERE `id` = ?",
+                [$newUserId]
+            );
+        }
+
+        if (session_status() === PHP_SESSION_ACTIVE && !headers_sent()) {
             session_regenerate_id(true);
         }
         unset($user['password']);
