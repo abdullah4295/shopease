@@ -118,6 +118,8 @@ class OtpMailer {
         if (function_exists('curl_init')) {
             $ch = curl_init(SMS_API_URL);
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+            curl_setopt($ch, CURLOPT_MAXREDIRS, 5);
             curl_setopt($ch, CURLOPT_TIMEOUT, 12);
             curl_setopt($ch, CURLOPT_POST, true);
             curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($params));
@@ -149,6 +151,8 @@ class OtpMailer {
         if (function_exists('curl_init')) {
             $ch = curl_init($url);
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+            curl_setopt($ch, CURLOPT_MAXREDIRS, 5);
             curl_setopt($ch, CURLOPT_TIMEOUT, 12);
             curl_setopt($ch, CURLOPT_POST, true);
             curl_setopt($ch, CURLOPT_POSTFIELDS, $json);
@@ -161,11 +165,13 @@ class OtpMailer {
 
         $ctx = stream_context_create([
             'http' => [
-                'method'        => 'POST',
-                'header'        => implode("\r\n", $headers),
-                'content'       => $json,
-                'timeout'       => 12,
-                'ignore_errors' => true,
+                'method'          => 'POST',
+                'header'          => implode("\r\n", $headers),
+                'content'         => $json,
+                'timeout'         => 12,
+                'follow_location' => 1,
+                'max_redirects'   => 5,
+                'ignore_errors'   => true,
             ]
         ]);
         $raw = @file_get_contents($url, false, $ctx);
