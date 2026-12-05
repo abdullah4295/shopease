@@ -207,6 +207,10 @@ define('MAIL_FROM_ADDRESS', trim($mailFromAddress));
 define('CURRENCY_SYMBOL', getenv('CURRENCY_SYMBOL') ?: '৳');
 define('CURRENCY_CODE', getenv('CURRENCY_CODE') ?: 'BDT');
 
+// 8b. Google Sign-In / OAuth2 Configuration
+define('GOOGLE_CLIENT_ID', trim((string)(getenv('GOOGLE_CLIENT_ID') ?: '')));
+define('GOOGLE_CLIENT_SECRET', trim((string)(getenv('GOOGLE_CLIENT_SECRET') ?: '')));
+
 /**
  * Centralized Currency Formatter
  */

@@ -11,15 +11,82 @@ class Auth {
     private const LOCKOUT_MINUTES = 15;
     private const DUMMY_PASSWORD_HASH = '$2y$12$wdoCjU.Vmg4hAcznZqWML.qy8cOQC0CBkz2aVsZeWFbGHYJsmpXC.';
     private static bool $dbCheckFailed = false;
+    private static bool $authSchemaChecked = false;
 
     /**
-     * Authenticate user with email and password
+     * Normalize a phone number string or return null if invalid.
      */
-    public static function login(string $email, string $password): array {
-        $email = strtolower(trim(filter_var($email, FILTER_SANITIZE_EMAIL)));
+    public static function normalizePhone(string $raw): ?string {
+        $cleaned = preg_replace('/[\s\-\(\)\.]+/', '', trim($raw));
+        if ($cleaned !== null && preg_match('/^\+?[0-9]{7,15}$/', $cleaned)) {
+            return $cleaned;
+        }
+        return null;
+    }
 
-        if (empty($email) || empty($password)) {
-            return ['success' => false, 'message' => 'Please enter both email and password.'];
+    /**
+     * Check whether public signup / Google account creation is enabled.
+     */
+    private static function isPublicSignupEnabled(): bool {
+        $allowPublicSignup = getenv('ALLOW_PUBLIC_SIGNUP');
+        if ($allowPublicSignup === false || $allowPublicSignup === '') {
+            $allowPublicSignup = 'true';
+        }
+        $signupAllowed = filter_var(trim((string)$allowPublicSignup), FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+        return $signupAllowed === true;
+    }
+
+    /**
+     * Safely ensure `phone` and `google_id` columns exist on `users` (MySQL & TiDB safe).
+     */
+    private static function ensureUserAuthColumns(): void {
+        if (self::$authSchemaChecked) {
+            return;
+        }
+        self::$authSchemaChecked = true;
+        try {
+            $cols = Database::getInstance()->query("SHOW COLUMNS FROM `users`")->fetchAll(PDO::FETCH_COLUMN);
+            if (!in_array('phone', $cols, true)) {
+                Database::getInstance()->exec("ALTER TABLE `users` ADD COLUMN `phone` VARCHAR(30) NULL AFTER `email`");
+            }
+            if (!in_array('google_id', $cols, true)) {
+                Database::getInstance()->exec("ALTER TABLE `users` ADD COLUMN `google_id` VARCHAR(191) NULL AFTER `phone`");
+            }
+            $indexes = Database::getInstance()->query("SHOW INDEX FROM `users`")->fetchAll(PDO::FETCH_ASSOC);
+            $indexedCols = array_column($indexes, 'Column_name');
+            if (!in_array('phone', $indexedCols, true)) {
+                Database::getInstance()->exec("ALTER TABLE `users` ADD UNIQUE INDEX `uniq_users_phone` (`phone`)");
+            }
+            if (!in_array('google_id', $indexedCols, true)) {
+                Database::getInstance()->exec("ALTER TABLE `users` ADD UNIQUE INDEX `uniq_users_google_id` (`google_id`)");
+            }
+        } catch (Throwable $e) {
+            error_log('ShopEase Auth schema check note: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Authenticate user with email or phone number and password
+     */
+    public static function login(string $identifier, string $password): array {
+        self::ensureUserAuthColumns();
+
+        $raw = trim($identifier);
+        $isPhone = false;
+        if (str_contains($raw, '@')) {
+            $lookupKey = strtolower(trim((string)filter_var($raw, FILTER_SANITIZE_EMAIL)));
+        } else {
+            $normPhone = self::normalizePhone($raw);
+            if ($normPhone !== null) {
+                $lookupKey = $normPhone;
+                $isPhone = true;
+            } else {
+                $lookupKey = strtolower(trim((string)filter_var($raw, FILTER_SANITIZE_EMAIL)));
+            }
+        }
+
+        if (empty($lookupKey) || empty($password)) {
+            return ['success' => false, 'message' => 'Please enter both email/phone and password.'];
         }
 
         // Enforce bcrypt maximum input limit (72 bytes)
@@ -28,25 +95,31 @@ class Auth {
         }
 
         // Check rate limiting / brute force
-        if (self::isRateLimited($email)) {
+        if (self::isRateLimited($lookupKey)) {
             return [
                 'success' => false,
                 'message' => 'Too many failed login attempts. Please try again after 15 minutes.'
             ];
         }
 
-        // Find user by email
-        $user = Database::fetch("SELECT * FROM `users` WHERE `email` = ? LIMIT 1", [$email]);
+        // Find user by email or phone
+        if ($isPhone) {
+            $user = Database::fetch("SELECT * FROM `users` WHERE `phone` = ? OR `email` = ? LIMIT 1", [$lookupKey, $lookupKey]);
+        } else {
+            $user = Database::fetch("SELECT * FROM `users` WHERE `email` = ? LIMIT 1", [$lookupKey]);
+        }
         $passwordMatches = password_verify($password, $user['password'] ?? self::DUMMY_PASSWORD_HASH);
 
         if (!$user || (int)$user['is_active'] !== 1 || !$passwordMatches) {
-            self::recordAttempt($email);
+            self::recordAttempt($lookupKey);
             return ['success' => false, 'message' => 'Invalid email or password credentials.'];
         }
 
         // Login successful: clear attempts and regenerate session
-        self::clearAttempts($email);
-        session_regenerate_id(true);
+        self::clearAttempts($lookupKey);
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_regenerate_id(true);
+        }
 
         // Sanitize user data for session storage
         unset($user['password']);
@@ -63,49 +136,55 @@ class Auth {
     /**
      * Register a new user (Alias to signup)
      */
-    public static function register(string $name, string $email, string $password, string $confirmPassword): array {
-        return self::signup($name, $email, $password, $confirmPassword);
+    public static function register(string $name, string $emailOrPhone, string $password, string $confirmPassword): array {
+        return self::signup($name, $emailOrPhone, $password, $confirmPassword);
     }
 
     /**
-     * Register a new cashier account
+     * Register a new account with email address or phone number
      */
-    public static function signup(string $name, string $email, string $password, string $confirmPassword, string $role = 'cashier'): array {
-        $name = trim($name);
-        $email = strtolower(trim(filter_var($email, FILTER_SANITIZE_EMAIL)));
+    public static function signup(string $name, string $emailOrPhone, string $password, string $confirmPassword, string $role = 'cashier'): array {
+        self::ensureUserAuthColumns();
 
-        // Production public signup policy check
-        $allowPublicSignup = getenv('ALLOW_PUBLIC_SIGNUP');
-        $hostOnly = strtolower(explode(':', (string)($_SERVER['HTTP_HOST'] ?? ''))[0]);
-        $isLocalHost = in_array($hostOnly, ['127.0.0.1', 'localhost', '::1'], true)
-            || in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true);
-        if ($allowPublicSignup === false || $allowPublicSignup === '') {
-            $allowPublicSignup = (defined('APP_ENV') && APP_ENV === 'production' && !$isLocalHost) ? 'false' : 'true';
-        }
-        // F.6 — Normalize truthy/falsy variants (TRUE, True, 1, yes, on → true; else false)
-        $signupAllowed = filter_var(trim((string)$allowPublicSignup), FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
-        if ($signupAllowed === false || $signupAllowed === null) {
+        $name = trim($name);
+        $rawIdentifier = trim($emailOrPhone);
+
+        if (!self::isPublicSignupEnabled()) {
             return ['success' => false, 'message' => 'Public registration is disabled in production. Please contact an administrator.'];
         }
 
-        // Only allow 'admin' role on local host during development; production always enforces 'cashier'
-        $assignedRole = ($isLocalHost && $role === 'admin') ? 'admin' : 'cashier';
+        $assignedRole = in_array($role, ['admin', 'cashier'], true) ? $role : 'cashier';
 
         $ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
         $lockName = 'shopease_signup_' . substr(hash('sha256', $ip), 0, 48);
-        $lock = Database::fetch("SELECT GET_LOCK(?, 5) AS `acquired`", [$lockName]);
-        if (!$lock || (int)($lock['acquired'] ?? 0) !== 1) {
+        $lockAcquired = false;
+        $lockSupported = true;
+        try {
+            $lock = Database::fetch("SELECT GET_LOCK(?, 5) AS `acquired`", [$lockName]);
+            $lockAcquired = ($lock && (int)($lock['acquired'] ?? 0) === 1);
+        } catch (Throwable $e) {
+            // Managed cloud DBs (e.g., TiDB) may not implement GET_LOCK; continue safely with DB unique constraints
+            $lockSupported = false;
+        }
+
+        if ($lockSupported && !$lockAcquired) {
             return ['success' => false, 'message' => 'Registration is busy. Please try again shortly.'];
         }
 
         try {
-            return self::signupUnderIpLock($name, $email, $password, $confirmPassword, $ip, $assignedRole);
+            return self::signupUnderIpLock($name, $rawIdentifier, $password, $confirmPassword, $ip, $assignedRole);
         } finally {
-            Database::fetch("SELECT RELEASE_LOCK(?) AS `released`", [$lockName]);
+            if ($lockAcquired) {
+                try {
+                    Database::fetch("SELECT RELEASE_LOCK(?) AS `released`", [$lockName]);
+                } catch (Throwable $e) {
+                    // Ignore lock release warning
+                }
+            }
         }
     }
 
-    private static function signupUnderIpLock(string $name, string $email, string $password, string $confirmPassword, string $ip, string $assignedRole = 'cashier'): array {
+    private static function signupUnderIpLock(string $name, string $rawIdentifier, string $password, string $confirmPassword, string $ip, string $assignedRole = 'cashier'): array {
         // Count and record all signup requests, including invalid and duplicate submissions.
         $timeWindow = date('Y-m-d H:i:s', strtotime('-1 hour'));
         $recentSignups = Database::fetch(
@@ -126,8 +205,22 @@ class Auth {
             return ['success' => false, 'message' => 'Full name must be at least 2 characters.'];
         }
 
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            return ['success' => false, 'message' => 'Please provide a valid email address.'];
+        // Determine if identifier is email or phone number
+        $emailToStore = null;
+        $phoneToStore = null;
+        if (str_contains($rawIdentifier, '@')) {
+            $sanitizedEmail = strtolower(trim((string)filter_var($rawIdentifier, FILTER_SANITIZE_EMAIL)));
+            if (!filter_var($sanitizedEmail, FILTER_VALIDATE_EMAIL)) {
+                return ['success' => false, 'message' => 'Please provide a valid email address or phone number.'];
+            }
+            $emailToStore = $sanitizedEmail;
+        } else {
+            $normPhone = self::normalizePhone($rawIdentifier);
+            if ($normPhone === null) {
+                return ['success' => false, 'message' => 'Please provide a valid email address or phone number.'];
+            }
+            $phoneToStore = $normPhone;
+            $emailToStore = $normPhone; // Stores phone cleanly in non-null email display column too
         }
 
         if (strlen($password) < 8) {
@@ -142,10 +235,20 @@ class Auth {
             return ['success' => false, 'message' => 'Passwords do not match.'];
         }
 
-        // Check if email already exists
-        $existing = Database::fetch("SELECT `id` FROM `users` WHERE `email` = ? LIMIT 1", [$email]);
-        if ($existing) {
-            return ['success' => false, 'message' => 'An account with this email address already exists.'];
+        // Check if email or phone already exists
+        if ($phoneToStore !== null) {
+            $existing = Database::fetch(
+                "SELECT `id` FROM `users` WHERE `email` = ? OR `phone` = ? LIMIT 1",
+                [$emailToStore, $phoneToStore]
+            );
+            if ($existing) {
+                return ['success' => false, 'message' => 'An account with this phone number already exists.'];
+            }
+        } else {
+            $existing = Database::fetch("SELECT `id` FROM `users` WHERE `email` = ? LIMIT 1", [$emailToStore]);
+            if ($existing) {
+                return ['success' => false, 'message' => 'An account with this email address already exists.'];
+            }
         }
 
         // Hash password with bcrypt
@@ -153,17 +256,17 @@ class Auth {
 
         // Insert new user with assigned role
         Database::query(
-            "INSERT INTO `users` (`name`, `email`, `password`, `role`, `is_active`, `theme`, `created_at`) 
-             VALUES (?, ?, ?, ?, 1, 'light', NOW())",
-            [$name, $email, $passwordHash, $assignedRole]
+            "INSERT INTO `users` (`name`, `email`, `phone`, `password`, `role`, `is_active`, `theme`, `created_at`) 
+             VALUES (?, ?, ?, ?, ?, 1, 'light', NOW())",
+            [$name, $emailToStore, $phoneToStore, $passwordHash, $assignedRole]
         );
 
         $newUserId = (int)Database::lastInsertId();
-        self::clearAttempts($email);
+        self::clearAttempts($emailToStore);
 
         // Automatically log in newly registered user
-        $newUser = Database::fetch("SELECT `id`, `name`, `email`, `role`, `is_active`, `profile_photo`, `theme`, `created_at` FROM `users` WHERE `id` = ?", [$newUserId]);
-        
+        $newUser = Database::fetch("SELECT `id`, `name`, `email`, `phone`, `role`, `is_active`, `profile_photo`, `theme`, `created_at` FROM `users` WHERE `id` = ?", [$newUserId]);
+
         if (session_status() === PHP_SESSION_ACTIVE) {
             session_regenerate_id(true);
         }
@@ -174,6 +277,82 @@ class Auth {
             'success' => true,
             'message' => 'Registration successful! Welcome to ShopEase.',
             'user'    => $newUser
+        ];
+    }
+
+    /**
+     * Sign in or create an account via verified Google identity
+     */
+    public static function loginWithGoogle(string $googleId, string $email, string $name, ?string $picture = null, string $defaultRole = 'admin'): array {
+        self::ensureUserAuthColumns();
+
+        $googleId = trim($googleId);
+        $email = strtolower(trim((string)filter_var($email, FILTER_SANITIZE_EMAIL)));
+        $name = trim($name);
+
+        if ($googleId === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return ['success' => false, 'message' => 'Google account did not return a verified email address.'];
+        }
+
+        $user = Database::fetch(
+            "SELECT * FROM `users` WHERE `google_id` = ? OR `email` = ? LIMIT 1",
+            [$googleId, $email]
+        );
+
+        $validPicture = ($picture !== null && str_starts_with($picture, 'https://')) ? substr($picture, 0, 255) : null;
+
+        if ($user) {
+            if ((int)$user['is_active'] !== 1) {
+                return ['success' => false, 'message' => 'This account has been deactivated. Please contact an administrator.'];
+            }
+
+            if (empty($user['google_id'])) {
+                Database::execute(
+                    "UPDATE `users` SET `google_id` = ?, `profile_photo` = COALESCE(`profile_photo`, ?) WHERE `id` = ?",
+                    [$googleId, $validPicture, (int)$user['id']]
+                );
+                $user['google_id'] = $googleId;
+                if (empty($user['profile_photo']) && $validPicture !== null) {
+                    $user['profile_photo'] = $validPicture;
+                }
+            }
+        } else {
+            if (!self::isPublicSignupEnabled()) {
+                return ['success' => false, 'message' => 'Public registration is disabled in production. Please contact an administrator.'];
+            }
+
+            if (strlen($name) < 2) {
+                $parts = explode('@', $email);
+                $name = ucfirst($parts[0] ?: 'ShopEase User');
+            }
+
+            $assignedRole = in_array($defaultRole, ['admin', 'cashier'], true) ? $defaultRole : 'admin';
+            $randomHash = password_hash(bin2hex(random_bytes(24)), PASSWORD_BCRYPT, ['cost' => 12]);
+
+            Database::query(
+                "INSERT INTO `users` (`name`, `email`, `google_id`, `password`, `role`, `is_active`, `profile_photo`, `theme`, `created_at`)
+                 VALUES (?, ?, ?, ?, ?, 1, ?, 'light', NOW())",
+                [$name, $email, $googleId, $randomHash, $assignedRole, $validPicture]
+            );
+
+            $newUserId = (int)Database::lastInsertId();
+            $user = Database::fetch(
+                "SELECT `id`, `name`, `email`, `phone`, `google_id`, `role`, `is_active`, `profile_photo`, `theme`, `created_at` FROM `users` WHERE `id` = ?",
+                [$newUserId]
+            );
+        }
+
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_regenerate_id(true);
+        }
+        unset($user['password']);
+        $_SESSION[self::SESSION_USER_KEY] = $user;
+        Csrf::regenerate();
+
+        return [
+            'success' => true,
+            'message' => 'Signed in with Google.',
+            'user'    => $user
         ];
     }
 
