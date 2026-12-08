@@ -29,6 +29,9 @@ try {
 
     // Default GET: Polling payload
     $count = Notification::getUnreadCount();
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        session_write_close();
+    }
     $items = Notification::getUnread(10);
 
     jsonResponse(true, 'Notifications synced.', [

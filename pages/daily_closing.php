@@ -191,7 +191,7 @@ require_once __DIR__ . '/../includes/header.php';
             <p id="closeRegisterDesc" class="visually-hidden">
                 This will permanently lock and archive the register for <?= e($selectedDate) ?>. This action cannot be undone.
             </p>
-            <button type="button" class="btn-primary-grad w-100 py-2 mt-3"
+            <button type="button" id="btnSubmitDayClose" class="btn-success w-100 py-2 mt-3"
                     onclick="submitDayClose()"
                     aria-describedby="closeRegisterDesc">
                 Close &amp; Archive Register for <?= e($selectedDate) ?>
@@ -270,6 +270,9 @@ async function submitDayClose() {
 
     const counted = parseFloat(document.getElementById('countedCashInput').value) || 0;
     const note = document.getElementById('closingNote').value;
+    const closeBtn = document.getElementById('btnSubmitDayClose');
+
+    window.ShopEaseUI?.setButtonLoading(closeBtn, true, 'Closing register...');
 
     try {
         const res = await fetchWithCsrf('<?= url('api/daily_closing.php') ?>', {
@@ -284,12 +287,15 @@ async function submitDayClose() {
 
         const json = await res.json();
         if (json.success) {
+            window.ShopEaseUI?.setButtonSuccess(closeBtn, 'Register Closed', 0);
             showToast(json.message, 'success');
-            setTimeout(() => window.location.reload(), 1000);
+            setTimeout(() => window.location.reload(), 950);
         } else {
+            window.ShopEaseUI?.setButtonLoading(closeBtn, false);
             showToast(json.message, 'danger');
         }
     } catch (e) {
+        window.ShopEaseUI?.setButtonLoading(closeBtn, false);
         showToast('Failed to close register.', 'danger');
     }
 }

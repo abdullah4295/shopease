@@ -156,8 +156,8 @@ require_once __DIR__ . '/../includes/header.php';
                         <td class="small text-muted"><?= e($b['created_at']) ?></td>
                         <td class="col-right">
                             <div class="d-flex justify-content-end gap-2">
-                                <a href="?action=download&file=<?= urlencode($b['filename']) ?>" class="btn-ghost" style="padding: 4px 10px; font-size: 11.5px;">Download</a>
-                                <button type="button" class="btn-primary-grad" style="padding: 4px 10px; font-size: 11.5px;"
+                                <a href="?action=download&file=<?= urlencode($b['filename']) ?>" class="btn-secondary btn-sm">Download</a>
+                                <button type="button" class="btn-primary-grad btn-sm"
                                         onclick="openRestoreModal('<?= e($b['filename']) ?>', <?= $b['encrypted'] ? 'true' : 'false' ?>)">
                                     Restore
                                 </button>
@@ -165,7 +165,7 @@ require_once __DIR__ . '/../includes/header.php';
                                     <?= Csrf::field() ?>
                                     <input type="hidden" name="action" value="delete_backup">
                                     <input type="hidden" name="filename" value="<?= e($b['filename']) ?>">
-                                    <button type="submit" class="status-pill danger border-0" style="cursor:pointer; padding: 4px 10px; font-size: 11.5px;">Delete</button>
+                                    <button type="submit" class="btn-danger btn-sm" data-loading-text="Deleting...">Delete</button>
                                 </form>
                             </div>
                         </td>

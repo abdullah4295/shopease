@@ -35,7 +35,12 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-        loadProducts();
+        if (Array.isArray(window.__POS_INITIAL_PRODUCTS)) {
+            renderProducts(window.__POS_INITIAL_PRODUCTS);
+            window.__POS_INITIAL_PRODUCTS = null;
+        } else {
+            loadProducts();
+        }
 
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get('action') === 'held_bills') {
@@ -86,6 +91,24 @@
         });
     });
 
+    function renderProducts(items) {
+        const grid = document.getElementById('posProductGrid');
+        if (!grid) return;
+
+        if (!Array.isArray(items) || !items.length) {
+            grid.innerHTML = '<div class="col-12 text-center py-5 text-muted">No available products found.</div>';
+            return;
+        }
+
+        const frag = document.createDocumentFragment();
+        items.forEach(p => {
+            frag.appendChild(createProductCard(p));
+        });
+        grid.replaceChildren(frag);
+
+        if (window.reinitTiltCards) window.reinitTiltCards();
+    }
+
     async function loadProducts(keyword = '') {
         const grid = document.getElementById('posProductGrid');
         if (!grid) return;
@@ -105,12 +128,7 @@
                 return;
             }
 
-            grid.innerHTML = '';
-            json.data.items.forEach(p => {
-                grid.appendChild(createProductCard(p));
-            });
-
-            if (window.reinitTiltCards) window.reinitTiltCards();
+            renderProducts(json.data.items);
         } catch (err) {
             grid.innerHTML = '<div class="col-12 text-center py-5 text-danger">Failed to load inventory items.</div>';
         }
@@ -123,7 +141,7 @@
             return `<model-viewer src="${baseUrl}/${p.model_3d_path}" alt="${safeName}" loading="lazy" auto-rotate rotation-per-second="15deg" interaction-prompt="none" class="pos-product-model"></model-viewer>`;
         }
         if (p.image) {
-            return `<img src="${baseUrl}/${p.image}" alt="${safeName}" class="pos-product-image" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+            return `<img src="${baseUrl}/${p.image}" alt="${safeName}" loading="lazy" decoding="async" class="pos-product-image" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
                 <svg class="pos-product-fallback" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>`;
         }
         return `<svg class="pos-product-fallback pos-product-fallback--visible" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>`;
@@ -137,6 +155,7 @@
         const stock = parseInt(p.stock_quantity, 10);
 
         card.className = 'se-card pos-product-card';
+        card.dataset.productId = String(p.id);
         card.innerHTML = `
             <button type="button" class="pos-product-open">
                 <div class="pos-product-media">${productMedia(p, safeName, baseUrl)}</div>
@@ -150,13 +169,16 @@
             </button>
             <div class="pos-product-foot">
                 <span class="pos-product-sku">${escapeHtml(p.sku_code || '')}</span>
-                <button type="button" class="btn-solid-dark pos-product-add" ${isOutOfStock ? 'disabled' : ''}>Add</button>
+                <button type="button" class="btn-solid-dark btn-sm pos-product-add" ${isOutOfStock ? 'disabled' : ''}>+ Add</button>
             </div>
         `;
 
         card.querySelector('.pos-product-open').addEventListener('click', () => openPosDetail(p));
         card.querySelector('.pos-product-add').addEventListener('click', () => {
-            if (!isOutOfStock) addToCart(p);
+            if (!isOutOfStock) {
+                addToCart(p);
+                window.ShopEaseUI?.flashCardAdded(card);
+            }
         });
         return card;
     }
@@ -405,8 +427,12 @@
 
         const btn = document.getElementById('btnCheckout');
         const spinner = document.getElementById('checkoutSpinner');
-        if (btn) btn.disabled = true;
-        if (spinner) spinner.classList.remove('d-none');
+        if (window.ShopEaseUI && btn) {
+            window.ShopEaseUI.setButtonLoading(btn, true, 'Processing...');
+        } else {
+            if (btn) btn.disabled = true;
+            if (spinner) spinner.classList.remove('d-none');
+        }
 
         try {
             const discountElem = document.getElementById('discountInput');
@@ -461,15 +487,19 @@
             const json = await res.json();
 
             if (json.success) {
+                if (window.ShopEaseUI && btn) {
+                    window.ShopEaseUI.setButtonSuccess(btn, 'Completed', 0);
+                }
                 if (window.showToast) window.showToast('Sale successful! Redirecting to invoice...', 'success');
                 pendingCheckout = null;
                 clearCart();
                 setTimeout(() => {
                     window.location.href = json.data.invoice_url;
-                }, 800);
+                }, 750);
             } else {
+                if (window.ShopEaseUI && btn) window.ShopEaseUI.setButtonLoading(btn, false);
+                else if (btn) btn.disabled = false;
                 if (window.showToast) window.showToast(json.message, 'danger');
-                if (btn) btn.disabled = false;
             }
         } catch (e) {
             if (!navigator.onLine || e instanceof TypeError) {
@@ -494,11 +524,13 @@
                 localStorage.setItem('shopease_offline_orders', JSON.stringify(queue));
                 updateOfflineBadge();
                 pendingCheckout = null;
+                if (window.ShopEaseUI && btn) window.ShopEaseUI.setButtonLoading(btn, false);
                 clearCart();
                 if (window.showToast) window.showToast('Offline Mode: Order queued locally! Will auto-sync when online.', 'warning');
             } else {
+                if (window.ShopEaseUI && btn) window.ShopEaseUI.setButtonLoading(btn, false);
+                else if (btn) btn.disabled = false;
                 if (window.showToast) window.showToast('Checkout transaction failed. Check connection.', 'danger');
-                if (btn) btn.disabled = false;
             }
         } finally {
             if (spinner) spinner.classList.add('d-none');
@@ -569,6 +601,9 @@
         const labelElem = document.getElementById('holdLabelInput');
         const custNameElem = document.getElementById('custName');
         const discountElem = document.getElementById('discountInput');
+        const holdBtn = document.getElementById('holdModalSubmitBtn');
+
+        window.ShopEaseUI?.setButtonLoading(holdBtn, true, 'Saving...');
 
         try {
             const res = await window.fetchWithCsrf(`${window.SHOPEASE_BASE_URL || ''}/api/hold_bill.php`, {
@@ -585,13 +620,18 @@
 
             const json = await res.json();
             if (json.success) {
+                window.ShopEaseUI?.setButtonSuccess(holdBtn, 'Held', 900);
                 if (window.showToast) window.showToast(json.message, 'success');
-                closeHoldModal();
-                clearCart();
+                setTimeout(() => {
+                    closeHoldModal();
+                    clearCart();
+                }, 450);
             } else {
+                window.ShopEaseUI?.setButtonLoading(holdBtn, false);
                 if (window.showToast) window.showToast(json.message, 'danger');
             }
         } catch (e) {
+            window.ShopEaseUI?.setButtonLoading(holdBtn, false);
             if (window.showToast) window.showToast('Failed to suspend bill.', 'danger');
         }
     }
@@ -629,8 +669,8 @@
                         <div class="text-muted" style="font-size: 11px;">Held on: ${escapeHtml(b.created_at)}</div>
                     </div>
                     <div class="d-flex gap-2">
-                        <button type="button" class="btn-primary-grad" style="padding: 4px 12px; font-size: 12px;" onclick="window.posResumeHeld(${parseInt(b.id, 10)})">Resume</button>
-                        <button type="button" class="status-pill danger border-0" style="cursor: pointer; padding: 4px 8px; font-size: 11px;" onclick="window.posDeleteHeld(${parseInt(b.id, 10)})">Delete</button>
+                        <button type="button" class="btn-primary-grad btn-sm" onclick="window.posResumeHeld(${parseInt(b.id, 10)})">Resume</button>
+                        <button type="button" class="btn-danger btn-sm" onclick="window.posDeleteHeld(${parseInt(b.id, 10)})">Delete</button>
                     </div>
                 `;
                 list.appendChild(div);

@@ -312,4 +312,36 @@ class Product {
 
         return ['success' => true];
     }
+
+    /**
+     * Format paginated/fetched product records for JSON API / initial POS hydration
+     * with internal cost/stock-threshold redaction for non-admin accounts.
+     */
+    public static function formatApiList(array $rows, bool $isAdmin): array {
+        return array_map(static function ($p) use ($isAdmin) {
+            $modelPath = (!empty($p['model_3d_path']) && file_exists(ROOT_PATH . '/' . $p['model_3d_path'])) ? $p['model_3d_path'] : null;
+            $usdzPath = (!empty($p['model_3d_usdz_path']) && file_exists(ROOT_PATH . '/' . $p['model_3d_usdz_path'])) ? $p['model_3d_usdz_path'] : null;
+
+            $item = [
+                'id'                 => (int)$p['id'],
+                'name'               => $p['name'],
+                'sku_code'           => $p['sku_code'],
+                'category_name'      => $p['category_name'],
+                'selling_price'      => (float)$p['selling_price'],
+                'stock_quantity'     => (int)$p['stock_quantity'],
+                'image'              => $p['image'],
+                'model_3d_path'      => $modelPath,
+                'model_3d_usdz_path' => $usdzPath
+            ];
+
+            if ($isAdmin) {
+                $item['cost_price'] = (float)$p['cost_price'];
+                $item['low_stock_level'] = (int)$p['low_stock_level'];
+                $item['is_low_stock'] = (int)$p['stock_quantity'] <= (int)$p['low_stock_level'];
+                $item['expiry_date'] = $p['expiry_date'];
+            }
+
+            return $item;
+        }, $rows);
+    }
 }

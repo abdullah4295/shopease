@@ -1,4 +1,4 @@
-# ShopEase - Web Access Control & Security Directives
+# ShopEase - Web Access Control & Performance Directives
 
 # Disable directory browsing
 Options -Indexes
@@ -29,4 +29,19 @@ Options -Indexes
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteRule ^(classes|config|includes|scratch|sql|storage|tests)(/|$) - [F,L]
+</IfModule>
+
+# Enable gzip compression for HTML, CSS, JS, JSON, and SVG
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# Long-term media caching & instant ETag revalidation for CSS/JS
+<IfModule mod_headers.c>
+    <FilesMatch "\.(jpg|jpeg|png|webp|gif|ico|woff2|woff|glb|gltf|usdz)$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+    <FilesMatch "\.(css|js|mjs|json)$">
+        Header set Cache-Control "public, max-age=0, must-revalidate"
+    </FilesMatch>
 </IfModule>

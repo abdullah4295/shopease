@@ -254,6 +254,12 @@ if (session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params($cookieParams);
     session_start();
 
+    // Enable transparent gzip compression for HTML/JSON HTTP responses
+    if (PHP_SAPI !== 'cli' && !headers_sent() && extension_loaded('zlib')) {
+        @ini_set('zlib.output_compression', '1');
+        @ini_set('zlib.output_compression_level', '5');
+    }
+
     // Prevent browsers from caching pages that embed CSRF tokens & apply security headers
     if (!headers_sent()) {
         header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');

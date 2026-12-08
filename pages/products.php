@@ -222,7 +222,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div class="border-top pt-3 mt-2">
                 <div class="d-flex justify-content-between align-items-center mb-2">
                     <span class="total-val" style="font-size: 18px; color: var(--ink);"><?= formatCurrency($p['selling_price']) ?></span>
-                    <button type="button" class="btn-ghost" style="padding: 4px 10px; font-size: 12px;" 
+                    <button type="button" class="btn-secondary btn-sm" 
                             onclick='event.stopPropagation(); open3DModal(<?= json_encode($p, JSON_HEX_TAG|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_HEX_AMP) ?>)'>
                         3D Inspect
                     </button>
@@ -230,7 +230,7 @@ require_once __DIR__ . '/../includes/header.php';
 
                 <?php if ($isAdmin): ?>
                 <div class="d-flex justify-content-end gap-2 pt-1 border-top" style="border-color: rgba(20,19,31,0.04) !important;">
-                    <button type="button" class="btn-ghost" style="padding: 3px 10px; font-size: 11.5px;" 
+                    <button type="button" class="btn-secondary btn-sm" 
                             onclick='event.stopPropagation(); editProduct(<?= json_encode($p, JSON_HEX_TAG|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_HEX_AMP) ?>)'>
                         Edit
                     </button>
@@ -238,7 +238,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <?= Csrf::field() ?>
                         <input type="hidden" name="action" value="delete">
                         <input type="hidden" name="id" value="<?= (int)$p['id'] ?>">
-                        <button type="submit" class="status-pill danger border-0" style="cursor: pointer; padding: 4px 10px; font-size: 11.5px;">Delete</button>
+                        <button type="submit" class="btn-danger btn-sm" data-loading-text="Deleting...">Delete</button>
                     </form>
                 </div>
                 <?php endif; ?>

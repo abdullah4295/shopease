@@ -7,6 +7,23 @@ if (!defined('SHOPEASE_INIT')) {
     require_once __DIR__ . '/../config/config.php';
 }
 
+// Handle quick branch switching from sidebar pill before any output
+if ($_SERVER['REQUEST_METHOD'] === 'POST'
+    && ($_POST['__action'] ?? '') === 'quick_switch_branch'
+    && Auth::check()
+    && Auth::isAdmin()
+    && !empty($_POST['branch_id'])) {
+    Csrf::verify();
+    $targetBranchId = (int)$_POST['branch_id'];
+    $targetBranch = Branch::getById($targetBranchId);
+    if ($targetBranch && (int)($targetBranch['is_active'] ?? 0) === 1) {
+        Branch::setCurrentBranchId($targetBranchId);
+    }
+    $redirectUri = $_SERVER['REQUEST_URI'] ?? url('pages/dashboard.php');
+    header('Location: ' . $redirectUri);
+    exit;
+}
+
 $pageTitle = $pageTitle ?? APP_NAME . ' - ' . APP_TAGLINE;
 $currentUser = Auth::user();
 $userTheme = $currentUser['theme'] ?? 'light';
@@ -18,15 +35,18 @@ $userTheme = $currentUser['theme'] ?? 'light';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="<?= e(Csrf::getToken()) ?>">
     <link rel="manifest" href="<?= url('manifest.json') ?>">
-    <meta name="theme-color" content="#2A1D17">
+    <meta name="theme-color" content="#1E1410">
     <title><?= e($pageTitle) ?></title>
 
-    <!-- Instant Theme, PWA & Global Config Loader -->
+    <!-- Instant Theme, Sidebar Rail State, PWA & Global Config Loader -->
     <script>
         (function() {
             const saved = localStorage.getItem('shopease_theme');
             if (saved) {
                 document.documentElement.setAttribute('data-theme', saved);
+            }
+            if (localStorage.getItem('shopease_sidebar_collapsed') === '1') {
+                document.documentElement.classList.add('sidebar-collapsed');
             }
             window.BASE_URL = '<?= url('') ?>';
             window.SHOPEASE_BASE_URL = '<?= url('') ?>';
@@ -52,11 +72,14 @@ $userTheme = $currentUser['theme'] ?? 'light';
     <!-- Locked UI Design System (theme.css) -->
     <link rel="stylesheet" href="<?= asset('css/theme.css') ?>">
 
-    <!-- Google <model-viewer> for 3D Product & AR Rendering (Lazy loaded) -->
+    <?php if (in_array(basename($_SERVER['PHP_SELF'] ?? ''), ['pos.php', 'products.php', 'showroom.php'], true)): ?>
+    <!-- Google <model-viewer> loaded only on 3D product pages -->
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+    <?php endif; ?>
 
-    <!-- Mobile Sidebar Navigation -->
+    <!-- Mobile Sidebar & Tactile Interaction Engine -->
     <script src="<?= asset('js/mobile-nav.js') ?>" defer></script>
+    <script src="<?= asset('js/ui-interactions.js') ?>" defer></script>
 </head>
 <body>
 <?php if (Auth::check()): ?>

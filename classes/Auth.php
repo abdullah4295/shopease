@@ -12,6 +12,15 @@ class Auth {
     private const DUMMY_PASSWORD_HASH = '$2y$12$wdoCjU.Vmg4hAcznZqWML.qy8cOQC0CBkz2aVsZeWFbGHYJsmpXC.';
     private static bool $dbCheckFailed = false;
     private static bool $authSchemaChecked = false;
+    private static ?array $verifiedUserCache = null;
+    private static ?int $verifiedUserIdCache = null;
+    private static ?int $verifiedDbObjectId = null;
+
+    public static function clearRequestCache(): void {
+        self::$verifiedUserCache = null;
+        self::$verifiedUserIdCache = null;
+        self::$verifiedDbObjectId = null;
+    }
 
     /**
      * Normalize a phone number string or return null if invalid.
@@ -124,6 +133,7 @@ class Auth {
         // Sanitize user data for session storage
         unset($user['password']);
         $_SESSION[self::SESSION_USER_KEY] = $user;
+        self::clearRequestCache();
         Csrf::regenerate();
 
         return [
@@ -271,6 +281,7 @@ class Auth {
             session_regenerate_id(true);
         }
         $_SESSION[self::SESSION_USER_KEY] = $newUser;
+        self::clearRequestCache();
         Csrf::regenerate();
 
         return [
@@ -347,6 +358,7 @@ class Auth {
         }
         unset($user['password']);
         $_SESSION[self::SESSION_USER_KEY] = $user;
+        self::clearRequestCache();
         Csrf::regenerate();
 
         return [
@@ -505,6 +517,7 @@ class Auth {
         }
         unset($user['password']);
         $_SESSION[self::SESSION_USER_KEY] = $user;
+        self::clearRequestCache();
         Csrf::regenerate();
 
         return [
@@ -520,16 +533,27 @@ class Auth {
     public static function check(): bool {
         self::$dbCheckFailed = false;
         if (empty($_SESSION[self::SESSION_USER_KEY]['id'])) {
+            self::clearRequestCache();
             return false;
         }
 
-        // Re-verify against database so role changes and deactivations take effect immediately
+        // Re-verify against database once per request so role changes and deactivations take effect cleanly
         $userId = (int)$_SESSION[self::SESSION_USER_KEY]['id'];
         try {
+            $dbId = spl_object_id(Database::getInstance());
+            if (
+                self::$verifiedUserCache !== null
+                && self::$verifiedUserIdCache === $userId
+                && self::$verifiedDbObjectId === $dbId
+            ) {
+                $_SESSION[self::SESSION_USER_KEY] = array_merge($_SESSION[self::SESSION_USER_KEY], self::$verifiedUserCache);
+                return true;
+            }
             $fresh = Database::fetch("SELECT `id`, `name`, `email`, `role`, `is_active`, `profile_photo`, `theme`, `created_at` FROM `users` WHERE `id` = ? LIMIT 1", [$userId]);
         } catch (Throwable $e) {
             // DB unavailable: fail closed. Do not treat cached session as authenticated.
             self::$dbCheckFailed = true;
+            self::clearRequestCache();
             error_log('ShopEase Auth: Database error during session check for user ' . $userId . ': ' . $e->getMessage());
             return false;
         }
@@ -539,7 +563,10 @@ class Auth {
             return false;
         }
 
-        // Keep session data fresh with latest role and profile info
+        // Keep session data fresh and memoize for the remainder of this PHP request
+        self::$verifiedUserCache = $fresh;
+        self::$verifiedUserIdCache = $userId;
+        self::$verifiedDbObjectId = $dbId;
         $_SESSION[self::SESSION_USER_KEY] = array_merge($_SESSION[self::SESSION_USER_KEY], $fresh);
         return true;
     }
@@ -624,6 +651,7 @@ class Auth {
      * Log user out and destroy session
      */
     public static function logout(): void {
+        self::clearRequestCache();
         $_SESSION = [];
         if (ini_get("session.use_cookies") && !headers_sent()) {
             $params = session_get_cookie_params();

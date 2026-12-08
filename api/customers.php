@@ -10,6 +10,9 @@ header('Content-Type: application/json; charset=utf-8');
 if (!Auth::check()) {
     jsonAuthenticationFailure('Unauthorized.');
 }
+if (session_status() === PHP_SESSION_ACTIVE) {
+    session_write_close();
+}
 
 $phone = trim($_GET['phone'] ?? '');
 $q = trim($_GET['q'] ?? '');

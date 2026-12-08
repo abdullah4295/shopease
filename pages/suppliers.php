@@ -84,7 +84,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
 
             <div class="d-flex justify-content-end gap-2 border-top pt-3">
-                <button type="button" class="btn-ghost" style="padding: 4px 12px; font-size: 12px;" 
+                <button type="button" class="btn-secondary btn-sm" 
                         onclick='editSupplier(<?= json_encode($sup, JSON_HEX_TAG|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_HEX_AMP) ?>)'>
                     Edit
                 </button>
@@ -92,7 +92,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <?= Csrf::field() ?>
                     <input type="hidden" name="action" value="delete">
                     <input type="hidden" name="id" value="<?= (int)$sup['id'] ?>">
-                    <button type="submit" class="status-pill danger border-0" style="cursor: pointer; padding: 6px 12px;">Delete</button>
+                    <button type="submit" class="btn-danger btn-sm" data-loading-text="Deleting...">Delete</button>
                 </form>
             </div>
         </div>

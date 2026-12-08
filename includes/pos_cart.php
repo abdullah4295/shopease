@@ -10,8 +10,8 @@
         <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
             <h2 class="h5 mb-0">Bill</h2>
             <div class="d-flex align-items-center gap-2">
-                <button type="button" class="btn-ghost pos-sheet-close" style="padding: 3px 8px; font-size: 11px;" onclick="togglePosBill(false)">Close</button>
-                <button type="button" class="btn-ghost" style="padding: 3px 8px; font-size: 11px;" onclick="clearCart()">Clear</button>
+                <button type="button" class="btn-ghost btn-sm pos-sheet-close" onclick="togglePosBill(false)">Close</button>
+                <button type="button" class="btn-danger btn-sm" onclick="clearCart()">Clear</button>
             </div>
         </div>
 
@@ -106,12 +106,12 @@
 
         <!-- Action Buttons -->
         <div class="d-flex flex-column gap-2">
-            <button type="button" id="btnCheckout" class="btn-primary-grad w-100 py-2" onclick="confirmSale()" aria-label="Confirm sale and process payment">
+            <button type="button" id="btnCheckout" class="btn-primary-grad btn-checkout btn-pos-pay w-100 py-2" onclick="confirmSale()" aria-label="Confirm sale and process payment">
                 <span id="checkoutSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
                 <span id="checkoutBtnText">Confirm Sale (<?= formatCurrency(0) ?>)</span>
             </button>
 
-            <button type="button" class="btn-ghost w-100 py-2 d-flex align-items-center justify-content-center gap-2" onclick="openHoldModal()">
+            <button type="button" class="btn-secondary w-100 py-2 d-flex align-items-center justify-content-center gap-2" onclick="openHoldModal()">
                 <span>Hold Bill</span>
                 <kbd style="background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 2px 6px; font-size: 10px; color: var(--muted); font-family: inherit;">F8</kbd>
             </button>
@@ -133,7 +133,7 @@
         </div>
         <div class="form-actions">
             <button type="button" class="btn-ghost" onclick="closeHoldModal()">Cancel</button>
-            <button type="button" class="btn-primary-grad" onclick="saveHoldBill()">Save to Held</button>
+            <button type="button" id="holdModalSubmitBtn" class="btn-primary-grad" onclick="saveHoldBill()">Save to Held</button>
         </div>
     </div>
 </div>
@@ -160,27 +160,10 @@
     font-weight: 600;
     font-size: 13px;
     padding: 6px 12px;
-    transition: all 180ms ease;
 }
 .payment-segment.active {
-    background: var(--ink);
+    background: var(--primary);
     color: #FFFFFF;
-}
-.stepper-btn {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    font-weight: 700;
-    font-size: 12px;
-    color: var(--ink);
-}
-.stepper-btn:hover {
-    background: var(--bg);
+    box-shadow: 0 4px 12px rgba(91, 79, 232, 0.35);
 }
 </style>

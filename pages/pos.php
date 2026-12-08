@@ -8,8 +8,11 @@ require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../includes/error_handler.php';
 
 Auth::requireLogin();
+$isPosAdmin = Auth::isAdmin();
 
 $categories = Category::getAll();
+$initialPosResult = Product::getPaginated(1, 30, []);
+$initialPosItems = Product::formatApiList($initialPosResult['items'], $isPosAdmin);
 $pageTitle = 'POS Terminal - ShopEase';
 require_once __DIR__ . '/../includes/header.php';
 ?>
@@ -302,6 +305,7 @@ require_once __DIR__ . '/../includes/header.php';
 
 <script>
     window.SHOPEASE_BASE_URL = '<?= url('') ?>';
+    window.__POS_INITIAL_PRODUCTS = <?= json_encode($initialPosItems, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
 </script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
 <script src="<?= asset('js/tilt.js') ?>"></script>

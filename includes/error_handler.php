@@ -52,10 +52,10 @@ set_exception_handler(function (Throwable $e) {
             <meta charset="UTF-8">
             <title>Application Error - ShopEase</title>
             <style>
-                body { font-family: monospace; background: #0F0E17; color: #F0EDFD; padding: 30px; margin: 0; }
-                .box { background: #1C1A29; border: 1px solid #322F4A; border-radius: 12px; padding: 24px; max-width: 900px; margin: 40px auto; }
+                body { font-family: monospace; background: #120B08; color: #F8EFE8; padding: 30px; margin: 0; }
+                .box { background: #1E1410; border: 1px solid #38261E; border-radius: 12px; padding: 24px; max-width: 900px; margin: 40px auto; }
                 h1 { color: #E5484D; font-size: 20px; margin-top: 0; }
-                pre { background: #12111C; padding: 16px; border-radius: 8px; overflow-x: auto; color: #A5A1C0; }
+                pre { background: #160E0A; padding: 16px; border-radius: 8px; overflow-x: auto; color: #B8A394; }
             </style>
         </head>
         <body>

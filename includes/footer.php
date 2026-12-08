@@ -33,10 +33,11 @@ document.getElementById('mobileMenuToggle')?.addEventListener('click', () => {
     document.querySelector('.sidebar')?.classList.toggle('show');
 });
 
-// Theme Switcher Sync & Persistence
+// Theme Switcher Sync & Persistence (Topbar + Sidebar Quick Dock)
 (function() {
     const themeBtn = document.getElementById('themeToggleBtn');
-    if (!themeBtn) return;
+    const sidebarThemeBtn = document.getElementById('sidebarThemeToggleBtn');
+    if (!themeBtn && !sidebarThemeBtn) return;
 
     const sunIcon = document.getElementById('themeIconSun');
     const moonIcon = document.getElementById('themeIconMoon');
@@ -49,12 +50,20 @@ document.getElementById('mobileMenuToggle')?.addEventListener('click', () => {
             if (sunIcon) sunIcon.style.display = 'none';
             if (moonIcon) moonIcon.style.display = 'block';
         }
+        if (sidebarThemeBtn) {
+            const nextLabel = theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+            sidebarThemeBtn.title = nextLabel;
+            sidebarThemeBtn.setAttribute('aria-label', nextLabel);
+            sidebarThemeBtn.setAttribute('data-tooltip', theme === 'dark' ? 'Light Mode' : 'Dark Mode');
+            const label = sidebarThemeBtn.querySelector('.sidebar-quick-label');
+            if (label) label.textContent = theme === 'dark' ? 'Light' : 'Dark';
+        }
     }
 
     const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
     syncIcons(currentTheme);
 
-    themeBtn.addEventListener('click', async () => {
+    async function toggleThemeMode() {
         const active = document.documentElement.getAttribute('data-theme') || 'light';
         const next = active === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);
@@ -72,7 +81,10 @@ document.getElementById('mobileMenuToggle')?.addEventListener('click', () => {
                 body: 'theme=' + encodeURIComponent(next) + '&csrf_token=' + encodeURIComponent(csrf)
             });
         } catch (e) {}
-    });
+    }
+
+    themeBtn?.addEventListener('click', toggleThemeMode);
+    sidebarThemeBtn?.addEventListener('click', toggleThemeMode);
 })();
 
 window.showToast = function(message, type = 'info') {
@@ -152,9 +164,10 @@ window.fetchWithCsrf = async function(url, options = {}, _retry = false) {
     return res;
 };
 
-// Polling for system notifications every 60s
+// Polling for system notifications lazily (bell click + 12s initial delay + 60s recurrence)
 (function() {
     let latestNotifs = [];
+    let notifsLoaded = false;
 
     async function pollNotifications() {
         try {
@@ -162,6 +175,7 @@ window.fetchWithCsrf = async function(url, options = {}, _retry = false) {
             const data = await res.json();
             if (data.success && data.data) {
                 latestNotifs = data.data.notifications || [];
+                notifsLoaded = true;
                 const unread = data.data.unread_count || 0;
                 const bell = document.getElementById('notifBellBtn');
                 if (!bell) return;
@@ -181,10 +195,16 @@ window.fetchWithCsrf = async function(url, options = {}, _retry = false) {
         } catch (e) {}
     }
 
-    document.getElementById('notifBellBtn')?.addEventListener('click', () => {
+    document.getElementById('notifBellBtn')?.addEventListener('click', async () => {
         const modal = document.getElementById('notifModal');
         const list = document.getElementById('notifModalList');
         if (!modal || !list) return;
+
+        if (!notifsLoaded) {
+            list.innerHTML = '<div class="text-center text-muted small py-4">Loading alerts...</div>';
+            modal.style.display = 'flex';
+            await pollNotifications();
+        }
 
         list.innerHTML = '';
         if (!latestNotifs.length) {
@@ -250,8 +270,8 @@ window.fetchWithCsrf = async function(url, options = {}, _retry = false) {
         } catch (e) {}
     };
 
-    // Initial poll + 60s recurrence
-    pollNotifications();
+    // Initial background sync after page settles + 60s recurrence
+    setTimeout(pollNotifications, 12000);
     setInterval(pollNotifications, 60000);
 })();
 </script>

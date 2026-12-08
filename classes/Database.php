@@ -6,6 +6,7 @@
 
 class Database {
     private static ?PDO $instance = null;
+    private static bool $usingCustomInstance = false;
 
     /**
      * Private constructor to prevent direct instantiation
@@ -29,6 +30,7 @@ class Database {
      */
     public static function getInstance(): PDO {
         if (self::$instance === null) {
+            self::$usingCustomInstance = false;
             $dsn = sprintf(
                 'mysql:host=%s;port=%s;dbname=%s;charset=%s',
                 DB_HOST,
@@ -37,11 +39,22 @@ class Database {
                 DB_CHARSET
             );
 
+            $tzOffset = (new DateTime('now', new DateTimeZone(date_default_timezone_get())))->format('P');
+            $initSql = "SET NAMES " . DB_CHARSET . " COLLATE utf8mb4_unicode_ci, time_zone = '{$tzOffset}'";
+
             $options = [
                 PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES   => false, // True native prepared statements
+                PDO::ATTR_TIMEOUT            => 8,
             ];
+
+            if (PHP_SAPI !== 'cli') {
+                $options[PDO::ATTR_PERSISTENT] = true;
+            }
+            if (defined('PDO::MYSQL_ATTR_INIT_COMMAND')) {
+                $options[PDO::MYSQL_ATTR_INIT_COMMAND] = $initSql;
+            }
 
             if (defined('DB_SSL_CA') && DB_SSL_CA !== '' && defined('PDO::MYSQL_ATTR_SSL_CA')) {
                 $options[PDO::MYSQL_ATTR_SSL_CA] = DB_SSL_CA;
@@ -52,9 +65,9 @@ class Database {
 
             try {
                 self::$instance = new PDO($dsn, DB_USER, DB_PASS, $options);
-                self::$instance->exec("SET NAMES " . DB_CHARSET . " COLLATE utf8mb4_unicode_ci");
-                $tzOffset = (new DateTime('now', new DateTimeZone(date_default_timezone_get())))->format('P');
-                self::$instance->exec("SET time_zone = '{$tzOffset}'");
+                if (!defined('PDO::MYSQL_ATTR_INIT_COMMAND')) {
+                    self::$instance->exec($initSql);
+                }
             } catch (PDOException $e) {
                 // Do not expose database passwords or details in error message
                 http_response_code(503);
@@ -76,15 +89,28 @@ class Database {
      */
     public static function setInstance(?PDO $pdo): void {
         self::$instance = $pdo;
+        self::$usingCustomInstance = ($pdo !== null);
     }
 
     /**
      * Shortcut to prepare and execute a parameterized query
      */
     public static function query(string $sql, array $params = []): PDOStatement {
-        $stmt = self::getInstance()->prepare($sql);
-        $stmt->execute($params);
-        return $stmt;
+        try {
+            $stmt = self::getInstance()->prepare($sql);
+            $stmt->execute($params);
+            return $stmt;
+        } catch (PDOException $e) {
+            $msg = $e->getMessage();
+            $isGoneAway = str_contains($msg, '2006') || str_contains($msg, '2013') || stripos($msg, 'gone away') !== false;
+            if ($isGoneAway && PHP_SAPI !== 'cli' && !self::$usingCustomInstance && self::$instance !== null && !self::$instance->inTransaction()) {
+                self::$instance = null;
+                $stmt = self::getInstance()->prepare($sql);
+                $stmt->execute($params);
+                return $stmt;
+            }
+            throw $e;
+        }
     }
 
     /**

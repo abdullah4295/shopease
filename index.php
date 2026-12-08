@@ -91,7 +91,7 @@ $pageTitle = 'ShopEase - 3D Shop Inventory & Sales Management';
             z-index: 10;
         }
         [data-theme="dark"] .glass-overlay-card {
-            background: rgba(26, 24, 38, 0.88);
+            background: rgba(30, 20, 16, 0.90);
             border-color: var(--border);
         }
         .nav-brand-mark {

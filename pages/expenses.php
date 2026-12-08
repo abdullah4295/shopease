@@ -187,14 +187,14 @@ require_once __DIR__ . '/../includes/header.php';
                 </td>
                 <td class="text-end">
                     <div class="d-inline-flex gap-2">
-                        <button type="button" class="btn-ghost" style="padding: 3px 8px; font-size: 11.5px;"
+                        <button type="button" class="btn-secondary btn-sm"
                                 aria-label="Edit expense: <?= e($exp['title']) ?>"
                                 onclick='editExpense(<?= json_encode($exp, JSON_HEX_TAG|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_HEX_AMP) ?>)'>Edit</button>
                         <form method="POST" onsubmit="return confirm('Delete this expense?');" style="display:inline;">
                             <?= Csrf::field() ?>
                             <input type="hidden" name="action" value="delete">
                             <input type="hidden" name="id" value="<?= (int)$exp['id'] ?>">
-                            <button type="submit" class="status-pill danger border-0" style="cursor: pointer; padding: 4px 8px; font-size: 11px;"
+                            <button type="submit" class="btn-danger btn-sm" data-loading-text="Deleting..."
                                     aria-label="Delete expense: <?= e($exp['title']) ?>">Delete</button>
                         </form>
                     </div>

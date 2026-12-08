@@ -12,17 +12,33 @@ class Notification {
     }
 
     public static function getUnreadCount(): int {
+        if (PHP_SAPI !== 'cli' && session_status() === PHP_SESSION_ACTIVE) {
+            $cached = $_SESSION['shopease_notif_unread_cache'] ?? null;
+            if (is_array($cached) && (time() - (int)($cached['ts'] ?? 0)) < 15) {
+                return (int)($cached['count'] ?? 0);
+            }
+        }
         $res = Database::fetch("SELECT COUNT(*) as cnt FROM `notifications` WHERE `is_read` = 0");
-        return (int)($res['cnt'] ?? 0);
+        $cnt = (int)($res['cnt'] ?? 0);
+        if (PHP_SAPI !== 'cli' && session_status() === PHP_SESSION_ACTIVE) {
+            $_SESSION['shopease_notif_unread_cache'] = ['ts' => time(), 'count' => $cnt];
+        }
+        return $cnt;
     }
 
     public static function markAsRead(int $id): bool {
         Database::query("UPDATE `notifications` SET `is_read` = 1 WHERE `id` = ?", [$id]);
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            unset($_SESSION['shopease_notif_unread_cache']);
+        }
         return true;
     }
 
     public static function markAllAsRead(): bool {
         Database::query("UPDATE `notifications` SET `is_read` = 1");
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            $_SESSION['shopease_notif_unread_cache'] = ['ts' => time(), 'count' => 0];
+        }
         return true;
     }
 
@@ -33,6 +49,9 @@ class Notification {
             "INSERT INTO `notifications` (`type`, `message`, `is_read`, `created_at`) VALUES (?, ?, 0, NOW())",
             [$cleanType, $message]
         );
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            unset($_SESSION['shopease_notif_unread_cache']);
+        }
         return (int)Database::lastInsertId();
     }
 }

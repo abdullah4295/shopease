@@ -20,6 +20,9 @@ try {
     if (Auth::isDbCheckFailed()) {
         jsonAuthenticationFailure('Unauthorized. Please sign in to access the product catalog.');
     }
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        session_write_close();
+    }
 
     // 1. Single Product by ID
     if (!empty($_GET['id'])) {
@@ -67,31 +70,7 @@ try {
     $result = Product::getPaginated($page, $limit, $filters);
 
     // Format item attributes with internal data redaction for non-admins
-    $formattedItems = array_map(function ($p) use ($isAdmin) {
-        $modelPath = (!empty($p['model_3d_path']) && file_exists(ROOT_PATH . '/' . $p['model_3d_path'])) ? $p['model_3d_path'] : null;
-        $usdzPath = (!empty($p['model_3d_usdz_path']) && file_exists(ROOT_PATH . '/' . $p['model_3d_usdz_path'])) ? $p['model_3d_usdz_path'] : null;
-
-        $item = [
-            'id'                 => (int)$p['id'],
-            'name'               => $p['name'],
-            'sku_code'           => $p['sku_code'],
-            'category_name'      => $p['category_name'],
-            'selling_price'      => (float)$p['selling_price'],
-            'stock_quantity'     => (int)$p['stock_quantity'],
-            'image'              => $p['image'],
-            'model_3d_path'      => $modelPath,
-            'model_3d_usdz_path' => $usdzPath
-        ];
-
-        if ($isAdmin) {
-            $item['cost_price'] = (float)$p['cost_price'];
-            $item['low_stock_level'] = (int)$p['low_stock_level'];
-            $item['is_low_stock'] = (int)$p['stock_quantity'] <= (int)$p['low_stock_level'];
-            $item['expiry_date'] = $p['expiry_date'];
-        }
-
-        return $item;
-    }, $result['items']);
+    $formattedItems = Product::formatApiList($result['items'], $isAdmin);
 
     jsonResponse(true, 'Products retrieved successfully.', [
         'items'       => $formattedItems,

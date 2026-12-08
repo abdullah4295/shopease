@@ -74,6 +74,7 @@ $pageTitle = 'Set New Password - ' . APP_NAME;
             padding: 36px 32px;
         }
     </style>
+    <script src="<?= asset('js/ui-interactions.js') ?>" defer></script>
 </head>
 <body>
 

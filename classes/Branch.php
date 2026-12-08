@@ -12,9 +12,19 @@ class Branch {
     }
 
     public static function getActive(): array {
+        if (PHP_SAPI !== 'cli' && session_status() === PHP_SESSION_ACTIVE) {
+            $cached = $_SESSION['shopease_active_branches_cache'] ?? null;
+            if (is_array($cached) && !empty($cached['rows']) && (time() - (int)($cached['ts'] ?? 0)) < 120) {
+                return $cached['rows'];
+            }
+        }
         try {
             $rows = Database::fetchAll("SELECT * FROM `branches` WHERE `is_active` = 1 ORDER BY `id` ASC");
-            return !empty($rows) ? $rows : [['id' => 1, 'name' => 'Main Store', 'code' => 'MAIN', 'is_active' => 1]];
+            $result = !empty($rows) ? $rows : [['id' => 1, 'name' => 'Main Store', 'code' => 'MAIN', 'is_active' => 1]];
+            if (PHP_SAPI !== 'cli' && session_status() === PHP_SESSION_ACTIVE) {
+                $_SESSION['shopease_active_branches_cache'] = ['ts' => time(), 'rows' => $result];
+            }
+            return $result;
         } catch (Throwable $e) {
             return [['id' => 1, 'name' => 'Main Store', 'code' => 'MAIN', 'is_active' => 1]];
         }
@@ -50,6 +60,9 @@ class Branch {
             [$name, $code, trim($address) ?: null, trim($phone) ?: null]
         );
         $id = (int)Database::lastInsertId();
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            unset($_SESSION['shopease_active_branches_cache']);
+        }
         AuditLog::log('BRANCH_CREATE', 'branch', $id, "Created branch {$name} ({$code})");
         return ['success' => true, 'message' => 'Branch created successfully.', 'id' => $id];
     }
@@ -64,6 +77,9 @@ class Branch {
         }
         $newState = ((int)$branch['is_active'] === 1) ? 0 : 1;
         Database::query("UPDATE `branches` SET `is_active` = ? WHERE `id` = ?", [$newState, $id]);
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            unset($_SESSION['shopease_active_branches_cache']);
+        }
         AuditLog::log('BRANCH_TOGGLE', 'branch', $id, "Set branch {$branch['name']} active={$newState}");
         return ['success' => true, 'message' => 'Branch status updated.'];
     }

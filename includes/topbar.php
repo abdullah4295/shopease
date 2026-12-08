@@ -6,19 +6,23 @@
 $user = Auth::user();
 $initial = strtoupper(substr($user['name'] ?? 'U', 0, 1));
 
-// Retrieve counts safely
+// Retrieve counts safely (reuse sidebar held_bills query result & cached unread count)
 $heldCount = 0;
 $unreadCount = 0;
 try {
-    if (Auth::isAdmin()) {
-        $held = Database::fetch("SELECT COUNT(*) as cnt FROM `held_bills`");
+    if (isset($GLOBALS['__shopease_held_bills_count'])) {
+        $heldCount = (int)$GLOBALS['__shopease_held_bills_count'];
     } else {
-        $held = Database::fetch("SELECT COUNT(*) as cnt FROM `held_bills` WHERE `cashier_id` = ?", [Auth::id()]);
+        if (Auth::isAdmin()) {
+            $held = Database::fetch("SELECT COUNT(*) as cnt FROM `held_bills`");
+        } else {
+            $held = Database::fetch("SELECT COUNT(*) as cnt FROM `held_bills` WHERE `cashier_id` = ?", [Auth::id()]);
+        }
+        $heldCount = (int)($held['cnt'] ?? 0);
+        $GLOBALS['__shopease_held_bills_count'] = $heldCount;
     }
-    $heldCount = (int)($held['cnt'] ?? 0);
 
-    $notif = Database::fetch("SELECT COUNT(*) as cnt FROM `notifications` WHERE `is_read` = 0");
-    $unreadCount = (int)($notif['cnt'] ?? 0);
+    $unreadCount = Notification::getUnreadCount();
 } catch (Throwable $t) {
     // Graceful fallback during setup
 }

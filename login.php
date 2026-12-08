@@ -121,6 +121,14 @@ $pageTitle = 'ShopEase — Log in or sign up';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?></title>
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('shopease_theme');
+            if (savedTheme === 'dark' || savedTheme === 'light') {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            }
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -138,12 +146,41 @@ $pageTitle = 'ShopEase — Log in or sign up';
             --cream-soft: #F5EBE0;
             --cream-border: #E5D5C3;
             --coffee-muted: #7C6657;
+            --orbit-glow-1: rgba(99, 102, 241, 0.16);
+            --orbit-glow-2: rgba(168, 85, 247, 0.14);
+        }
+        :root[data-theme="dark"] {
+            --coffee-dark: #FBF4EE;
+            --coffee-roast: #EAD9CB;
+            --coffee-mocha: #D8A474;
+            --coffee-caramel: #C78C56;
+            --cream-bg: #120B08;
+            --cream-card: rgba(30, 20, 15, 0.88);
+            --cream-soft: rgba(245, 230, 216, 0.07);
+            --cream-border: rgba(212, 163, 115, 0.20);
+            --coffee-muted: #BCA594;
         }
         body {
-            background: linear-gradient(145deg, #FDF8F2 0%, #F2E6D8 100%);
+            background: radial-gradient(circle at 18% 15%, var(--orbit-glow-1), transparent 42%),
+                        radial-gradient(circle at 82% 85%, var(--orbit-glow-2), transparent 44%),
+                        linear-gradient(145deg, #FDF8F2 0%, #F2E6D8 100%);
             min-height: 100vh;
             margin: 0;
             color: var(--coffee-dark);
+            transition: background-color 0.35s ease, color 0.25s ease;
+        }
+        [data-theme="dark"] body {
+            background: radial-gradient(circle at 18% 15%, rgba(166, 108, 62, 0.24), transparent 44%),
+                        radial-gradient(circle at 82% 85%, rgba(111, 68, 42, 0.28), transparent 46%),
+                        radial-gradient(circle at 50% 50%, rgba(212, 163, 115, 0.08), transparent 55%),
+                        #120B08;
+        }
+        [data-theme="dark"] .coffee-brand-logo-wrap {
+            background: linear-gradient(135deg, #B88658 0%, #7C4D2F 55%, #4A2B19 100%);
+            box-shadow: 0 10px 26px rgba(166, 108, 62, 0.40);
+        }
+        [data-theme="dark"] .brand-badge-orbit::before {
+            border-color: rgba(212, 163, 115, 0.48);
         }
         .coffee-auth-shell {
             min-height: 100vh;
@@ -156,7 +193,7 @@ $pageTitle = 'ShopEase — Log in or sign up';
             width: 100%;
             max-width: 450px;
         }
-        /* Top Brand Block (Pic 2 above Login) */
+        /* Top Brand Block with Orbit Emblem */
         .coffee-brand-top {
             text-align: center;
             margin-bottom: 20px;
@@ -164,16 +201,28 @@ $pageTitle = 'ShopEase — Log in or sign up';
         .coffee-brand-row {
             display: inline-flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
             margin-bottom: 10px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .coffee-brand-logo-wrap {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            padding: 2px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.35);
+            flex-shrink: 0;
         }
         .coffee-brand-logo {
-            width: 54px;
-            height: 54px;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
             border-radius: 14px;
             object-fit: cover;
-            border: 2px solid #E5D5C3;
-            box-shadow: 0 6px 18px rgba(42, 29, 23, 0.14);
+            display: block;
         }
         .coffee-brand-title {
             font-family: 'Space Grotesk', sans-serif;
@@ -192,13 +241,69 @@ $pageTitle = 'ShopEase — Log in or sign up';
             max-width: 390px;
         }
 
-        /* Main Cream & Coffee Card */
+        /* Main Cream & Coffee / Dark Glass Auth Card */
         .coffee-auth-card {
+            position: relative;
             background: var(--cream-card);
-            border-radius: 16px;
-            box-shadow: 0 12px 36px rgba(42, 29, 23, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 14px 40px rgba(42, 29, 23, 0.11);
             border: 1px solid var(--cream-border);
-            padding: 26px 24px 22px;
+            padding: 20px 24px 22px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        [data-theme="dark"] .coffee-auth-card {
+            background: linear-gradient(155deg, rgba(38, 25, 19, 0.88) 0%, rgba(22, 14, 10, 0.84) 100%);
+            border-color: rgba(212, 163, 115, 0.22);
+            box-shadow: inset 0 1px 0 rgba(255, 240, 224, 0.14), 0 24px 60px rgba(8, 4, 2, 0.62);
+        }
+        .auth-card-meta {
+            min-height: 36px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-right: 48px;
+        }
+        .auth-card-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--coffee-muted);
+        }
+        .auth-card-badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10B981;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.65);
+        }
+        .auth-theme-toggle {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 38px;
+            height: 38px;
+            border-radius: 999px;
+            border: 1px solid var(--cream-border);
+            background: rgba(255, 255, 255, 0.88);
+            color: #d97706;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 3;
+            box-shadow: 0 4px 12px rgba(42, 29, 23, 0.08);
+        }
+        [data-theme="dark"] .auth-theme-toggle {
+            border-color: rgba(212, 163, 115, 0.26);
+            background: rgba(245, 230, 216, 0.08);
+            color: #F5C26B;
+            box-shadow: inset 0 1px 0 rgba(255, 244, 232, 0.18);
         }
 
         .auth-screen {
@@ -217,13 +322,13 @@ $pageTitle = 'ShopEase — Log in or sign up';
             width: 100%;
             height: 46px;
             padding: 0 14px;
-            border-radius: 10px;
+            border-radius: 12px;
             border: 1.5px solid var(--cream-border);
             background: #FFFFFF;
             color: var(--coffee-dark);
             font-size: 14.5px;
             outline: none;
-            transition: border-color 150ms ease, box-shadow 150ms ease;
+            transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
         }
         .coffee-input::placeholder {
             color: #A59080;
@@ -231,6 +336,23 @@ $pageTitle = 'ShopEase — Log in or sign up';
         .coffee-input:focus {
             border-color: var(--coffee-caramel);
             box-shadow: 0 0 0 3px rgba(184, 134, 88, 0.18);
+        }
+        [data-theme="dark"] .coffee-input {
+            background: rgba(18, 11, 8, 0.72);
+            border-color: rgba(212, 163, 115, 0.20);
+            color: #FBF4EE;
+        }
+        [data-theme="dark"] .coffee-input::placeholder {
+            color: #9A8271;
+        }
+        [data-theme="dark"] .coffee-input:focus {
+            background: rgba(24, 15, 11, 0.90);
+            border-color: rgba(212, 163, 115, 0.72);
+            box-shadow: 0 0 0 3px rgba(184, 134, 88, 0.24);
+        }
+        [data-theme="dark"] .coffee-input option {
+            background: #1C120D;
+            color: #FBF4EE;
         }
 
         .pw-field-wrap {
@@ -248,22 +370,22 @@ $pageTitle = 'ShopEase — Log in or sign up';
             border: none;
             color: var(--coffee-muted);
             cursor: pointer;
-            padding: 4px;
+            padding: 6px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 6px;
+            border-radius: 999px;
         }
         .pw-toggle-btn:hover {
             color: var(--coffee-dark);
         }
 
-        /* Primary Coffee Button (Log In / Send Code / Confirm) */
+        /* Primary Pill Button (Log In / Send Code / Confirm) */
         .coffee-btn-primary {
             width: 100%;
-            height: 46px;
+            height: 48px;
             border: none;
-            border-radius: 10px;
+            border-radius: 999px;
             background: linear-gradient(135deg, #4A3228 0%, #2A1D17 100%);
             color: #FFFDF9;
             font-size: 15.5px;
@@ -273,64 +395,40 @@ $pageTitle = 'ShopEase — Log in or sign up';
             align-items: center;
             justify-content: center;
             gap: 8px;
-            box-shadow: 0 4px 14px rgba(42, 29, 23, 0.22);
-            transition: filter 150ms ease, transform 120ms ease;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 8px 20px rgba(42, 29, 23, 0.24);
         }
         .coffee-btn-primary:hover {
-            filter: brightness(1.08);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 12px 26px rgba(42, 29, 23, 0.32);
+            transform: translateY(-2px);
         }
-        .coffee-btn-primary:active {
-            transform: scale(0.99);
+        [data-theme="dark"] .coffee-btn-primary {
+            background: linear-gradient(135deg, #8C5A37 0%, #5E3922 55%, #3E2415 100%);
+            color: #FFFDF9;
+            box-shadow: inset 0 1px 0 rgba(255, 240, 224, 0.30), 0 10px 26px rgba(12, 6, 3, 0.55);
+        }
+        [data-theme="dark"] .coffee-btn-primary:hover {
+            box-shadow: inset 0 1px 0 rgba(255, 240, 224, 0.40), 0 12px 30px rgba(166, 108, 62, 0.42);
         }
 
-        /* Secondary Caramel/Latte Button (Create new account / Sign Up) */
+        /* Secondary Caramel/Latte Pill Button (Create new account / Sign Up) */
         .coffee-btn-create {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 0 24px;
-            height: 44px;
-            border-radius: 10px;
+            padding: 0 26px;
+            height: 46px;
+            border-radius: 999px;
             border: none;
             background: linear-gradient(135deg, #B88658 0%, #8C5E3C 100%);
             color: #FFFDF9;
             font-size: 14.5px;
             font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(140, 94, 60, 0.22);
-            transition: filter 150ms ease, transform 120ms ease;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 16px rgba(140, 94, 60, 0.24);
         }
         .coffee-btn-create:hover {
-            filter: brightness(1.06);
-        }
-
-        /* Continue with Google Button */
-        .coffee-btn-google {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            width: 100%;
-            height: 44px;
-            padding: 0 18px;
-            border-radius: 10px;
-            border: 1.5px solid var(--cream-border);
-            background: #FFFFFF;
-            color: var(--coffee-dark);
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            box-shadow: 0 2px 8px rgba(42, 29, 23, 0.06);
-            transition: background 150ms ease, border-color 150ms ease, transform 120ms ease;
-        }
-        .coffee-btn-google:hover {
-            background: var(--cream-soft);
-            border-color: var(--coffee-caramel);
-            color: var(--coffee-dark);
-        }
-        .coffee-btn-google:active {
-            transform: scale(0.99);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 10px 22px rgba(140, 94, 60, 0.34);
+            transform: translateY(-2px);
         }
 
         .google-setup-backdrop {
@@ -530,12 +628,27 @@ $pageTitle = 'ShopEase — Log in or sign up';
             background: var(--cream-soft);
             border: 1px solid var(--cream-border);
             color: var(--coffee-roast);
-            transition: all 150ms ease;
         }
         .demo-chip:hover {
             border-color: var(--coffee-caramel);
             background: #EFE0CE;
             color: var(--coffee-dark);
+        }
+        [data-theme="dark"] .demo-chip:hover {
+            background: rgba(184, 134, 88, 0.24);
+            border-color: rgba(212, 163, 115, 0.48);
+            color: #FFFDF9;
+        }
+        [data-theme="dark"] .google-setup-card {
+            background: #1C120E;
+            border-color: rgba(212, 163, 115, 0.22);
+        }
+        [data-theme="dark"] .google-account-chip,
+        [data-theme="dark"] .dev-otp-pill {
+            background: rgba(245, 230, 216, 0.06);
+        }
+        [data-theme="dark"] .google-account-chip:hover {
+            background: rgba(184, 134, 88, 0.20);
         }
 
         /* Bottom Feature Checklist (Last Pic below Admin Demo) */
@@ -567,6 +680,7 @@ $pageTitle = 'ShopEase — Log in or sign up';
             flex-shrink: 0;
         }
     </style>
+    <script src="<?= asset('js/ui-interactions.js') ?>" defer></script>
 </head>
 <body>
 
@@ -575,8 +689,10 @@ $pageTitle = 'ShopEase — Log in or sign up';
 
         <!-- 2nd Pic Content: Brand Logo & Tagline ABOVE Login -->
         <div class="coffee-brand-top">
-            <div class="coffee-brand-row">
-                <img src="<?= asset('images/logo.jpg') ?>" alt="ShopEase" class="coffee-brand-logo">
+            <div class="coffee-brand-row" role="button" tabindex="0" aria-label="ShopEase Logo">
+                <div class="coffee-brand-logo-wrap brand-badge-orbit">
+                    <img src="<?= asset('images/logo.jpg') ?>" alt="ShopEase" class="coffee-brand-logo">
+                </div>
                 <h1 class="coffee-brand-title">ShopEase</h1>
             </div>
             <p class="coffee-brand-tagline">
@@ -586,6 +702,16 @@ $pageTitle = 'ShopEase — Log in or sign up';
 
         <!-- Main Cream & Coffee Auth Card -->
         <div class="coffee-auth-card">
+            <div class="auth-card-meta">
+                <span class="auth-card-badge">
+                    <span class="auth-card-badge-dot" aria-hidden="true"></span>
+                    <span>ShopEase Auth</span>
+                </span>
+            </div>
+            <button type="button" class="auth-theme-toggle" id="authThemeToggle" title="Toggle Dark/Light Mode" aria-label="Toggle Theme" onclick="toggleAuthTheme()">
+                <svg id="authThemeIconMoon" width="17" height="17" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097z"/></svg>
+                <svg id="authThemeIconSun" width="17" height="17" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" style="display:none;"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg>
+            </button>
 
             <?php if ($error): ?>
                 <div class="se-alert danger mb-3" role="alert" id="auth-error">
@@ -643,21 +769,21 @@ $pageTitle = 'ShopEase — Log in or sign up';
                     </button>
                 </form>
 
-                <div class="coffee-or-divider">or</div>
+                <div class="coffee-or-divider">OR CONTINUE WITH</div>
 
                 <div class="text-center d-flex flex-column align-items-center gap-2">
-                    <button type="button" class="coffee-btn-create" onclick="showAuthScreen('signup')">
-                        Create new account
-                    </button>
-
-                    <button type="button" class="coffee-btn-google mt-1" style="max-width: 260px;" onclick="startGoogleSignIn()">
+                    <button type="button" class="btn-orbit-google coffee-btn-google mt-1" id="googleLoginBtn" onclick="startGoogleSignIn()">
                         <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                            <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.09.73-2.48 1.16-4.22 1.16-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.2 7.24 24 12 24z"/>
-                            <path fill="#FBBC05" d="M5.02 14.01c-.25-.73-.39-1.52-.39-2.33s.14-1.6.39-2.33V6.21H1.01C.37 7.49 0 8.94 0 11.68s.37 4.19 1.01 5.47l4.01-3.14z"/>
-                            <path fill="#EA4335" d="M12 4.75c1.79 0 3.4.62 4.67 1.83l3.5-3.5C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.01 6.21l4.01 3.14C6 6.94 8.75 4.75 12 4.75z"/>
+                            <path fill="#4285F4" d="M22.56 12.25c0-.7-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
                         </svg>
                         <span>Continue with Google</span>
+                    </button>
+
+                    <button type="button" class="coffee-btn-create w-100 mt-1" onclick="showAuthScreen('signup')">
+                        Create new account
                     </button>
                 </div>
 
@@ -750,14 +876,14 @@ $pageTitle = 'ShopEase — Log in or sign up';
 
                     <button type="submit" class="coffee-btn-create w-100 mb-2">Sign Up</button>
 
-                    <div class="coffee-or-divider my-2">or</div>
+                    <div class="coffee-or-divider my-2">OR CONTINUE WITH</div>
 
-                    <button type="button" class="coffee-btn-google mb-3" onclick="startGoogleSignIn()">
+                    <button type="button" class="btn-orbit-google coffee-btn-google mb-3" id="googleSignupBtn" onclick="startGoogleSignIn()">
                         <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                            <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.09.73-2.48 1.16-4.22 1.16-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.2 7.24 24 12 24z"/>
-                            <path fill="#FBBC05" d="M5.02 14.01c-.25-.73-.39-1.52-.39-2.33s.14-1.6.39-2.33V6.21H1.01C.37 7.49 0 8.94 0 11.68s.37 4.19 1.01 5.47l4.01-3.14z"/>
-                            <path fill="#EA4335" d="M12 4.75c1.79 0 3.4.62 4.67 1.83l3.5-3.5C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.01 6.21l4.01 3.14C6 6.94 8.75 4.75 12 4.75z"/>
+                            <path fill="#4285F4" d="M22.56 12.25c0-.7-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
                         </svg>
                         <span>Continue with Google</span>
                     </button>
@@ -990,6 +1116,25 @@ function closeGoogleSignInModal() {
     document.getElementById('googleSignInModal')?.classList.remove('open');
 }
 
+function syncAuthThemeIcons(theme) {
+    const moon = document.getElementById('authThemeIconMoon');
+    const sun = document.getElementById('authThemeIconSun');
+    if (!moon || !sun) return;
+    const isDark = theme === 'dark';
+    moon.style.display = isDark ? 'none' : 'inline-block';
+    sun.style.display = isDark ? 'inline-block' : 'none';
+}
+
+function toggleAuthTheme() {
+    const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('shopease_theme', next);
+    syncAuthThemeIcons(next);
+}
+
+syncAuthThemeIcons(document.documentElement.getAttribute('data-theme') || 'light');
+
 function handleGoogleCredentialResponse(response) {
     if (!response || !response.credential) return;
     const roleSelect = document.getElementById('signup_role');
@@ -1002,6 +1147,11 @@ function handleGoogleCredentialResponse(response) {
 function startGoogleSignIn() {
     const roleSelect = document.getElementById('signup_role');
     const roleVal = roleSelect ? roleSelect.value : 'admin';
+
+    if (GOOGLE_CLIENT_ID && HAS_GOOGLE_SECRET) {
+        window.location.href = 'google_login.php?role=' + encodeURIComponent(roleVal);
+        return;
+    }
 
     if (!GOOGLE_CLIENT_ID) {
         document.getElementById('googleSignInModal')?.classList.add('open');
