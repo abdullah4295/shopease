@@ -50,7 +50,7 @@ $userTheme = $currentUser['theme'] ?? 'light';
             }
             window.BASE_URL = '<?= url('') ?>';
             window.SHOPEASE_BASE_URL = '<?= url('') ?>';
-            window.SHOPEASE_CURRENCY = '<?= CURRENCY_SYMBOL ?>';
+            window.SHOPEASE_CURRENCY = <?= json_encode(CURRENCY_SYMBOL, JSON_UNESCAPED_UNICODE) ?>;
             if ('serviceWorker' in navigator) {
                 navigator.serviceWorker.register('<?= url('sw.js') ?>').catch(() => {});
             }

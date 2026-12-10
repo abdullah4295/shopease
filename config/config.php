@@ -204,7 +204,11 @@ if ($mailFromAddress === false || trim($mailFromAddress) === '') {
 define('MAIL_FROM_ADDRESS', trim($mailFromAddress));
 
 // 8. Currency Display Configuration (Bangladesh BDT Default)
-define('CURRENCY_SYMBOL', getenv('CURRENCY_SYMBOL') ?: '৳');
+$rawCurrencySym = trim((string)(getenv('CURRENCY_SYMBOL') ?: ''));
+if ($rawCurrencySym === '' || ctype_digit($rawCurrencySym) || preg_match('/[\x00-\x1F\x7F]/', $rawCurrencySym)) {
+    $rawCurrencySym = '৳';
+}
+define('CURRENCY_SYMBOL', $rawCurrencySym);
 define('CURRENCY_CODE', getenv('CURRENCY_CODE') ?: 'BDT');
 
 // 8b. Google Sign-In / OAuth2 Configuration
@@ -301,10 +305,23 @@ function url(string $path = ''): string {
  */
 function asset(string $path = ''): string {
     $cleanPath = ltrim($path, '/');
-    if (str_starts_with($cleanPath, 'assets/')) {
-        return url($cleanPath);
+    $assetPath = str_starts_with($cleanPath, 'assets/')
+        ? $cleanPath
+        : 'assets/' . $cleanPath;
+
+    $assetUrl = url($assetPath);
+    $versionedAssetPath = substr($assetPath, strlen('assets/'));
+    if (preg_match('/\A(?:css|js)\/[A-Za-z0-9._-]+\.(?:css|js|mjs)\z/i', $versionedAssetPath)) {
+        $assetFile = ROOT_PATH . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $assetPath);
+        if (is_file($assetFile)) {
+            $modifiedAt = filemtime($assetFile);
+            if ($modifiedAt !== false) {
+                $assetUrl .= '?v=' . $modifiedAt;
+            }
+        }
     }
-    return url('assets/' . $cleanPath);
+
+    return $assetUrl;
 }
 
 /**
