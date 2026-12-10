@@ -47,10 +47,16 @@ if ($isPublicAsset && !str_ends_with(strtolower($uriPath), '.php')) {
             $lastMod = gmdate('D, d M Y H:i:s', $mtime) . ' GMT';
 
             $isMedia = in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif', 'ico', 'woff2', 'woff', 'glb', 'gltf', 'usdz'], true);
+            $isVersionedCode = in_array($ext, ['css', 'js', 'mjs'], true)
+                && isset($_GET['v'])
+                && preg_match('/\A\d+\z/', (string)$_GET['v']);
             header('Content-Type: ' . $mimeMap[$ext]);
             header('ETag: ' . $etag);
             header('Last-Modified: ' . $lastMod);
-            header('Cache-Control: ' . ($isMedia ? 'public, max-age=604800' : 'public, max-age=0, must-revalidate'));
+            $cacheControl = $isMedia
+                ? 'public, max-age=604800'
+                : ($isVersionedCode ? 'public, max-age=31536000, immutable' : 'public, max-age=0, must-revalidate');
+            header('Cache-Control: ' . $cacheControl);
 
             $ifNoneMatch = trim((string)($_SERVER['HTTP_IF_NONE_MATCH'] ?? ''));
             $ifModifiedSince = trim((string)($_SERVER['HTTP_IF_MODIFIED_SINCE'] ?? ''));

@@ -307,7 +307,6 @@ require_once __DIR__ . '/../includes/header.php';
     window.SHOPEASE_BASE_URL = '<?= url('') ?>';
     window.__POS_INITIAL_PRODUCTS = <?= json_encode($initialPosItems, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
 </script>
-<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
 <script src="<?= asset('js/tilt.js') ?>"></script>
 <script src="<?= asset('js/pos.js') ?>"></script>
 
@@ -322,14 +321,42 @@ function togglePosBill(force) {
 }
 
 let html5QrScanner = null;
+let scannerLibraryPromise = null;
 
-function openBarcodeScanner() {
+function loadBarcodeScannerLibrary() {
+    if (typeof Html5Qrcode !== 'undefined') return Promise.resolve();
+    if (scannerLibraryPromise) return scannerLibraryPromise;
+
+    scannerLibraryPromise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';
+        script.async = true;
+        script.onload = () => resolve();
+        script.onerror = () => {
+            scannerLibraryPromise = null;
+            reject(new Error('Barcode scanner library could not be loaded.'));
+        };
+        document.head.appendChild(script);
+    });
+
+    return scannerLibraryPromise;
+}
+
+async function openBarcodeScanner() {
     const modal = document.getElementById('scannerModal');
     const statusEl = document.getElementById('scannerStatusMsg');
     if (!modal) return;
     modal.style.display = 'flex';
     statusEl.textContent = 'Initializing camera scanner...';
 
+    try {
+        await loadBarcodeScannerLibrary();
+    } catch (error) {
+        statusEl.textContent = 'Camera library unavailable — use manual SKU input below or USB scanner in search bar.';
+        return;
+    }
+
+    if (modal.style.display === 'none') return;
     if (typeof Html5Qrcode === 'undefined') {
         statusEl.textContent = 'Camera library unavailable offline — use manual SKU input below or USB scanner in search bar.';
         return;

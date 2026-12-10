@@ -15,7 +15,8 @@
     }
 
     function formatMoney(val) {
-        const sym = window.SHOPEASE_CURRENCY || '\u09F3'; // BDT fallback
+        const configuredSymbol = String(window.SHOPEASE_CURRENCY || '\u09F3');
+        const sym = /\d/.test(configuredSymbol) ? '\u09F3' : configuredSymbol;
         return sym + parseFloat(val || 0).toFixed(2);
     }
 

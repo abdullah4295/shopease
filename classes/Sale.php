@@ -163,11 +163,25 @@ class Sale {
             $totalCost = 0.00;
             $processedItems = [];
 
-            // 3. Lock each distinct product row (FOR UPDATE) and verify combined quantity
+            // 3. Lock distinct product rows in ascending ID order and verify combined quantities.
+            $lockedProducts = [];
+            foreach (array_chunk(array_keys($aggregated), 500) as $productIdChunk) {
+                $placeholders = implode(', ', array_fill(0, count($productIdChunk), '?'));
+                $stmt = $pdo->prepare(
+                    "SELECT `id`, `name`, `is_active`, `expiry_date`, `stock_quantity`, `selling_price`, `cost_price`
+                     FROM `products`
+                     WHERE `id` IN ({$placeholders})
+                     ORDER BY `id`
+                     FOR UPDATE"
+                );
+                $stmt->execute($productIdChunk);
+                foreach ($stmt->fetchAll() as $product) {
+                    $lockedProducts[(int)$product['id']] = $product;
+                }
+            }
+
             foreach ($aggregated as $productId => $reqQty) {
-                $stmt = $pdo->prepare("SELECT * FROM `products` WHERE `id` = ? FOR UPDATE");
-                $stmt->execute([$productId]);
-                $product = $stmt->fetch();
+                $product = $lockedProducts[$productId] ?? null;
 
                 if (!$product || (int)$product['is_active'] !== 1) {
                     throw new Exception("Product ID {$productId} is no longer available.");

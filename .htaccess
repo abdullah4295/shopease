@@ -36,12 +36,15 @@ Options -Indexes
     AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
 </IfModule>
 
-# Long-term media caching & instant ETag revalidation for CSS/JS
+# Cache media assets briefly and versioned CSS/JS for a year
 <IfModule mod_headers.c>
     <FilesMatch "\.(jpg|jpeg|png|webp|gif|ico|woff2|woff|glb|gltf|usdz)$">
         Header set Cache-Control "public, max-age=604800"
     </FilesMatch>
-    <FilesMatch "\.(css|js|mjs|json)$">
-        Header set Cache-Control "public, max-age=0, must-revalidate"
+    <FilesMatch "\.(css|js|mjs)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
+    <Files "sw.js">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </Files>
 </IfModule>

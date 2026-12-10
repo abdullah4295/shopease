@@ -380,7 +380,25 @@ try {
     $expRes = Sale::checkout(1, [['product_id' => 3, 'quantity' => 1]], 0.00, 'Cash');
     it("Checkout Safeguard: Expired product selling blocked", !$expRes['success'], $expRes['message']);
 
-    // 2.3 Idempotency key deduplication
+    // 2.3 Multi-product checkout uses the same inventory checks and totals
+    $multiItemCheckout = Sale::checkout(1, [
+        ['product_id' => 1, 'quantity' => 1],
+        ['product_id' => 2, 'quantity' => 1]
+    ], 0.00, 'Cash');
+    $multiItemCount = !empty($multiItemCheckout['sale_id'])
+        ? (int)Database::fetch(
+            "SELECT COUNT(*) AS item_count FROM `sale_items` WHERE `sale_id` = ?",
+            [$multiItemCheckout['sale_id']]
+        )['item_count']
+        : 0;
+    it(
+        "Checkout: Multi-product cart records each item and the combined total",
+        $multiItemCheckout['success']
+            && (float)$multiItemCheckout['total'] === 612.00
+            && $multiItemCount === 2
+    );
+
+    // 2.4 Idempotency key deduplication
     $idempotencyKey = bin2hex(random_bytes(32));
     $firstCheckout = Sale::checkout(1, [['product_id' => 1, 'quantity' => 1]], 0.00, 'Card', 'Idem Cust', null, $idempotencyKey);
     $secondCheckout = Sale::checkout(1, [['product_id' => 1, 'quantity' => 1]], 0.00, 'Card', 'Idem Cust', null, $idempotencyKey);
