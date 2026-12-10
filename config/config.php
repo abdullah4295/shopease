@@ -204,8 +204,8 @@ if ($mailFromAddress === false || trim($mailFromAddress) === '') {
 define('MAIL_FROM_ADDRESS', trim($mailFromAddress));
 
 // 8. Currency Display Configuration (Bangladesh BDT Default)
-$rawCurrencySym = trim((string)(getenv('CURRENCY_SYMBOL') ?: ''));
-if ($rawCurrencySym === '' || ctype_digit($rawCurrencySym) || preg_match('/[\x00-\x1F\x7F]/', $rawCurrencySym)) {
+$rawCurrencySym = trim((string)(getenv('CURRENCY_SYMBOL') ?: ''), " \t\n\r\0\x0B\"'");
+if ($rawCurrencySym === '' || preg_match('/\d|[\x00-\x1F\x7F]/', $rawCurrencySym) || strlen($rawCurrencySym) > 12) {
     $rawCurrencySym = '৳';
 }
 define('CURRENCY_SYMBOL', $rawCurrencySym);
